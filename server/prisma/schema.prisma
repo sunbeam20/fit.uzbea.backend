@@ -134,6 +134,7 @@ model Products {
   specification        String?
   description          String?
   quantity             Int
+  retailPrice          Int?
   useIndividualSerials Boolean       @default(false)
   status               ProductStatus @default(Active)
   category_id          Int
@@ -184,6 +185,7 @@ model ProductSerials {
   salesReturnItems          SalesReturnItems[]
   exchangeItemSerialsOld    ExchangeItemSerials[]       @relation("OldProductSerials")
   exchangeItemSerialsNew    ExchangeItemSerials[]       @relation("NewProductSerials")
+  serviceSerials            ServiceSerials[]
 }
 
 enum ProductType {
@@ -218,6 +220,10 @@ model Expenses {
   updatedAt   DateTime @default(now())
 
   Users Users @relation(fields: [user_id], references: [id])
+
+  /// Optional link to ExpenseCategories (title still holds the category name for older rows)
+  category_id Int?
+  Category    ExpenseCategories? @relation(fields: [category_id], references: [id])
 }
 
 // Sales and related models
@@ -229,6 +235,8 @@ model Sales {
   totaldiscount Int?
   dueDate       DateTime?
   status        String
+  paymentMethod String?
+  note          String?
   customer_id   Int?
   user_id       Int
   createdAt     DateTime @default(now())
@@ -275,13 +283,16 @@ model SalesReturn {
   note          String
   sales_id      Int
   user_id       Int
-  customer_id   Int
+  customer_id   Int?
+  /// How much this document changed the original sale (null = created before this was recorded)
+  saleAmountAdjustment Int?
+  salePaidAdjustment   Int?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
   Sales     Sales     @relation(fields: [sales_id], references: [id])
   Users     Users     @relation(fields: [user_id], references: [id])
-  Customers Customers @relation(fields: [customer_id], references: [id])
+  Customers Customers? @relation(fields: [customer_id], references: [id])
 
   SalesReturnItems SalesReturnItems[]
 }
@@ -322,7 +333,10 @@ model Exchanges {
   note         String
   sales_id     Int
   user_id      Int
-  customer_id  Int
+  customer_id  Int?
+  /// How much this document changed the original sale (null = created before this was recorded)
+  saleAmountAdjustment Int?
+  salePaidAdjustment   Int?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -468,4 +482,39 @@ model Services {
 
   Customers Customers? @relation(fields: [customer_id], references: [id])
   Users     Users?     @relation(fields: [user_id], references: [id])
+
+  serviceSerials ServiceSerials[]
+}
+// One row per document type (SALE, PUR, …). Incremented atomically by
+// src/lib/docNumber.ts so concurrent requests never get the same number.
+model DocumentCounters {
+  key       String   @id
+  value     Int
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+// Serials taken in for a service ticket, with the status to restore when
+// the ticket is completed or deleted (spec §5.2 service open / complete).
+model ServiceSerials {
+  id             Int          @id @default(autoincrement())
+  service_id     Int
+  serial_id      Int
+  previousStatus SerialStatus
+  createdAt      DateTime     @default(now())
+
+  Services       Services       @relation(fields: [service_id], references: [id])
+  ProductSerials ProductSerials @relation(fields: [serial_id], references: [id])
+
+  @@unique([service_id, serial_id])
+}
+
+// Expense categories as master data (spec §10.10); seeded with the list the
+// app used to hardcode, keeping the same ids.
+model ExpenseCategories {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  Expenses Expenses[]
 }
