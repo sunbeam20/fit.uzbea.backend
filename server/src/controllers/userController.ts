@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
-import { PrismaClient } from "../../generated/prisma";
+import { prisma } from "../lib/prisma";
+import { generateId } from "../utils/idGenerator";
 import bcrypt from "bcryptjs";
 
-const prisma = new PrismaClient();
 
 // Types
 interface CreateUserRequest {
@@ -34,10 +34,8 @@ interface UpdateProfileRequest {
 }
 
 // Generate user ID
-const generateUserId = async (): Promise<string> => {
-  const count = await prisma.users.count();
-  return `USR-${(count + 1).toString().padStart(5, '0')}`;
-};
+// Same generator as every other document number (lib/docNumber).
+const generateUserId = (): Promise<string> => generateId("users", "USR");
 
 // ====================== USER PROFILE CONTROLLERS ======================
 

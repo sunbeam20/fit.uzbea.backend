@@ -1,7 +1,6 @@
 import { Request, Response, NextFunction } from "express";
-import { PrismaClient } from "../../generated/prisma";
+import { prisma } from "../lib/prisma";
 
-const prisma = new PrismaClient();
 
 interface AuthRequest extends Request {
   user?: any;

@@ -1,9 +1,8 @@
 import { Request, Response } from "express";
-import { PrismaClient } from "../../generated/prisma";
+import { prisma } from "../lib/prisma";
 import { generateId } from "../utils/idGenerator";
-import { syncSerializedProducts } from "../utils/inventoryReconcile";
+import { applyStockEvent } from "../inventory";
 
-const prisma = new PrismaClient();
 
 // CREATE sale from POS
 export const createSaleFromPOS = async (req: Request, res: Response): Promise<void> => {
@@ -23,7 +22,7 @@ export const createSaleFromPOS = async (req: Request, res: Response): Promise<vo
             // 1. Create the sale
             const sale = await tx.sales.create({
                 data: {
-                    saleNo: await generateId('sales', 'SALE'),
+                    saleNo: await generateId('sales', 'SALE', tx),
                     totalAmount: parseFloat(totalAmount.toString()),
                     totalPaid: parseFloat(totalPaid?.toString() || "0"),
                     totaldiscount: parseFloat(discount.toString()),
@@ -35,9 +34,8 @@ export const createSaleFromPOS = async (req: Request, res: Response): Promise<vo
                 },
             });
 
-            const touchedSerialized: number[] = [];
-
-            // 2. Add sale items and update product quantities / serials
+            // 2. Add sale items and move stock. applyStockEvent locks the rows,
+            //    checks availability and auto-picks the oldest serials when none are given.
             for (const item of items) {
                 const product = await tx.products.findUnique({
                     where: { id: item.product_id },
@@ -55,58 +53,24 @@ export const createSaleFromPOS = async (req: Request, res: Response): Promise<vo
                     },
                 });
 
-                if (product.useIndividualSerials) {
-                    const serialCodes: string[] = Array.isArray(item.serials)
-                        ? item.serials
-                        : [];
-                    const serials = serialCodes.length
-                        ? await tx.productSerials.findMany({
-                            where: {
-                                product_id: product.id,
-                                serial: { in: serialCodes },
-                                status: "Available",
-                            },
-                          })
-                        : await tx.productSerials.findMany({
-                            where: { product_id: product.id, status: "Available" },
-                            take: item.quantity,
-                            orderBy: { id: "asc" },
-                          });
+                const serialCodes: string[] = Array.isArray(item.serials) ? item.serials : [];
+                const stock = await applyStockEvent(tx, "sale", {
+                    productId: product.id,
+                    quantity: item.quantity,
+                    serials: product.useIndividualSerials && serialCodes.length ? serialCodes : undefined,
+                });
 
-                    if (serials.length < item.quantity) {
-                        throw new Error(
-                            `Insufficient available serials for ${product.name}`,
-                        );
-                    }
-
-                    for (const serial of serials) {
-                        await tx.productSerials.update({
-                            where: { id: serial.id },
-                            data: { status: "Sold" },
-                        });
-                        await tx.salesItemSerials.create({
-                            data: {
-                                salesItem_id: saleItem.id,
-                                serial_id: serial.id,
-                                soldPrice: parseFloat(item.unitPrice.toString()),
-                                soldAt: new Date(),
-                            },
-                        });
-                    }
-                    touchedSerialized.push(product.id);
-                } else {
-                    await tx.products.update({
-                        where: { id: item.product_id },
+                for (const serial of stock.serials) {
+                    await tx.salesItemSerials.create({
                         data: {
-                            quantity: {
-                                decrement: item.quantity,
-                            },
+                            salesItem_id: saleItem.id,
+                            serial_id: serial.id,
+                            soldPrice: parseFloat(item.unitPrice.toString()),
+                            soldAt: new Date(),
                         },
                     });
                 }
             }
-
-            await syncSerializedProducts(tx, touchedSerialized);
 
             // Payment amount is stored on the sale (totalPaid). No separate Transactions table.
             return sale;

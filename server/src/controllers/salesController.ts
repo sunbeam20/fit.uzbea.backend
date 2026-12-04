@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
-import { PrismaClient } from "../../generated/prisma";
+import { prisma } from "../lib/prisma";
 import { generateId } from "../utils/idGenerator";
 import { syncSerializedProducts } from "../utils/inventoryReconcile";
+import { applyStockEvent } from "../inventory";
 
-const prisma = new PrismaClient();
 
 interface SaleItem {
   product_id: number;
@@ -223,11 +223,11 @@ export const createSale = async (
       return;
     }
 
-    // Generate sale number
-    const saleNo = await generateSaleNumber();
-
     // Start transaction to ensure data consistency
     const result = await prisma.$transaction(async (tx) => {
+      // Numbered inside the transaction so a failed sale doesn't use up a number
+      const saleNo = await generateId("sales", "SALE", tx);
+
       let resolvedCustomerId: number | null =
         customer_id != null ? Number(customer_id) : null;
 
@@ -366,76 +366,42 @@ export const createSale = async (
         },
       });
 
-      // Create sale items and update product quantities/serials
-      const saleItems = await Promise.all(
-        productValidations.map(async (validation) => {
-          const { product, item, serials } = validation;
+      // Create sale items and move stock. applyStockEvent locks the product and
+      // serial rows, so two concurrent sales can't take the same stock.
+      const saleItems = [];
+      for (const { product, item } of productValidations) {
+        const saleItem = await tx.salesItems.create({
+          data: {
+            quantity: item.quantity,
+            unitPrice: item.unitPrice,
+            discount: item.discount || 0,
+            sales_id: sale.id,
+            product_id: product.id,
+          },
+        });
 
-          // Create sale item
-          const saleItem = await tx.salesItems.create({
+        const stock = await applyStockEvent(tx, "sale", {
+          productId: product.id,
+          quantity: item.quantity,
+          serials: product.useIndividualSerials ? item.serials : undefined,
+        });
+
+        for (const serial of stock.serials) {
+          await tx.salesItemSerials.create({
             data: {
-              quantity: item.quantity,
-              unitPrice: item.unitPrice,
-              discount: item.discount || 0,
-              sales_id: sale.id,
-              product_id: product.id,
+              salesItem_id: saleItem.id,
+              serial_id: serial.id,
+              soldPrice: item.unitPrice, // Record the actual sold price
+              soldAt: new Date(),
             },
           });
+        }
 
-          if (product.useIndividualSerials && serials) {
-            // For serialized products
-            // 1. Update each serial status to 'Sold' and record sold price
-            // 2. Create SalesItemSerials records linking SalesItems to ProductSerials
-            await Promise.all(
-              serials.map(async (serial) => {
-                // Update serial status
-                await tx.productSerials.update({
-                  where: { id: serial.id },
-                  data: {
-                    status: "Sold",
-                    updatedAt: new Date(),
-                  },
-                });
-
-                // Create SalesItemSerials record with sold price
-                await tx.salesItemSerials.create({
-                  data: {
-                    salesItem_id: saleItem.id,
-                    serial_id: serial.id,
-                    soldPrice: item.unitPrice, // Record the actual sold price
-                    soldAt: new Date(),
-                  },
-                });
-              })
-            );
-
-            // Quantity for serialized products is reconciled from Available serials
-          } else {
-            // For non-serialized products, decrement quantity
-            await tx.products.update({
-              where: { id: product.id },
-              data: {
-                quantity: {
-                  decrement: item.quantity,
-                },
-                updatedAt: new Date(),
-              },
-            });
-          }
-
-          return {
-            saleItem,
-            serials: serials ? serials.map((s) => s.serial) : null,
-          };
-        })
-      );
-
-      await syncSerializedProducts(
-        tx,
-        productValidations
-          .filter((v) => v.product.useIndividualSerials)
-          .map((v) => v.product.id),
-      );
+        saleItems.push({
+          saleItem,
+          serials: product.useIndividualSerials ? stock.serials.map((s) => s.serial) : null,
+        });
+      }
 
       return {
         sale,

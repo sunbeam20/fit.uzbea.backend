@@ -148,6 +148,11 @@ export type PurchaseReturnItemSerials = $Result.DefaultSelection<Prisma.$Purchas
  * 
  */
 export type Services = $Result.DefaultSelection<Prisma.$ServicesPayload>
+/**
+ * Model DocumentCounters
+ * 
+ */
+export type DocumentCounters = $Result.DefaultSelection<Prisma.$DocumentCountersPayload>
 
 /**
  * Enums
@@ -606,6 +611,16 @@ export class PrismaClient<
     * ```
     */
   get services(): Prisma.ServicesDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.documentCounters`: Exposes CRUD operations for the **DocumentCounters** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DocumentCounters
+    * const documentCounters = await prisma.documentCounters.findMany()
+    * ```
+    */
+  get documentCounters(): Prisma.DocumentCountersDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1072,7 +1087,8 @@ export namespace Prisma {
     PurchasesReturn: 'PurchasesReturn',
     PurchasesReturnItems: 'PurchasesReturnItems',
     PurchaseReturnItemSerials: 'PurchaseReturnItemSerials',
-    Services: 'Services'
+    Services: 'Services',
+    DocumentCounters: 'DocumentCounters'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1091,7 +1107,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "permissions" | "rolePermissions" | "roles" | "session" | "users" | "customers" | "suppliers" | "categories" | "products" | "productSerials" | "expenses" | "sales" | "salesItems" | "salesItemSerials" | "salesReturn" | "salesReturnItems" | "salesReturnItemSerials" | "exchanges" | "exchangesItems" | "exchangeItemSerials" | "purchases" | "purchasesItems" | "purchaseItemSerials" | "purchasesReturn" | "purchasesReturnItems" | "purchaseReturnItemSerials" | "services"
+      modelProps: "permissions" | "rolePermissions" | "roles" | "session" | "users" | "customers" | "suppliers" | "categories" | "products" | "productSerials" | "expenses" | "sales" | "salesItems" | "salesItemSerials" | "salesReturn" | "salesReturnItems" | "salesReturnItemSerials" | "exchanges" | "exchangesItems" | "exchangeItemSerials" | "purchases" | "purchasesItems" | "purchaseItemSerials" | "purchasesReturn" | "purchasesReturnItems" | "purchaseReturnItemSerials" | "services" | "documentCounters"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3093,6 +3109,80 @@ export namespace Prisma {
           }
         }
       }
+      DocumentCounters: {
+        payload: Prisma.$DocumentCountersPayload<ExtArgs>
+        fields: Prisma.DocumentCountersFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DocumentCountersFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentCountersPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DocumentCountersFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentCountersPayload>
+          }
+          findFirst: {
+            args: Prisma.DocumentCountersFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentCountersPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DocumentCountersFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentCountersPayload>
+          }
+          findMany: {
+            args: Prisma.DocumentCountersFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentCountersPayload>[]
+          }
+          create: {
+            args: Prisma.DocumentCountersCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentCountersPayload>
+          }
+          createMany: {
+            args: Prisma.DocumentCountersCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DocumentCountersCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentCountersPayload>[]
+          }
+          delete: {
+            args: Prisma.DocumentCountersDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentCountersPayload>
+          }
+          update: {
+            args: Prisma.DocumentCountersUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentCountersPayload>
+          }
+          deleteMany: {
+            args: Prisma.DocumentCountersDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DocumentCountersUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DocumentCountersUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentCountersPayload>[]
+          }
+          upsert: {
+            args: Prisma.DocumentCountersUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentCountersPayload>
+          }
+          aggregate: {
+            args: Prisma.DocumentCountersAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDocumentCounters>
+          }
+          groupBy: {
+            args: Prisma.DocumentCountersGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DocumentCountersGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DocumentCountersCountArgs<ExtArgs>
+            result: $Utils.Optional<DocumentCountersCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3216,6 +3306,7 @@ export namespace Prisma {
     purchasesReturnItems?: PurchasesReturnItemsOmit
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsOmit
     services?: ServicesOmit
+    documentCounters?: DocumentCountersOmit
   }
 
   /* Types for Logging */
@@ -36601,6 +36692,1009 @@ export namespace Prisma {
 
 
   /**
+   * Model DocumentCounters
+   */
+
+  export type AggregateDocumentCounters = {
+    _count: DocumentCountersCountAggregateOutputType | null
+    _avg: DocumentCountersAvgAggregateOutputType | null
+    _sum: DocumentCountersSumAggregateOutputType | null
+    _min: DocumentCountersMinAggregateOutputType | null
+    _max: DocumentCountersMaxAggregateOutputType | null
+  }
+
+  export type DocumentCountersAvgAggregateOutputType = {
+    value: number | null
+  }
+
+  export type DocumentCountersSumAggregateOutputType = {
+    value: number | null
+  }
+
+  export type DocumentCountersMinAggregateOutputType = {
+    key: string | null
+    value: number | null
+    updatedAt: Date | null
+  }
+
+  export type DocumentCountersMaxAggregateOutputType = {
+    key: string | null
+    value: number | null
+    updatedAt: Date | null
+  }
+
+  export type DocumentCountersCountAggregateOutputType = {
+    key: number
+    value: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type DocumentCountersAvgAggregateInputType = {
+    value?: true
+  }
+
+  export type DocumentCountersSumAggregateInputType = {
+    value?: true
+  }
+
+  export type DocumentCountersMinAggregateInputType = {
+    key?: true
+    value?: true
+    updatedAt?: true
+  }
+
+  export type DocumentCountersMaxAggregateInputType = {
+    key?: true
+    value?: true
+    updatedAt?: true
+  }
+
+  export type DocumentCountersCountAggregateInputType = {
+    key?: true
+    value?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type DocumentCountersAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DocumentCounters to aggregate.
+     */
+    where?: DocumentCountersWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentCounters to fetch.
+     */
+    orderBy?: DocumentCountersOrderByWithRelationInput | DocumentCountersOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DocumentCountersWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentCounters from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentCounters.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DocumentCounters
+    **/
+    _count?: true | DocumentCountersCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DocumentCountersAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DocumentCountersSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DocumentCountersMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DocumentCountersMaxAggregateInputType
+  }
+
+  export type GetDocumentCountersAggregateType<T extends DocumentCountersAggregateArgs> = {
+        [P in keyof T & keyof AggregateDocumentCounters]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDocumentCounters[P]>
+      : GetScalarType<T[P], AggregateDocumentCounters[P]>
+  }
+
+
+
+
+  export type DocumentCountersGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentCountersWhereInput
+    orderBy?: DocumentCountersOrderByWithAggregationInput | DocumentCountersOrderByWithAggregationInput[]
+    by: DocumentCountersScalarFieldEnum[] | DocumentCountersScalarFieldEnum
+    having?: DocumentCountersScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DocumentCountersCountAggregateInputType | true
+    _avg?: DocumentCountersAvgAggregateInputType
+    _sum?: DocumentCountersSumAggregateInputType
+    _min?: DocumentCountersMinAggregateInputType
+    _max?: DocumentCountersMaxAggregateInputType
+  }
+
+  export type DocumentCountersGroupByOutputType = {
+    key: string
+    value: number
+    updatedAt: Date
+    _count: DocumentCountersCountAggregateOutputType | null
+    _avg: DocumentCountersAvgAggregateOutputType | null
+    _sum: DocumentCountersSumAggregateOutputType | null
+    _min: DocumentCountersMinAggregateOutputType | null
+    _max: DocumentCountersMaxAggregateOutputType | null
+  }
+
+  type GetDocumentCountersGroupByPayload<T extends DocumentCountersGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DocumentCountersGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DocumentCountersGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DocumentCountersGroupByOutputType[P]>
+            : GetScalarType<T[P], DocumentCountersGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DocumentCountersSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["documentCounters"]>
+
+  export type DocumentCountersSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["documentCounters"]>
+
+  export type DocumentCountersSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["documentCounters"]>
+
+  export type DocumentCountersSelectScalar = {
+    key?: boolean
+    value?: boolean
+    updatedAt?: boolean
+  }
+
+  export type DocumentCountersOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"key" | "value" | "updatedAt", ExtArgs["result"]["documentCounters"]>
+
+  export type $DocumentCountersPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DocumentCounters"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      key: string
+      value: number
+      updatedAt: Date
+    }, ExtArgs["result"]["documentCounters"]>
+    composites: {}
+  }
+
+  type DocumentCountersGetPayload<S extends boolean | null | undefined | DocumentCountersDefaultArgs> = $Result.GetResult<Prisma.$DocumentCountersPayload, S>
+
+  type DocumentCountersCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DocumentCountersFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DocumentCountersCountAggregateInputType | true
+    }
+
+  export interface DocumentCountersDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DocumentCounters'], meta: { name: 'DocumentCounters' } }
+    /**
+     * Find zero or one DocumentCounters that matches the filter.
+     * @param {DocumentCountersFindUniqueArgs} args - Arguments to find a DocumentCounters
+     * @example
+     * // Get one DocumentCounters
+     * const documentCounters = await prisma.documentCounters.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DocumentCountersFindUniqueArgs>(args: SelectSubset<T, DocumentCountersFindUniqueArgs<ExtArgs>>): Prisma__DocumentCountersClient<$Result.GetResult<Prisma.$DocumentCountersPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DocumentCounters that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DocumentCountersFindUniqueOrThrowArgs} args - Arguments to find a DocumentCounters
+     * @example
+     * // Get one DocumentCounters
+     * const documentCounters = await prisma.documentCounters.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DocumentCountersFindUniqueOrThrowArgs>(args: SelectSubset<T, DocumentCountersFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DocumentCountersClient<$Result.GetResult<Prisma.$DocumentCountersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DocumentCounters that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentCountersFindFirstArgs} args - Arguments to find a DocumentCounters
+     * @example
+     * // Get one DocumentCounters
+     * const documentCounters = await prisma.documentCounters.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DocumentCountersFindFirstArgs>(args?: SelectSubset<T, DocumentCountersFindFirstArgs<ExtArgs>>): Prisma__DocumentCountersClient<$Result.GetResult<Prisma.$DocumentCountersPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DocumentCounters that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentCountersFindFirstOrThrowArgs} args - Arguments to find a DocumentCounters
+     * @example
+     * // Get one DocumentCounters
+     * const documentCounters = await prisma.documentCounters.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DocumentCountersFindFirstOrThrowArgs>(args?: SelectSubset<T, DocumentCountersFindFirstOrThrowArgs<ExtArgs>>): Prisma__DocumentCountersClient<$Result.GetResult<Prisma.$DocumentCountersPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DocumentCounters that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentCountersFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DocumentCounters
+     * const documentCounters = await prisma.documentCounters.findMany()
+     * 
+     * // Get first 10 DocumentCounters
+     * const documentCounters = await prisma.documentCounters.findMany({ take: 10 })
+     * 
+     * // Only select the `key`
+     * const documentCountersWithKeyOnly = await prisma.documentCounters.findMany({ select: { key: true } })
+     * 
+     */
+    findMany<T extends DocumentCountersFindManyArgs>(args?: SelectSubset<T, DocumentCountersFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentCountersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DocumentCounters.
+     * @param {DocumentCountersCreateArgs} args - Arguments to create a DocumentCounters.
+     * @example
+     * // Create one DocumentCounters
+     * const DocumentCounters = await prisma.documentCounters.create({
+     *   data: {
+     *     // ... data to create a DocumentCounters
+     *   }
+     * })
+     * 
+     */
+    create<T extends DocumentCountersCreateArgs>(args: SelectSubset<T, DocumentCountersCreateArgs<ExtArgs>>): Prisma__DocumentCountersClient<$Result.GetResult<Prisma.$DocumentCountersPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DocumentCounters.
+     * @param {DocumentCountersCreateManyArgs} args - Arguments to create many DocumentCounters.
+     * @example
+     * // Create many DocumentCounters
+     * const documentCounters = await prisma.documentCounters.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DocumentCountersCreateManyArgs>(args?: SelectSubset<T, DocumentCountersCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DocumentCounters and returns the data saved in the database.
+     * @param {DocumentCountersCreateManyAndReturnArgs} args - Arguments to create many DocumentCounters.
+     * @example
+     * // Create many DocumentCounters
+     * const documentCounters = await prisma.documentCounters.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DocumentCounters and only return the `key`
+     * const documentCountersWithKeyOnly = await prisma.documentCounters.createManyAndReturn({
+     *   select: { key: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DocumentCountersCreateManyAndReturnArgs>(args?: SelectSubset<T, DocumentCountersCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentCountersPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a DocumentCounters.
+     * @param {DocumentCountersDeleteArgs} args - Arguments to delete one DocumentCounters.
+     * @example
+     * // Delete one DocumentCounters
+     * const DocumentCounters = await prisma.documentCounters.delete({
+     *   where: {
+     *     // ... filter to delete one DocumentCounters
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DocumentCountersDeleteArgs>(args: SelectSubset<T, DocumentCountersDeleteArgs<ExtArgs>>): Prisma__DocumentCountersClient<$Result.GetResult<Prisma.$DocumentCountersPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DocumentCounters.
+     * @param {DocumentCountersUpdateArgs} args - Arguments to update one DocumentCounters.
+     * @example
+     * // Update one DocumentCounters
+     * const documentCounters = await prisma.documentCounters.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DocumentCountersUpdateArgs>(args: SelectSubset<T, DocumentCountersUpdateArgs<ExtArgs>>): Prisma__DocumentCountersClient<$Result.GetResult<Prisma.$DocumentCountersPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DocumentCounters.
+     * @param {DocumentCountersDeleteManyArgs} args - Arguments to filter DocumentCounters to delete.
+     * @example
+     * // Delete a few DocumentCounters
+     * const { count } = await prisma.documentCounters.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DocumentCountersDeleteManyArgs>(args?: SelectSubset<T, DocumentCountersDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DocumentCounters.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentCountersUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DocumentCounters
+     * const documentCounters = await prisma.documentCounters.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DocumentCountersUpdateManyArgs>(args: SelectSubset<T, DocumentCountersUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DocumentCounters and returns the data updated in the database.
+     * @param {DocumentCountersUpdateManyAndReturnArgs} args - Arguments to update many DocumentCounters.
+     * @example
+     * // Update many DocumentCounters
+     * const documentCounters = await prisma.documentCounters.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more DocumentCounters and only return the `key`
+     * const documentCountersWithKeyOnly = await prisma.documentCounters.updateManyAndReturn({
+     *   select: { key: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DocumentCountersUpdateManyAndReturnArgs>(args: SelectSubset<T, DocumentCountersUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentCountersPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one DocumentCounters.
+     * @param {DocumentCountersUpsertArgs} args - Arguments to update or create a DocumentCounters.
+     * @example
+     * // Update or create a DocumentCounters
+     * const documentCounters = await prisma.documentCounters.upsert({
+     *   create: {
+     *     // ... data to create a DocumentCounters
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DocumentCounters we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DocumentCountersUpsertArgs>(args: SelectSubset<T, DocumentCountersUpsertArgs<ExtArgs>>): Prisma__DocumentCountersClient<$Result.GetResult<Prisma.$DocumentCountersPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DocumentCounters.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentCountersCountArgs} args - Arguments to filter DocumentCounters to count.
+     * @example
+     * // Count the number of DocumentCounters
+     * const count = await prisma.documentCounters.count({
+     *   where: {
+     *     // ... the filter for the DocumentCounters we want to count
+     *   }
+     * })
+    **/
+    count<T extends DocumentCountersCountArgs>(
+      args?: Subset<T, DocumentCountersCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DocumentCountersCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DocumentCounters.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentCountersAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DocumentCountersAggregateArgs>(args: Subset<T, DocumentCountersAggregateArgs>): Prisma.PrismaPromise<GetDocumentCountersAggregateType<T>>
+
+    /**
+     * Group by DocumentCounters.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentCountersGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DocumentCountersGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DocumentCountersGroupByArgs['orderBy'] }
+        : { orderBy?: DocumentCountersGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DocumentCountersGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDocumentCountersGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DocumentCounters model
+   */
+  readonly fields: DocumentCountersFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DocumentCounters.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DocumentCountersClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DocumentCounters model
+   */
+  interface DocumentCountersFieldRefs {
+    readonly key: FieldRef<"DocumentCounters", 'String'>
+    readonly value: FieldRef<"DocumentCounters", 'Int'>
+    readonly updatedAt: FieldRef<"DocumentCounters", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DocumentCounters findUnique
+   */
+  export type DocumentCountersFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentCounters
+     */
+    select?: DocumentCountersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentCounters
+     */
+    omit?: DocumentCountersOmit<ExtArgs> | null
+    /**
+     * Filter, which DocumentCounters to fetch.
+     */
+    where: DocumentCountersWhereUniqueInput
+  }
+
+  /**
+   * DocumentCounters findUniqueOrThrow
+   */
+  export type DocumentCountersFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentCounters
+     */
+    select?: DocumentCountersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentCounters
+     */
+    omit?: DocumentCountersOmit<ExtArgs> | null
+    /**
+     * Filter, which DocumentCounters to fetch.
+     */
+    where: DocumentCountersWhereUniqueInput
+  }
+
+  /**
+   * DocumentCounters findFirst
+   */
+  export type DocumentCountersFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentCounters
+     */
+    select?: DocumentCountersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentCounters
+     */
+    omit?: DocumentCountersOmit<ExtArgs> | null
+    /**
+     * Filter, which DocumentCounters to fetch.
+     */
+    where?: DocumentCountersWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentCounters to fetch.
+     */
+    orderBy?: DocumentCountersOrderByWithRelationInput | DocumentCountersOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DocumentCounters.
+     */
+    cursor?: DocumentCountersWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentCounters from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentCounters.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DocumentCounters.
+     */
+    distinct?: DocumentCountersScalarFieldEnum | DocumentCountersScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentCounters findFirstOrThrow
+   */
+  export type DocumentCountersFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentCounters
+     */
+    select?: DocumentCountersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentCounters
+     */
+    omit?: DocumentCountersOmit<ExtArgs> | null
+    /**
+     * Filter, which DocumentCounters to fetch.
+     */
+    where?: DocumentCountersWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentCounters to fetch.
+     */
+    orderBy?: DocumentCountersOrderByWithRelationInput | DocumentCountersOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DocumentCounters.
+     */
+    cursor?: DocumentCountersWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentCounters from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentCounters.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DocumentCounters.
+     */
+    distinct?: DocumentCountersScalarFieldEnum | DocumentCountersScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentCounters findMany
+   */
+  export type DocumentCountersFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentCounters
+     */
+    select?: DocumentCountersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentCounters
+     */
+    omit?: DocumentCountersOmit<ExtArgs> | null
+    /**
+     * Filter, which DocumentCounters to fetch.
+     */
+    where?: DocumentCountersWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentCounters to fetch.
+     */
+    orderBy?: DocumentCountersOrderByWithRelationInput | DocumentCountersOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DocumentCounters.
+     */
+    cursor?: DocumentCountersWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentCounters from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentCounters.
+     */
+    skip?: number
+    distinct?: DocumentCountersScalarFieldEnum | DocumentCountersScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentCounters create
+   */
+  export type DocumentCountersCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentCounters
+     */
+    select?: DocumentCountersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentCounters
+     */
+    omit?: DocumentCountersOmit<ExtArgs> | null
+    /**
+     * The data needed to create a DocumentCounters.
+     */
+    data: XOR<DocumentCountersCreateInput, DocumentCountersUncheckedCreateInput>
+  }
+
+  /**
+   * DocumentCounters createMany
+   */
+  export type DocumentCountersCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DocumentCounters.
+     */
+    data: DocumentCountersCreateManyInput | DocumentCountersCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DocumentCounters createManyAndReturn
+   */
+  export type DocumentCountersCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentCounters
+     */
+    select?: DocumentCountersSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentCounters
+     */
+    omit?: DocumentCountersOmit<ExtArgs> | null
+    /**
+     * The data used to create many DocumentCounters.
+     */
+    data: DocumentCountersCreateManyInput | DocumentCountersCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DocumentCounters update
+   */
+  export type DocumentCountersUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentCounters
+     */
+    select?: DocumentCountersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentCounters
+     */
+    omit?: DocumentCountersOmit<ExtArgs> | null
+    /**
+     * The data needed to update a DocumentCounters.
+     */
+    data: XOR<DocumentCountersUpdateInput, DocumentCountersUncheckedUpdateInput>
+    /**
+     * Choose, which DocumentCounters to update.
+     */
+    where: DocumentCountersWhereUniqueInput
+  }
+
+  /**
+   * DocumentCounters updateMany
+   */
+  export type DocumentCountersUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DocumentCounters.
+     */
+    data: XOR<DocumentCountersUpdateManyMutationInput, DocumentCountersUncheckedUpdateManyInput>
+    /**
+     * Filter which DocumentCounters to update
+     */
+    where?: DocumentCountersWhereInput
+    /**
+     * Limit how many DocumentCounters to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DocumentCounters updateManyAndReturn
+   */
+  export type DocumentCountersUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentCounters
+     */
+    select?: DocumentCountersSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentCounters
+     */
+    omit?: DocumentCountersOmit<ExtArgs> | null
+    /**
+     * The data used to update DocumentCounters.
+     */
+    data: XOR<DocumentCountersUpdateManyMutationInput, DocumentCountersUncheckedUpdateManyInput>
+    /**
+     * Filter which DocumentCounters to update
+     */
+    where?: DocumentCountersWhereInput
+    /**
+     * Limit how many DocumentCounters to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DocumentCounters upsert
+   */
+  export type DocumentCountersUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentCounters
+     */
+    select?: DocumentCountersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentCounters
+     */
+    omit?: DocumentCountersOmit<ExtArgs> | null
+    /**
+     * The filter to search for the DocumentCounters to update in case it exists.
+     */
+    where: DocumentCountersWhereUniqueInput
+    /**
+     * In case the DocumentCounters found by the `where` argument doesn't exist, create a new DocumentCounters with this data.
+     */
+    create: XOR<DocumentCountersCreateInput, DocumentCountersUncheckedCreateInput>
+    /**
+     * In case the DocumentCounters was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DocumentCountersUpdateInput, DocumentCountersUncheckedUpdateInput>
+  }
+
+  /**
+   * DocumentCounters delete
+   */
+  export type DocumentCountersDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentCounters
+     */
+    select?: DocumentCountersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentCounters
+     */
+    omit?: DocumentCountersOmit<ExtArgs> | null
+    /**
+     * Filter which DocumentCounters to delete.
+     */
+    where: DocumentCountersWhereUniqueInput
+  }
+
+  /**
+   * DocumentCounters deleteMany
+   */
+  export type DocumentCountersDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DocumentCounters to delete
+     */
+    where?: DocumentCountersWhereInput
+    /**
+     * Limit how many DocumentCounters to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DocumentCounters without action
+   */
+  export type DocumentCountersDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentCounters
+     */
+    select?: DocumentCountersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentCounters
+     */
+    omit?: DocumentCountersOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -36969,6 +38063,15 @@ export namespace Prisma {
   };
 
   export type ServicesScalarFieldEnum = (typeof ServicesScalarFieldEnum)[keyof typeof ServicesScalarFieldEnum]
+
+
+  export const DocumentCountersScalarFieldEnum: {
+    key: 'key',
+    value: 'value',
+    updatedAt: 'updatedAt'
+  };
+
+  export type DocumentCountersScalarFieldEnum = (typeof DocumentCountersScalarFieldEnum)[keyof typeof DocumentCountersScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -39219,6 +40322,50 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Services"> | Date | string
   }
 
+  export type DocumentCountersWhereInput = {
+    AND?: DocumentCountersWhereInput | DocumentCountersWhereInput[]
+    OR?: DocumentCountersWhereInput[]
+    NOT?: DocumentCountersWhereInput | DocumentCountersWhereInput[]
+    key?: StringFilter<"DocumentCounters"> | string
+    value?: IntFilter<"DocumentCounters"> | number
+    updatedAt?: DateTimeFilter<"DocumentCounters"> | Date | string
+  }
+
+  export type DocumentCountersOrderByWithRelationInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DocumentCountersWhereUniqueInput = Prisma.AtLeast<{
+    key?: string
+    AND?: DocumentCountersWhereInput | DocumentCountersWhereInput[]
+    OR?: DocumentCountersWhereInput[]
+    NOT?: DocumentCountersWhereInput | DocumentCountersWhereInput[]
+    value?: IntFilter<"DocumentCounters"> | number
+    updatedAt?: DateTimeFilter<"DocumentCounters"> | Date | string
+  }, "key">
+
+  export type DocumentCountersOrderByWithAggregationInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+    _count?: DocumentCountersCountOrderByAggregateInput
+    _avg?: DocumentCountersAvgOrderByAggregateInput
+    _max?: DocumentCountersMaxOrderByAggregateInput
+    _min?: DocumentCountersMinOrderByAggregateInput
+    _sum?: DocumentCountersSumOrderByAggregateInput
+  }
+
+  export type DocumentCountersScalarWhereWithAggregatesInput = {
+    AND?: DocumentCountersScalarWhereWithAggregatesInput | DocumentCountersScalarWhereWithAggregatesInput[]
+    OR?: DocumentCountersScalarWhereWithAggregatesInput[]
+    NOT?: DocumentCountersScalarWhereWithAggregatesInput | DocumentCountersScalarWhereWithAggregatesInput[]
+    key?: StringWithAggregatesFilter<"DocumentCounters"> | string
+    value?: IntWithAggregatesFilter<"DocumentCounters"> | number
+    updatedAt?: DateTimeWithAggregatesFilter<"DocumentCounters"> | Date | string
+  }
+
   export type PermissionsCreateInput = {
     name: string
     description?: string | null
@@ -41214,6 +42361,48 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DocumentCountersCreateInput = {
+    key: string
+    value: number
+    updatedAt?: Date | string
+  }
+
+  export type DocumentCountersUncheckedCreateInput = {
+    key: string
+    value: number
+    updatedAt?: Date | string
+  }
+
+  export type DocumentCountersUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentCountersUncheckedUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentCountersCreateManyInput = {
+    key: string
+    value: number
+    updatedAt?: Date | string
+  }
+
+  export type DocumentCountersUpdateManyMutationInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentCountersUncheckedUpdateManyInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    value?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -43112,6 +44301,32 @@ export namespace Prisma {
     serviceCost?: SortOrder
     customer_id?: SortOrder
     user_id?: SortOrder
+  }
+
+  export type DocumentCountersCountOrderByAggregateInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DocumentCountersAvgOrderByAggregateInput = {
+    value?: SortOrder
+  }
+
+  export type DocumentCountersMaxOrderByAggregateInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DocumentCountersMinOrderByAggregateInput = {
+    key?: SortOrder
+    value?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DocumentCountersSumOrderByAggregateInput = {
+    value?: SortOrder
   }
 
   export type RolePermissionsCreateNestedManyWithoutPermissionsInput = {

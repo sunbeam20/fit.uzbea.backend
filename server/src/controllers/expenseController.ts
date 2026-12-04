@@ -1,8 +1,7 @@
 import { Request, Response } from "express";
-import { PrismaClient } from "../../generated/prisma";
+import { prisma } from "../lib/prisma";
 import { generateId } from "../utils/idGenerator";
 
-const prisma = new PrismaClient();
 
 // Keep POS Cash OUT category UX + list page in sync
 const EXPENSE_CATEGORIES = [

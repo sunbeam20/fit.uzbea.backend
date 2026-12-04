@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { PrismaClient } from "../../generated/prisma";
+import { prisma } from "../lib/prisma";
 import { generateId } from "../utils/idGenerator";
 import {
   reconcileAllSerializedQuantities,
@@ -7,7 +7,6 @@ import {
   syncSerializedProducts,
 } from "../utils/inventoryReconcile";
 
-const prisma = new PrismaClient();
 
 // GET all products
 export const getProducts = async (

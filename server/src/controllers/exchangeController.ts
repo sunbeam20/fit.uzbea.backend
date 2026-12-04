@@ -1,9 +1,8 @@
 import { Request, Response } from 'express';
-import { PrismaClient } from '../../generated/prisma';
+import { prisma } from "../lib/prisma";
 import { generateId } from '../utils/idGenerator';
 import { syncSerializedProducts } from '../utils/inventoryReconcile';
 
-const prisma = new PrismaClient();
 
 // Helper function to convert Decimal to number
 const toNumber = (value: any): number => {

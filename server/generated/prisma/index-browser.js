@@ -396,6 +396,12 @@ exports.Prisma.ServicesScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.DocumentCountersScalarFieldEnum = {
+  key: 'key',
+  value: 'value',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -478,7 +484,8 @@ exports.Prisma.ModelName = {
   PurchasesReturn: 'PurchasesReturn',
   PurchasesReturnItems: 'PurchasesReturnItems',
   PurchaseReturnItemSerials: 'PurchaseReturnItemSerials',
-  Services: 'Services'
+  Services: 'Services',
+  DocumentCounters: 'DocumentCounters'
 };
 
 /**

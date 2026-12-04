@@ -472,3 +472,11 @@ model Services {
   Customers Customers? @relation(fields: [customer_id], references: [id])
   Users     Users?     @relation(fields: [user_id], references: [id])
 }
+
+// One row per document type (SALE, PUR, …). Incremented atomically by
+// src/lib/docNumber.ts so concurrent requests never get the same number.
+model DocumentCounters {
+  key       String   @id
+  value     Int
+  updatedAt DateTime @default(now()) @updatedAt
+}
