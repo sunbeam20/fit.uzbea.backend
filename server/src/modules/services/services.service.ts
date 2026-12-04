@@ -67,8 +67,7 @@ export async function getService(id: number) {
 
 /**
  * Spec §6.9: serials taken in go InService and are linked to the ticket.
- * As before, the product name is also tried as a serial number (the UI types
- * the serial there); unknown serials are ignored, as they always were.
+ * Unknown serials are refused with a clear message.
  */
 export async function createService(input: ServiceCreate) {
   return prisma.$transaction(async (tx) => {
@@ -85,23 +84,15 @@ export async function createService(input: ServiceCreate) {
       },
     });
 
-    const candidates = [...new Set([...input.serials, ...input.serviceProductName.split(/[\n,]+/).map((s) => s.trim())])].filter(Boolean);
-    const explicit = new Set(input.serials);
-    for (const serial of candidates) {
-      // Serials sent explicitly must be in a status that can be serviced;
-      // names that only might be serials are skipped when they can't.
-      const taken = await takeIntoService(tx, serial).catch((error) => {
-        if (explicit.has(serial)) throw error;
-        return null;
+    // Only serials sent explicitly are taken in. (The old UI typed the serial into the
+    // product name, so the name used to be tried as a serial too; a name that happened
+    // to match a serial would take that unit out of stock.)
+    for (const serial of input.serials) {
+      const taken = await takeIntoService(tx, serial);
+      if (!taken) throw badRequest(`Serial ${serial} isn't in stock records, so it can't be taken in for service`);
+      await tx.serviceSerials.create({
+        data: { service_id: service.id, serial_id: taken.id, previousStatus: taken.previousStatus },
       });
-      if (!taken && explicit.has(serial)) {
-        throw badRequest(`Serial ${serial} isn't in stock records, so it can't be taken in for service`);
-      }
-      if (taken) {
-        await tx.serviceSerials.create({
-          data: { service_id: service.id, serial_id: taken.id, previousStatus: taken.previousStatus },
-        });
-      }
     }
 
     // A ticket created already completed hands the serials straight back.
