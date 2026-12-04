@@ -185,6 +185,7 @@ model ProductSerials {
   salesReturnItems          SalesReturnItems[]
   exchangeItemSerialsOld    ExchangeItemSerials[]       @relation("OldProductSerials")
   exchangeItemSerialsNew    ExchangeItemSerials[]       @relation("NewProductSerials")
+  serviceSerials            ServiceSerials[]
 }
 
 enum ProductType {
@@ -272,19 +273,22 @@ model SalesItemSerials {
 }
 
 model SalesReturn {
-  id            Int      @id @default(autoincrement())
-  returnNo      String   @unique
-  total_payback Int
-  note          String
-  sales_id      Int
-  user_id       Int
-  customer_id   Int
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  id                   Int      @id @default(autoincrement())
+  returnNo             String   @unique
+  total_payback        Int
+  note                 String
+  sales_id             Int
+  user_id              Int
+  customer_id          Int?
+  /// How much this document changed the original sale (null = created before this was recorded)
+  saleAmountAdjustment Int?
+  salePaidAdjustment   Int?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
 
-  Sales     Sales     @relation(fields: [sales_id], references: [id])
-  Users     Users     @relation(fields: [user_id], references: [id])
-  Customers Customers @relation(fields: [customer_id], references: [id])
+  Sales     Sales      @relation(fields: [sales_id], references: [id])
+  Users     Users      @relation(fields: [user_id], references: [id])
+  Customers Customers? @relation(fields: [customer_id], references: [id])
 
   SalesReturnItems SalesReturnItems[]
 }
@@ -318,16 +322,19 @@ model SalesReturnItemSerials {
 
 // Exchanges and related models
 model Exchanges {
-  id           Int      @id @default(autoincrement())
-  exchangeNo   String   @unique
-  totalPaid    Int
-  totalPayback Int
-  note         String
-  sales_id     Int
-  user_id      Int
-  customer_id  Int
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id                   Int      @id @default(autoincrement())
+  exchangeNo           String   @unique
+  totalPaid            Int
+  totalPayback         Int
+  note                 String
+  sales_id             Int
+  user_id              Int
+  customer_id          Int?
+  /// How much this document changed the original sale (null = created before this was recorded)
+  saleAmountAdjustment Int?
+  salePaidAdjustment   Int?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
 
   Sales     Sales?     @relation(fields: [sales_id], references: [id])
   Users     Users?     @relation(fields: [user_id], references: [id])
@@ -471,6 +478,8 @@ model Services {
 
   Customers Customers? @relation(fields: [customer_id], references: [id])
   Users     Users?     @relation(fields: [user_id], references: [id])
+
+  serviceSerials ServiceSerials[]
 }
 
 // One row per document type (SALE, PUR, …). Incremented atomically by
@@ -479,4 +488,19 @@ model DocumentCounters {
   key       String   @id
   value     Int
   updatedAt DateTime @default(now()) @updatedAt
+}
+
+// Serials taken in for a service ticket, with the status to restore when
+// the ticket is completed or deleted (spec §5.2 service open / complete).
+model ServiceSerials {
+  id             Int          @id @default(autoincrement())
+  service_id     Int
+  serial_id      Int
+  previousStatus SerialStatus
+  createdAt      DateTime     @default(now())
+
+  Services       Services       @relation(fields: [service_id], references: [id])
+  ProductSerials ProductSerials @relation(fields: [serial_id], references: [id])
+
+  @@unique([service_id, serial_id])
 }

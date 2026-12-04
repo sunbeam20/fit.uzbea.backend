@@ -153,6 +153,11 @@ export type Services = $Result.DefaultSelection<Prisma.$ServicesPayload>
  * 
  */
 export type DocumentCounters = $Result.DefaultSelection<Prisma.$DocumentCountersPayload>
+/**
+ * Model ServiceSerials
+ * 
+ */
+export type ServiceSerials = $Result.DefaultSelection<Prisma.$ServiceSerialsPayload>
 
 /**
  * Enums
@@ -621,6 +626,16 @@ export class PrismaClient<
     * ```
     */
   get documentCounters(): Prisma.DocumentCountersDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.serviceSerials`: Exposes CRUD operations for the **ServiceSerials** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ServiceSerials
+    * const serviceSerials = await prisma.serviceSerials.findMany()
+    * ```
+    */
+  get serviceSerials(): Prisma.ServiceSerialsDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1088,7 +1103,8 @@ export namespace Prisma {
     PurchasesReturnItems: 'PurchasesReturnItems',
     PurchaseReturnItemSerials: 'PurchaseReturnItemSerials',
     Services: 'Services',
-    DocumentCounters: 'DocumentCounters'
+    DocumentCounters: 'DocumentCounters',
+    ServiceSerials: 'ServiceSerials'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1107,7 +1123,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "permissions" | "rolePermissions" | "roles" | "session" | "users" | "customers" | "suppliers" | "categories" | "products" | "productSerials" | "expenses" | "sales" | "salesItems" | "salesItemSerials" | "salesReturn" | "salesReturnItems" | "salesReturnItemSerials" | "exchanges" | "exchangesItems" | "exchangeItemSerials" | "purchases" | "purchasesItems" | "purchaseItemSerials" | "purchasesReturn" | "purchasesReturnItems" | "purchaseReturnItemSerials" | "services" | "documentCounters"
+      modelProps: "permissions" | "rolePermissions" | "roles" | "session" | "users" | "customers" | "suppliers" | "categories" | "products" | "productSerials" | "expenses" | "sales" | "salesItems" | "salesItemSerials" | "salesReturn" | "salesReturnItems" | "salesReturnItemSerials" | "exchanges" | "exchangesItems" | "exchangeItemSerials" | "purchases" | "purchasesItems" | "purchaseItemSerials" | "purchasesReturn" | "purchasesReturnItems" | "purchaseReturnItemSerials" | "services" | "documentCounters" | "serviceSerials"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3183,6 +3199,80 @@ export namespace Prisma {
           }
         }
       }
+      ServiceSerials: {
+        payload: Prisma.$ServiceSerialsPayload<ExtArgs>
+        fields: Prisma.ServiceSerialsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ServiceSerialsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServiceSerialsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ServiceSerialsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServiceSerialsPayload>
+          }
+          findFirst: {
+            args: Prisma.ServiceSerialsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServiceSerialsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ServiceSerialsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServiceSerialsPayload>
+          }
+          findMany: {
+            args: Prisma.ServiceSerialsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServiceSerialsPayload>[]
+          }
+          create: {
+            args: Prisma.ServiceSerialsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServiceSerialsPayload>
+          }
+          createMany: {
+            args: Prisma.ServiceSerialsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ServiceSerialsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServiceSerialsPayload>[]
+          }
+          delete: {
+            args: Prisma.ServiceSerialsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServiceSerialsPayload>
+          }
+          update: {
+            args: Prisma.ServiceSerialsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServiceSerialsPayload>
+          }
+          deleteMany: {
+            args: Prisma.ServiceSerialsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ServiceSerialsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ServiceSerialsUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServiceSerialsPayload>[]
+          }
+          upsert: {
+            args: Prisma.ServiceSerialsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServiceSerialsPayload>
+          }
+          aggregate: {
+            args: Prisma.ServiceSerialsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateServiceSerials>
+          }
+          groupBy: {
+            args: Prisma.ServiceSerialsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ServiceSerialsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ServiceSerialsCountArgs<ExtArgs>
+            result: $Utils.Optional<ServiceSerialsCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3307,6 +3397,7 @@ export namespace Prisma {
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsOmit
     services?: ServicesOmit
     documentCounters?: DocumentCountersOmit
+    serviceSerials?: ServiceSerialsOmit
   }
 
   /* Types for Logging */
@@ -3800,6 +3891,7 @@ export namespace Prisma {
     salesReturnItems: number
     exchangeItemSerialsOld: number
     exchangeItemSerialsNew: number
+    serviceSerials: number
   }
 
   export type ProductSerialsCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3810,6 +3902,7 @@ export namespace Prisma {
     salesReturnItems?: boolean | ProductSerialsCountOutputTypeCountSalesReturnItemsArgs
     exchangeItemSerialsOld?: boolean | ProductSerialsCountOutputTypeCountExchangeItemSerialsOldArgs
     exchangeItemSerialsNew?: boolean | ProductSerialsCountOutputTypeCountExchangeItemSerialsNewArgs
+    serviceSerials?: boolean | ProductSerialsCountOutputTypeCountServiceSerialsArgs
   }
 
   // Custom InputTypes
@@ -3870,6 +3963,13 @@ export namespace Prisma {
    */
   export type ProductSerialsCountOutputTypeCountExchangeItemSerialsNewArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ExchangeItemSerialsWhereInput
+  }
+
+  /**
+   * ProductSerialsCountOutputType without action
+   */
+  export type ProductSerialsCountOutputTypeCountServiceSerialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServiceSerialsWhereInput
   }
 
 
@@ -4207,6 +4307,37 @@ export namespace Prisma {
    */
   export type PurchasesReturnItemsCountOutputTypeCountPurchaseReturnItemSerialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PurchaseReturnItemSerialsWhereInput
+  }
+
+
+  /**
+   * Count Type ServicesCountOutputType
+   */
+
+  export type ServicesCountOutputType = {
+    serviceSerials: number
+  }
+
+  export type ServicesCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    serviceSerials?: boolean | ServicesCountOutputTypeCountServiceSerialsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ServicesCountOutputType without action
+   */
+  export type ServicesCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServicesCountOutputType
+     */
+    select?: ServicesCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ServicesCountOutputType without action
+   */
+  export type ServicesCountOutputTypeCountServiceSerialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServiceSerialsWhereInput
   }
 
 
@@ -15308,6 +15439,7 @@ export namespace Prisma {
     salesReturnItems?: boolean | ProductSerials$salesReturnItemsArgs<ExtArgs>
     exchangeItemSerialsOld?: boolean | ProductSerials$exchangeItemSerialsOldArgs<ExtArgs>
     exchangeItemSerialsNew?: boolean | ProductSerials$exchangeItemSerialsNewArgs<ExtArgs>
+    serviceSerials?: boolean | ProductSerials$serviceSerialsArgs<ExtArgs>
     _count?: boolean | ProductSerialsCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["productSerials"]>
 
@@ -15371,6 +15503,7 @@ export namespace Prisma {
     salesReturnItems?: boolean | ProductSerials$salesReturnItemsArgs<ExtArgs>
     exchangeItemSerialsOld?: boolean | ProductSerials$exchangeItemSerialsOldArgs<ExtArgs>
     exchangeItemSerialsNew?: boolean | ProductSerials$exchangeItemSerialsNewArgs<ExtArgs>
+    serviceSerials?: boolean | ProductSerials$serviceSerialsArgs<ExtArgs>
     _count?: boolean | ProductSerialsCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProductSerialsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -15394,6 +15527,7 @@ export namespace Prisma {
       salesReturnItems: Prisma.$SalesReturnItemsPayload<ExtArgs>[]
       exchangeItemSerialsOld: Prisma.$ExchangeItemSerialsPayload<ExtArgs>[]
       exchangeItemSerialsNew: Prisma.$ExchangeItemSerialsPayload<ExtArgs>[]
+      serviceSerials: Prisma.$ServiceSerialsPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -15811,6 +15945,7 @@ export namespace Prisma {
     salesReturnItems<T extends ProductSerials$salesReturnItemsArgs<ExtArgs> = {}>(args?: Subset<T, ProductSerials$salesReturnItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesReturnItemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     exchangeItemSerialsOld<T extends ProductSerials$exchangeItemSerialsOldArgs<ExtArgs> = {}>(args?: Subset<T, ProductSerials$exchangeItemSerialsOldArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExchangeItemSerialsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     exchangeItemSerialsNew<T extends ProductSerials$exchangeItemSerialsNewArgs<ExtArgs> = {}>(args?: Subset<T, ProductSerials$exchangeItemSerialsNewArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExchangeItemSerialsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    serviceSerials<T extends ProductSerials$serviceSerialsArgs<ExtArgs> = {}>(args?: Subset<T, ProductSerials$serviceSerialsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServiceSerialsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -16451,6 +16586,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ExchangeItemSerialsScalarFieldEnum | ExchangeItemSerialsScalarFieldEnum[]
+  }
+
+  /**
+   * ProductSerials.serviceSerials
+   */
+  export type ProductSerials$serviceSerialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServiceSerials
+     */
+    select?: ServiceSerialsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServiceSerials
+     */
+    omit?: ServiceSerialsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceSerialsInclude<ExtArgs> | null
+    where?: ServiceSerialsWhereInput
+    orderBy?: ServiceSerialsOrderByWithRelationInput | ServiceSerialsOrderByWithRelationInput[]
+    cursor?: ServiceSerialsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ServiceSerialsScalarFieldEnum | ServiceSerialsScalarFieldEnum[]
   }
 
   /**
@@ -21303,6 +21462,8 @@ export namespace Prisma {
     sales_id: number | null
     user_id: number | null
     customer_id: number | null
+    saleAmountAdjustment: number | null
+    salePaidAdjustment: number | null
   }
 
   export type SalesReturnSumAggregateOutputType = {
@@ -21311,6 +21472,8 @@ export namespace Prisma {
     sales_id: number | null
     user_id: number | null
     customer_id: number | null
+    saleAmountAdjustment: number | null
+    salePaidAdjustment: number | null
   }
 
   export type SalesReturnMinAggregateOutputType = {
@@ -21321,6 +21484,8 @@ export namespace Prisma {
     sales_id: number | null
     user_id: number | null
     customer_id: number | null
+    saleAmountAdjustment: number | null
+    salePaidAdjustment: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -21333,6 +21498,8 @@ export namespace Prisma {
     sales_id: number | null
     user_id: number | null
     customer_id: number | null
+    saleAmountAdjustment: number | null
+    salePaidAdjustment: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -21345,6 +21512,8 @@ export namespace Prisma {
     sales_id: number
     user_id: number
     customer_id: number
+    saleAmountAdjustment: number
+    salePaidAdjustment: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -21357,6 +21526,8 @@ export namespace Prisma {
     sales_id?: true
     user_id?: true
     customer_id?: true
+    saleAmountAdjustment?: true
+    salePaidAdjustment?: true
   }
 
   export type SalesReturnSumAggregateInputType = {
@@ -21365,6 +21536,8 @@ export namespace Prisma {
     sales_id?: true
     user_id?: true
     customer_id?: true
+    saleAmountAdjustment?: true
+    salePaidAdjustment?: true
   }
 
   export type SalesReturnMinAggregateInputType = {
@@ -21375,6 +21548,8 @@ export namespace Prisma {
     sales_id?: true
     user_id?: true
     customer_id?: true
+    saleAmountAdjustment?: true
+    salePaidAdjustment?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -21387,6 +21562,8 @@ export namespace Prisma {
     sales_id?: true
     user_id?: true
     customer_id?: true
+    saleAmountAdjustment?: true
+    salePaidAdjustment?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -21399,6 +21576,8 @@ export namespace Prisma {
     sales_id?: true
     user_id?: true
     customer_id?: true
+    saleAmountAdjustment?: true
+    salePaidAdjustment?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -21497,7 +21676,9 @@ export namespace Prisma {
     note: string
     sales_id: number
     user_id: number
-    customer_id: number
+    customer_id: number | null
+    saleAmountAdjustment: number | null
+    salePaidAdjustment: number | null
     createdAt: Date
     updatedAt: Date
     _count: SalesReturnCountAggregateOutputType | null
@@ -21529,11 +21710,13 @@ export namespace Prisma {
     sales_id?: boolean
     user_id?: boolean
     customer_id?: boolean
+    saleAmountAdjustment?: boolean
+    salePaidAdjustment?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     Sales?: boolean | SalesDefaultArgs<ExtArgs>
     Users?: boolean | UsersDefaultArgs<ExtArgs>
-    Customers?: boolean | CustomersDefaultArgs<ExtArgs>
+    Customers?: boolean | SalesReturn$CustomersArgs<ExtArgs>
     SalesReturnItems?: boolean | SalesReturn$SalesReturnItemsArgs<ExtArgs>
     _count?: boolean | SalesReturnCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["salesReturn"]>
@@ -21546,11 +21729,13 @@ export namespace Prisma {
     sales_id?: boolean
     user_id?: boolean
     customer_id?: boolean
+    saleAmountAdjustment?: boolean
+    salePaidAdjustment?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     Sales?: boolean | SalesDefaultArgs<ExtArgs>
     Users?: boolean | UsersDefaultArgs<ExtArgs>
-    Customers?: boolean | CustomersDefaultArgs<ExtArgs>
+    Customers?: boolean | SalesReturn$CustomersArgs<ExtArgs>
   }, ExtArgs["result"]["salesReturn"]>
 
   export type SalesReturnSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -21561,11 +21746,13 @@ export namespace Prisma {
     sales_id?: boolean
     user_id?: boolean
     customer_id?: boolean
+    saleAmountAdjustment?: boolean
+    salePaidAdjustment?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     Sales?: boolean | SalesDefaultArgs<ExtArgs>
     Users?: boolean | UsersDefaultArgs<ExtArgs>
-    Customers?: boolean | CustomersDefaultArgs<ExtArgs>
+    Customers?: boolean | SalesReturn$CustomersArgs<ExtArgs>
   }, ExtArgs["result"]["salesReturn"]>
 
   export type SalesReturnSelectScalar = {
@@ -21576,27 +21763,29 @@ export namespace Prisma {
     sales_id?: boolean
     user_id?: boolean
     customer_id?: boolean
+    saleAmountAdjustment?: boolean
+    salePaidAdjustment?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type SalesReturnOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "returnNo" | "total_payback" | "note" | "sales_id" | "user_id" | "customer_id" | "createdAt" | "updatedAt", ExtArgs["result"]["salesReturn"]>
+  export type SalesReturnOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "returnNo" | "total_payback" | "note" | "sales_id" | "user_id" | "customer_id" | "saleAmountAdjustment" | "salePaidAdjustment" | "createdAt" | "updatedAt", ExtArgs["result"]["salesReturn"]>
   export type SalesReturnInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Sales?: boolean | SalesDefaultArgs<ExtArgs>
     Users?: boolean | UsersDefaultArgs<ExtArgs>
-    Customers?: boolean | CustomersDefaultArgs<ExtArgs>
+    Customers?: boolean | SalesReturn$CustomersArgs<ExtArgs>
     SalesReturnItems?: boolean | SalesReturn$SalesReturnItemsArgs<ExtArgs>
     _count?: boolean | SalesReturnCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type SalesReturnIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Sales?: boolean | SalesDefaultArgs<ExtArgs>
     Users?: boolean | UsersDefaultArgs<ExtArgs>
-    Customers?: boolean | CustomersDefaultArgs<ExtArgs>
+    Customers?: boolean | SalesReturn$CustomersArgs<ExtArgs>
   }
   export type SalesReturnIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Sales?: boolean | SalesDefaultArgs<ExtArgs>
     Users?: boolean | UsersDefaultArgs<ExtArgs>
-    Customers?: boolean | CustomersDefaultArgs<ExtArgs>
+    Customers?: boolean | SalesReturn$CustomersArgs<ExtArgs>
   }
 
   export type $SalesReturnPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -21604,7 +21793,7 @@ export namespace Prisma {
     objects: {
       Sales: Prisma.$SalesPayload<ExtArgs>
       Users: Prisma.$UsersPayload<ExtArgs>
-      Customers: Prisma.$CustomersPayload<ExtArgs>
+      Customers: Prisma.$CustomersPayload<ExtArgs> | null
       SalesReturnItems: Prisma.$SalesReturnItemsPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -21614,7 +21803,12 @@ export namespace Prisma {
       note: string
       sales_id: number
       user_id: number
-      customer_id: number
+      customer_id: number | null
+      /**
+       * How much this document changed the original sale (null = created before this was recorded)
+       */
+      saleAmountAdjustment: number | null
+      salePaidAdjustment: number | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["salesReturn"]>
@@ -22013,7 +22207,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     Sales<T extends SalesDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SalesDefaultArgs<ExtArgs>>): Prisma__SalesClient<$Result.GetResult<Prisma.$SalesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     Users<T extends UsersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsersDefaultArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    Customers<T extends CustomersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomersDefaultArgs<ExtArgs>>): Prisma__CustomersClient<$Result.GetResult<Prisma.$CustomersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    Customers<T extends SalesReturn$CustomersArgs<ExtArgs> = {}>(args?: Subset<T, SalesReturn$CustomersArgs<ExtArgs>>): Prisma__CustomersClient<$Result.GetResult<Prisma.$CustomersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     SalesReturnItems<T extends SalesReturn$SalesReturnItemsArgs<ExtArgs> = {}>(args?: Subset<T, SalesReturn$SalesReturnItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesReturnItemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -22051,6 +22245,8 @@ export namespace Prisma {
     readonly sales_id: FieldRef<"SalesReturn", 'Int'>
     readonly user_id: FieldRef<"SalesReturn", 'Int'>
     readonly customer_id: FieldRef<"SalesReturn", 'Int'>
+    readonly saleAmountAdjustment: FieldRef<"SalesReturn", 'Int'>
+    readonly salePaidAdjustment: FieldRef<"SalesReturn", 'Int'>
     readonly createdAt: FieldRef<"SalesReturn", 'DateTime'>
     readonly updatedAt: FieldRef<"SalesReturn", 'DateTime'>
   }
@@ -22446,6 +22642,25 @@ export namespace Prisma {
      * Limit how many SalesReturns to delete.
      */
     limit?: number
+  }
+
+  /**
+   * SalesReturn.Customers
+   */
+  export type SalesReturn$CustomersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customers
+     */
+    select?: CustomersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customers
+     */
+    omit?: CustomersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomersInclude<ExtArgs> | null
+    where?: CustomersWhereInput
   }
 
   /**
@@ -24850,6 +25065,8 @@ export namespace Prisma {
     sales_id: number | null
     user_id: number | null
     customer_id: number | null
+    saleAmountAdjustment: number | null
+    salePaidAdjustment: number | null
   }
 
   export type ExchangesSumAggregateOutputType = {
@@ -24859,6 +25076,8 @@ export namespace Prisma {
     sales_id: number | null
     user_id: number | null
     customer_id: number | null
+    saleAmountAdjustment: number | null
+    salePaidAdjustment: number | null
   }
 
   export type ExchangesMinAggregateOutputType = {
@@ -24870,6 +25089,8 @@ export namespace Prisma {
     sales_id: number | null
     user_id: number | null
     customer_id: number | null
+    saleAmountAdjustment: number | null
+    salePaidAdjustment: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -24883,6 +25104,8 @@ export namespace Prisma {
     sales_id: number | null
     user_id: number | null
     customer_id: number | null
+    saleAmountAdjustment: number | null
+    salePaidAdjustment: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -24896,6 +25119,8 @@ export namespace Prisma {
     sales_id: number
     user_id: number
     customer_id: number
+    saleAmountAdjustment: number
+    salePaidAdjustment: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -24909,6 +25134,8 @@ export namespace Prisma {
     sales_id?: true
     user_id?: true
     customer_id?: true
+    saleAmountAdjustment?: true
+    salePaidAdjustment?: true
   }
 
   export type ExchangesSumAggregateInputType = {
@@ -24918,6 +25145,8 @@ export namespace Prisma {
     sales_id?: true
     user_id?: true
     customer_id?: true
+    saleAmountAdjustment?: true
+    salePaidAdjustment?: true
   }
 
   export type ExchangesMinAggregateInputType = {
@@ -24929,6 +25158,8 @@ export namespace Prisma {
     sales_id?: true
     user_id?: true
     customer_id?: true
+    saleAmountAdjustment?: true
+    salePaidAdjustment?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -24942,6 +25173,8 @@ export namespace Prisma {
     sales_id?: true
     user_id?: true
     customer_id?: true
+    saleAmountAdjustment?: true
+    salePaidAdjustment?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -24955,6 +25188,8 @@ export namespace Prisma {
     sales_id?: true
     user_id?: true
     customer_id?: true
+    saleAmountAdjustment?: true
+    salePaidAdjustment?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -25054,7 +25289,9 @@ export namespace Prisma {
     note: string
     sales_id: number
     user_id: number
-    customer_id: number
+    customer_id: number | null
+    saleAmountAdjustment: number | null
+    salePaidAdjustment: number | null
     createdAt: Date
     updatedAt: Date
     _count: ExchangesCountAggregateOutputType | null
@@ -25087,6 +25324,8 @@ export namespace Prisma {
     sales_id?: boolean
     user_id?: boolean
     customer_id?: boolean
+    saleAmountAdjustment?: boolean
+    salePaidAdjustment?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     Sales?: boolean | Exchanges$SalesArgs<ExtArgs>
@@ -25105,6 +25344,8 @@ export namespace Prisma {
     sales_id?: boolean
     user_id?: boolean
     customer_id?: boolean
+    saleAmountAdjustment?: boolean
+    salePaidAdjustment?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     Sales?: boolean | Exchanges$SalesArgs<ExtArgs>
@@ -25121,6 +25362,8 @@ export namespace Prisma {
     sales_id?: boolean
     user_id?: boolean
     customer_id?: boolean
+    saleAmountAdjustment?: boolean
+    salePaidAdjustment?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     Sales?: boolean | Exchanges$SalesArgs<ExtArgs>
@@ -25137,11 +25380,13 @@ export namespace Prisma {
     sales_id?: boolean
     user_id?: boolean
     customer_id?: boolean
+    saleAmountAdjustment?: boolean
+    salePaidAdjustment?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ExchangesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "exchangeNo" | "totalPaid" | "totalPayback" | "note" | "sales_id" | "user_id" | "customer_id" | "createdAt" | "updatedAt", ExtArgs["result"]["exchanges"]>
+  export type ExchangesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "exchangeNo" | "totalPaid" | "totalPayback" | "note" | "sales_id" | "user_id" | "customer_id" | "saleAmountAdjustment" | "salePaidAdjustment" | "createdAt" | "updatedAt", ExtArgs["result"]["exchanges"]>
   export type ExchangesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Sales?: boolean | Exchanges$SalesArgs<ExtArgs>
     Users?: boolean | Exchanges$UsersArgs<ExtArgs>
@@ -25176,7 +25421,12 @@ export namespace Prisma {
       note: string
       sales_id: number
       user_id: number
-      customer_id: number
+      customer_id: number | null
+      /**
+       * How much this document changed the original sale (null = created before this was recorded)
+       */
+      saleAmountAdjustment: number | null
+      salePaidAdjustment: number | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["exchanges"]>
@@ -25614,6 +25864,8 @@ export namespace Prisma {
     readonly sales_id: FieldRef<"Exchanges", 'Int'>
     readonly user_id: FieldRef<"Exchanges", 'Int'>
     readonly customer_id: FieldRef<"Exchanges", 'Int'>
+    readonly saleAmountAdjustment: FieldRef<"Exchanges", 'Int'>
+    readonly salePaidAdjustment: FieldRef<"Exchanges", 'Int'>
     readonly createdAt: FieldRef<"Exchanges", 'DateTime'>
     readonly updatedAt: FieldRef<"Exchanges", 'DateTime'>
   }
@@ -35728,6 +35980,8 @@ export namespace Prisma {
     updatedAt?: boolean
     Customers?: boolean | Services$CustomersArgs<ExtArgs>
     Users?: boolean | Services$UsersArgs<ExtArgs>
+    serviceSerials?: boolean | Services$serviceSerialsArgs<ExtArgs>
+    _count?: boolean | ServicesCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["services"]>
 
   export type ServicesSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -35777,6 +36031,8 @@ export namespace Prisma {
   export type ServicesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Customers?: boolean | Services$CustomersArgs<ExtArgs>
     Users?: boolean | Services$UsersArgs<ExtArgs>
+    serviceSerials?: boolean | Services$serviceSerialsArgs<ExtArgs>
+    _count?: boolean | ServicesCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ServicesIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Customers?: boolean | Services$CustomersArgs<ExtArgs>
@@ -35792,6 +36048,7 @@ export namespace Prisma {
     objects: {
       Customers: Prisma.$CustomersPayload<ExtArgs> | null
       Users: Prisma.$UsersPayload<ExtArgs> | null
+      serviceSerials: Prisma.$ServiceSerialsPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -36200,6 +36457,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     Customers<T extends Services$CustomersArgs<ExtArgs> = {}>(args?: Subset<T, Services$CustomersArgs<ExtArgs>>): Prisma__CustomersClient<$Result.GetResult<Prisma.$CustomersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     Users<T extends Services$UsersArgs<ExtArgs> = {}>(args?: Subset<T, Services$UsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    serviceSerials<T extends Services$serviceSerialsArgs<ExtArgs> = {}>(args?: Subset<T, Services$serviceSerialsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServiceSerialsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -36670,6 +36928,30 @@ export namespace Prisma {
      */
     include?: UsersInclude<ExtArgs> | null
     where?: UsersWhereInput
+  }
+
+  /**
+   * Services.serviceSerials
+   */
+  export type Services$serviceSerialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServiceSerials
+     */
+    select?: ServiceSerialsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServiceSerials
+     */
+    omit?: ServiceSerialsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceSerialsInclude<ExtArgs> | null
+    where?: ServiceSerialsWhereInput
+    orderBy?: ServiceSerialsOrderByWithRelationInput | ServiceSerialsOrderByWithRelationInput[]
+    cursor?: ServiceSerialsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ServiceSerialsScalarFieldEnum | ServiceSerialsScalarFieldEnum[]
   }
 
   /**
@@ -37695,6 +37977,1114 @@ export namespace Prisma {
 
 
   /**
+   * Model ServiceSerials
+   */
+
+  export type AggregateServiceSerials = {
+    _count: ServiceSerialsCountAggregateOutputType | null
+    _avg: ServiceSerialsAvgAggregateOutputType | null
+    _sum: ServiceSerialsSumAggregateOutputType | null
+    _min: ServiceSerialsMinAggregateOutputType | null
+    _max: ServiceSerialsMaxAggregateOutputType | null
+  }
+
+  export type ServiceSerialsAvgAggregateOutputType = {
+    id: number | null
+    service_id: number | null
+    serial_id: number | null
+  }
+
+  export type ServiceSerialsSumAggregateOutputType = {
+    id: number | null
+    service_id: number | null
+    serial_id: number | null
+  }
+
+  export type ServiceSerialsMinAggregateOutputType = {
+    id: number | null
+    service_id: number | null
+    serial_id: number | null
+    previousStatus: $Enums.SerialStatus | null
+    createdAt: Date | null
+  }
+
+  export type ServiceSerialsMaxAggregateOutputType = {
+    id: number | null
+    service_id: number | null
+    serial_id: number | null
+    previousStatus: $Enums.SerialStatus | null
+    createdAt: Date | null
+  }
+
+  export type ServiceSerialsCountAggregateOutputType = {
+    id: number
+    service_id: number
+    serial_id: number
+    previousStatus: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ServiceSerialsAvgAggregateInputType = {
+    id?: true
+    service_id?: true
+    serial_id?: true
+  }
+
+  export type ServiceSerialsSumAggregateInputType = {
+    id?: true
+    service_id?: true
+    serial_id?: true
+  }
+
+  export type ServiceSerialsMinAggregateInputType = {
+    id?: true
+    service_id?: true
+    serial_id?: true
+    previousStatus?: true
+    createdAt?: true
+  }
+
+  export type ServiceSerialsMaxAggregateInputType = {
+    id?: true
+    service_id?: true
+    serial_id?: true
+    previousStatus?: true
+    createdAt?: true
+  }
+
+  export type ServiceSerialsCountAggregateInputType = {
+    id?: true
+    service_id?: true
+    serial_id?: true
+    previousStatus?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ServiceSerialsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ServiceSerials to aggregate.
+     */
+    where?: ServiceSerialsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServiceSerials to fetch.
+     */
+    orderBy?: ServiceSerialsOrderByWithRelationInput | ServiceSerialsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ServiceSerialsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServiceSerials from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServiceSerials.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ServiceSerials
+    **/
+    _count?: true | ServiceSerialsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ServiceSerialsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ServiceSerialsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ServiceSerialsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ServiceSerialsMaxAggregateInputType
+  }
+
+  export type GetServiceSerialsAggregateType<T extends ServiceSerialsAggregateArgs> = {
+        [P in keyof T & keyof AggregateServiceSerials]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateServiceSerials[P]>
+      : GetScalarType<T[P], AggregateServiceSerials[P]>
+  }
+
+
+
+
+  export type ServiceSerialsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServiceSerialsWhereInput
+    orderBy?: ServiceSerialsOrderByWithAggregationInput | ServiceSerialsOrderByWithAggregationInput[]
+    by: ServiceSerialsScalarFieldEnum[] | ServiceSerialsScalarFieldEnum
+    having?: ServiceSerialsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ServiceSerialsCountAggregateInputType | true
+    _avg?: ServiceSerialsAvgAggregateInputType
+    _sum?: ServiceSerialsSumAggregateInputType
+    _min?: ServiceSerialsMinAggregateInputType
+    _max?: ServiceSerialsMaxAggregateInputType
+  }
+
+  export type ServiceSerialsGroupByOutputType = {
+    id: number
+    service_id: number
+    serial_id: number
+    previousStatus: $Enums.SerialStatus
+    createdAt: Date
+    _count: ServiceSerialsCountAggregateOutputType | null
+    _avg: ServiceSerialsAvgAggregateOutputType | null
+    _sum: ServiceSerialsSumAggregateOutputType | null
+    _min: ServiceSerialsMinAggregateOutputType | null
+    _max: ServiceSerialsMaxAggregateOutputType | null
+  }
+
+  type GetServiceSerialsGroupByPayload<T extends ServiceSerialsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ServiceSerialsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ServiceSerialsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ServiceSerialsGroupByOutputType[P]>
+            : GetScalarType<T[P], ServiceSerialsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ServiceSerialsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    service_id?: boolean
+    serial_id?: boolean
+    previousStatus?: boolean
+    createdAt?: boolean
+    Services?: boolean | ServicesDefaultArgs<ExtArgs>
+    ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["serviceSerials"]>
+
+  export type ServiceSerialsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    service_id?: boolean
+    serial_id?: boolean
+    previousStatus?: boolean
+    createdAt?: boolean
+    Services?: boolean | ServicesDefaultArgs<ExtArgs>
+    ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["serviceSerials"]>
+
+  export type ServiceSerialsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    service_id?: boolean
+    serial_id?: boolean
+    previousStatus?: boolean
+    createdAt?: boolean
+    Services?: boolean | ServicesDefaultArgs<ExtArgs>
+    ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["serviceSerials"]>
+
+  export type ServiceSerialsSelectScalar = {
+    id?: boolean
+    service_id?: boolean
+    serial_id?: boolean
+    previousStatus?: boolean
+    createdAt?: boolean
+  }
+
+  export type ServiceSerialsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "service_id" | "serial_id" | "previousStatus" | "createdAt", ExtArgs["result"]["serviceSerials"]>
+  export type ServiceSerialsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    Services?: boolean | ServicesDefaultArgs<ExtArgs>
+    ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
+  }
+  export type ServiceSerialsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    Services?: boolean | ServicesDefaultArgs<ExtArgs>
+    ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
+  }
+  export type ServiceSerialsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    Services?: boolean | ServicesDefaultArgs<ExtArgs>
+    ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
+  }
+
+  export type $ServiceSerialsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ServiceSerials"
+    objects: {
+      Services: Prisma.$ServicesPayload<ExtArgs>
+      ProductSerials: Prisma.$ProductSerialsPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      service_id: number
+      serial_id: number
+      previousStatus: $Enums.SerialStatus
+      createdAt: Date
+    }, ExtArgs["result"]["serviceSerials"]>
+    composites: {}
+  }
+
+  type ServiceSerialsGetPayload<S extends boolean | null | undefined | ServiceSerialsDefaultArgs> = $Result.GetResult<Prisma.$ServiceSerialsPayload, S>
+
+  type ServiceSerialsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ServiceSerialsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ServiceSerialsCountAggregateInputType | true
+    }
+
+  export interface ServiceSerialsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ServiceSerials'], meta: { name: 'ServiceSerials' } }
+    /**
+     * Find zero or one ServiceSerials that matches the filter.
+     * @param {ServiceSerialsFindUniqueArgs} args - Arguments to find a ServiceSerials
+     * @example
+     * // Get one ServiceSerials
+     * const serviceSerials = await prisma.serviceSerials.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ServiceSerialsFindUniqueArgs>(args: SelectSubset<T, ServiceSerialsFindUniqueArgs<ExtArgs>>): Prisma__ServiceSerialsClient<$Result.GetResult<Prisma.$ServiceSerialsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ServiceSerials that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ServiceSerialsFindUniqueOrThrowArgs} args - Arguments to find a ServiceSerials
+     * @example
+     * // Get one ServiceSerials
+     * const serviceSerials = await prisma.serviceSerials.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ServiceSerialsFindUniqueOrThrowArgs>(args: SelectSubset<T, ServiceSerialsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ServiceSerialsClient<$Result.GetResult<Prisma.$ServiceSerialsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ServiceSerials that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServiceSerialsFindFirstArgs} args - Arguments to find a ServiceSerials
+     * @example
+     * // Get one ServiceSerials
+     * const serviceSerials = await prisma.serviceSerials.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ServiceSerialsFindFirstArgs>(args?: SelectSubset<T, ServiceSerialsFindFirstArgs<ExtArgs>>): Prisma__ServiceSerialsClient<$Result.GetResult<Prisma.$ServiceSerialsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ServiceSerials that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServiceSerialsFindFirstOrThrowArgs} args - Arguments to find a ServiceSerials
+     * @example
+     * // Get one ServiceSerials
+     * const serviceSerials = await prisma.serviceSerials.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ServiceSerialsFindFirstOrThrowArgs>(args?: SelectSubset<T, ServiceSerialsFindFirstOrThrowArgs<ExtArgs>>): Prisma__ServiceSerialsClient<$Result.GetResult<Prisma.$ServiceSerialsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ServiceSerials that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServiceSerialsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ServiceSerials
+     * const serviceSerials = await prisma.serviceSerials.findMany()
+     * 
+     * // Get first 10 ServiceSerials
+     * const serviceSerials = await prisma.serviceSerials.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const serviceSerialsWithIdOnly = await prisma.serviceSerials.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ServiceSerialsFindManyArgs>(args?: SelectSubset<T, ServiceSerialsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServiceSerialsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ServiceSerials.
+     * @param {ServiceSerialsCreateArgs} args - Arguments to create a ServiceSerials.
+     * @example
+     * // Create one ServiceSerials
+     * const ServiceSerials = await prisma.serviceSerials.create({
+     *   data: {
+     *     // ... data to create a ServiceSerials
+     *   }
+     * })
+     * 
+     */
+    create<T extends ServiceSerialsCreateArgs>(args: SelectSubset<T, ServiceSerialsCreateArgs<ExtArgs>>): Prisma__ServiceSerialsClient<$Result.GetResult<Prisma.$ServiceSerialsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ServiceSerials.
+     * @param {ServiceSerialsCreateManyArgs} args - Arguments to create many ServiceSerials.
+     * @example
+     * // Create many ServiceSerials
+     * const serviceSerials = await prisma.serviceSerials.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ServiceSerialsCreateManyArgs>(args?: SelectSubset<T, ServiceSerialsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ServiceSerials and returns the data saved in the database.
+     * @param {ServiceSerialsCreateManyAndReturnArgs} args - Arguments to create many ServiceSerials.
+     * @example
+     * // Create many ServiceSerials
+     * const serviceSerials = await prisma.serviceSerials.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ServiceSerials and only return the `id`
+     * const serviceSerialsWithIdOnly = await prisma.serviceSerials.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ServiceSerialsCreateManyAndReturnArgs>(args?: SelectSubset<T, ServiceSerialsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServiceSerialsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ServiceSerials.
+     * @param {ServiceSerialsDeleteArgs} args - Arguments to delete one ServiceSerials.
+     * @example
+     * // Delete one ServiceSerials
+     * const ServiceSerials = await prisma.serviceSerials.delete({
+     *   where: {
+     *     // ... filter to delete one ServiceSerials
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ServiceSerialsDeleteArgs>(args: SelectSubset<T, ServiceSerialsDeleteArgs<ExtArgs>>): Prisma__ServiceSerialsClient<$Result.GetResult<Prisma.$ServiceSerialsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ServiceSerials.
+     * @param {ServiceSerialsUpdateArgs} args - Arguments to update one ServiceSerials.
+     * @example
+     * // Update one ServiceSerials
+     * const serviceSerials = await prisma.serviceSerials.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ServiceSerialsUpdateArgs>(args: SelectSubset<T, ServiceSerialsUpdateArgs<ExtArgs>>): Prisma__ServiceSerialsClient<$Result.GetResult<Prisma.$ServiceSerialsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ServiceSerials.
+     * @param {ServiceSerialsDeleteManyArgs} args - Arguments to filter ServiceSerials to delete.
+     * @example
+     * // Delete a few ServiceSerials
+     * const { count } = await prisma.serviceSerials.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ServiceSerialsDeleteManyArgs>(args?: SelectSubset<T, ServiceSerialsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ServiceSerials.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServiceSerialsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ServiceSerials
+     * const serviceSerials = await prisma.serviceSerials.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ServiceSerialsUpdateManyArgs>(args: SelectSubset<T, ServiceSerialsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ServiceSerials and returns the data updated in the database.
+     * @param {ServiceSerialsUpdateManyAndReturnArgs} args - Arguments to update many ServiceSerials.
+     * @example
+     * // Update many ServiceSerials
+     * const serviceSerials = await prisma.serviceSerials.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ServiceSerials and only return the `id`
+     * const serviceSerialsWithIdOnly = await prisma.serviceSerials.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ServiceSerialsUpdateManyAndReturnArgs>(args: SelectSubset<T, ServiceSerialsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServiceSerialsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ServiceSerials.
+     * @param {ServiceSerialsUpsertArgs} args - Arguments to update or create a ServiceSerials.
+     * @example
+     * // Update or create a ServiceSerials
+     * const serviceSerials = await prisma.serviceSerials.upsert({
+     *   create: {
+     *     // ... data to create a ServiceSerials
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ServiceSerials we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ServiceSerialsUpsertArgs>(args: SelectSubset<T, ServiceSerialsUpsertArgs<ExtArgs>>): Prisma__ServiceSerialsClient<$Result.GetResult<Prisma.$ServiceSerialsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ServiceSerials.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServiceSerialsCountArgs} args - Arguments to filter ServiceSerials to count.
+     * @example
+     * // Count the number of ServiceSerials
+     * const count = await prisma.serviceSerials.count({
+     *   where: {
+     *     // ... the filter for the ServiceSerials we want to count
+     *   }
+     * })
+    **/
+    count<T extends ServiceSerialsCountArgs>(
+      args?: Subset<T, ServiceSerialsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ServiceSerialsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ServiceSerials.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServiceSerialsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ServiceSerialsAggregateArgs>(args: Subset<T, ServiceSerialsAggregateArgs>): Prisma.PrismaPromise<GetServiceSerialsAggregateType<T>>
+
+    /**
+     * Group by ServiceSerials.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServiceSerialsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ServiceSerialsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ServiceSerialsGroupByArgs['orderBy'] }
+        : { orderBy?: ServiceSerialsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ServiceSerialsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetServiceSerialsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ServiceSerials model
+   */
+  readonly fields: ServiceSerialsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ServiceSerials.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ServiceSerialsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    Services<T extends ServicesDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ServicesDefaultArgs<ExtArgs>>): Prisma__ServicesClient<$Result.GetResult<Prisma.$ServicesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    ProductSerials<T extends ProductSerialsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductSerialsDefaultArgs<ExtArgs>>): Prisma__ProductSerialsClient<$Result.GetResult<Prisma.$ProductSerialsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ServiceSerials model
+   */
+  interface ServiceSerialsFieldRefs {
+    readonly id: FieldRef<"ServiceSerials", 'Int'>
+    readonly service_id: FieldRef<"ServiceSerials", 'Int'>
+    readonly serial_id: FieldRef<"ServiceSerials", 'Int'>
+    readonly previousStatus: FieldRef<"ServiceSerials", 'SerialStatus'>
+    readonly createdAt: FieldRef<"ServiceSerials", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ServiceSerials findUnique
+   */
+  export type ServiceSerialsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServiceSerials
+     */
+    select?: ServiceSerialsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServiceSerials
+     */
+    omit?: ServiceSerialsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceSerialsInclude<ExtArgs> | null
+    /**
+     * Filter, which ServiceSerials to fetch.
+     */
+    where: ServiceSerialsWhereUniqueInput
+  }
+
+  /**
+   * ServiceSerials findUniqueOrThrow
+   */
+  export type ServiceSerialsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServiceSerials
+     */
+    select?: ServiceSerialsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServiceSerials
+     */
+    omit?: ServiceSerialsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceSerialsInclude<ExtArgs> | null
+    /**
+     * Filter, which ServiceSerials to fetch.
+     */
+    where: ServiceSerialsWhereUniqueInput
+  }
+
+  /**
+   * ServiceSerials findFirst
+   */
+  export type ServiceSerialsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServiceSerials
+     */
+    select?: ServiceSerialsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServiceSerials
+     */
+    omit?: ServiceSerialsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceSerialsInclude<ExtArgs> | null
+    /**
+     * Filter, which ServiceSerials to fetch.
+     */
+    where?: ServiceSerialsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServiceSerials to fetch.
+     */
+    orderBy?: ServiceSerialsOrderByWithRelationInput | ServiceSerialsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ServiceSerials.
+     */
+    cursor?: ServiceSerialsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServiceSerials from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServiceSerials.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ServiceSerials.
+     */
+    distinct?: ServiceSerialsScalarFieldEnum | ServiceSerialsScalarFieldEnum[]
+  }
+
+  /**
+   * ServiceSerials findFirstOrThrow
+   */
+  export type ServiceSerialsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServiceSerials
+     */
+    select?: ServiceSerialsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServiceSerials
+     */
+    omit?: ServiceSerialsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceSerialsInclude<ExtArgs> | null
+    /**
+     * Filter, which ServiceSerials to fetch.
+     */
+    where?: ServiceSerialsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServiceSerials to fetch.
+     */
+    orderBy?: ServiceSerialsOrderByWithRelationInput | ServiceSerialsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ServiceSerials.
+     */
+    cursor?: ServiceSerialsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServiceSerials from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServiceSerials.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ServiceSerials.
+     */
+    distinct?: ServiceSerialsScalarFieldEnum | ServiceSerialsScalarFieldEnum[]
+  }
+
+  /**
+   * ServiceSerials findMany
+   */
+  export type ServiceSerialsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServiceSerials
+     */
+    select?: ServiceSerialsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServiceSerials
+     */
+    omit?: ServiceSerialsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceSerialsInclude<ExtArgs> | null
+    /**
+     * Filter, which ServiceSerials to fetch.
+     */
+    where?: ServiceSerialsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServiceSerials to fetch.
+     */
+    orderBy?: ServiceSerialsOrderByWithRelationInput | ServiceSerialsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ServiceSerials.
+     */
+    cursor?: ServiceSerialsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServiceSerials from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServiceSerials.
+     */
+    skip?: number
+    distinct?: ServiceSerialsScalarFieldEnum | ServiceSerialsScalarFieldEnum[]
+  }
+
+  /**
+   * ServiceSerials create
+   */
+  export type ServiceSerialsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServiceSerials
+     */
+    select?: ServiceSerialsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServiceSerials
+     */
+    omit?: ServiceSerialsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceSerialsInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ServiceSerials.
+     */
+    data: XOR<ServiceSerialsCreateInput, ServiceSerialsUncheckedCreateInput>
+  }
+
+  /**
+   * ServiceSerials createMany
+   */
+  export type ServiceSerialsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ServiceSerials.
+     */
+    data: ServiceSerialsCreateManyInput | ServiceSerialsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ServiceSerials createManyAndReturn
+   */
+  export type ServiceSerialsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServiceSerials
+     */
+    select?: ServiceSerialsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServiceSerials
+     */
+    omit?: ServiceSerialsOmit<ExtArgs> | null
+    /**
+     * The data used to create many ServiceSerials.
+     */
+    data: ServiceSerialsCreateManyInput | ServiceSerialsCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceSerialsIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ServiceSerials update
+   */
+  export type ServiceSerialsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServiceSerials
+     */
+    select?: ServiceSerialsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServiceSerials
+     */
+    omit?: ServiceSerialsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceSerialsInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ServiceSerials.
+     */
+    data: XOR<ServiceSerialsUpdateInput, ServiceSerialsUncheckedUpdateInput>
+    /**
+     * Choose, which ServiceSerials to update.
+     */
+    where: ServiceSerialsWhereUniqueInput
+  }
+
+  /**
+   * ServiceSerials updateMany
+   */
+  export type ServiceSerialsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ServiceSerials.
+     */
+    data: XOR<ServiceSerialsUpdateManyMutationInput, ServiceSerialsUncheckedUpdateManyInput>
+    /**
+     * Filter which ServiceSerials to update
+     */
+    where?: ServiceSerialsWhereInput
+    /**
+     * Limit how many ServiceSerials to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ServiceSerials updateManyAndReturn
+   */
+  export type ServiceSerialsUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServiceSerials
+     */
+    select?: ServiceSerialsSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServiceSerials
+     */
+    omit?: ServiceSerialsOmit<ExtArgs> | null
+    /**
+     * The data used to update ServiceSerials.
+     */
+    data: XOR<ServiceSerialsUpdateManyMutationInput, ServiceSerialsUncheckedUpdateManyInput>
+    /**
+     * Filter which ServiceSerials to update
+     */
+    where?: ServiceSerialsWhereInput
+    /**
+     * Limit how many ServiceSerials to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceSerialsIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ServiceSerials upsert
+   */
+  export type ServiceSerialsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServiceSerials
+     */
+    select?: ServiceSerialsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServiceSerials
+     */
+    omit?: ServiceSerialsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceSerialsInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ServiceSerials to update in case it exists.
+     */
+    where: ServiceSerialsWhereUniqueInput
+    /**
+     * In case the ServiceSerials found by the `where` argument doesn't exist, create a new ServiceSerials with this data.
+     */
+    create: XOR<ServiceSerialsCreateInput, ServiceSerialsUncheckedCreateInput>
+    /**
+     * In case the ServiceSerials was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ServiceSerialsUpdateInput, ServiceSerialsUncheckedUpdateInput>
+  }
+
+  /**
+   * ServiceSerials delete
+   */
+  export type ServiceSerialsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServiceSerials
+     */
+    select?: ServiceSerialsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServiceSerials
+     */
+    omit?: ServiceSerialsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceSerialsInclude<ExtArgs> | null
+    /**
+     * Filter which ServiceSerials to delete.
+     */
+    where: ServiceSerialsWhereUniqueInput
+  }
+
+  /**
+   * ServiceSerials deleteMany
+   */
+  export type ServiceSerialsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ServiceSerials to delete
+     */
+    where?: ServiceSerialsWhereInput
+    /**
+     * Limit how many ServiceSerials to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ServiceSerials without action
+   */
+  export type ServiceSerialsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServiceSerials
+     */
+    select?: ServiceSerialsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServiceSerials
+     */
+    omit?: ServiceSerialsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceSerialsInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -37901,6 +39291,8 @@ export namespace Prisma {
     sales_id: 'sales_id',
     user_id: 'user_id',
     customer_id: 'customer_id',
+    saleAmountAdjustment: 'saleAmountAdjustment',
+    salePaidAdjustment: 'salePaidAdjustment',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -37940,6 +39332,8 @@ export namespace Prisma {
     sales_id: 'sales_id',
     user_id: 'user_id',
     customer_id: 'customer_id',
+    saleAmountAdjustment: 'saleAmountAdjustment',
+    salePaidAdjustment: 'salePaidAdjustment',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -38072,6 +39466,17 @@ export namespace Prisma {
   };
 
   export type DocumentCountersScalarFieldEnum = (typeof DocumentCountersScalarFieldEnum)[keyof typeof DocumentCountersScalarFieldEnum]
+
+
+  export const ServiceSerialsScalarFieldEnum: {
+    id: 'id',
+    service_id: 'service_id',
+    serial_id: 'serial_id',
+    previousStatus: 'previousStatus',
+    createdAt: 'createdAt'
+  };
+
+  export type ServiceSerialsScalarFieldEnum = (typeof ServiceSerialsScalarFieldEnum)[keyof typeof ServiceSerialsScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -38942,6 +40347,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsListRelationFilter
     exchangeItemSerialsOld?: ExchangeItemSerialsListRelationFilter
     exchangeItemSerialsNew?: ExchangeItemSerialsListRelationFilter
+    serviceSerials?: ServiceSerialsListRelationFilter
   }
 
   export type ProductSerialsOrderByWithRelationInput = {
@@ -38966,6 +40372,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsOrderByRelationAggregateInput
     exchangeItemSerialsOld?: ExchangeItemSerialsOrderByRelationAggregateInput
     exchangeItemSerialsNew?: ExchangeItemSerialsOrderByRelationAggregateInput
+    serviceSerials?: ServiceSerialsOrderByRelationAggregateInput
   }
 
   export type ProductSerialsWhereUniqueInput = Prisma.AtLeast<{
@@ -38993,6 +40400,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsListRelationFilter
     exchangeItemSerialsOld?: ExchangeItemSerialsListRelationFilter
     exchangeItemSerialsNew?: ExchangeItemSerialsListRelationFilter
+    serviceSerials?: ServiceSerialsListRelationFilter
   }, "id" | "serial">
 
   export type ProductSerialsOrderByWithAggregationInput = {
@@ -39358,12 +40766,14 @@ export namespace Prisma {
     note?: StringFilter<"SalesReturn"> | string
     sales_id?: IntFilter<"SalesReturn"> | number
     user_id?: IntFilter<"SalesReturn"> | number
-    customer_id?: IntFilter<"SalesReturn"> | number
+    customer_id?: IntNullableFilter<"SalesReturn"> | number | null
+    saleAmountAdjustment?: IntNullableFilter<"SalesReturn"> | number | null
+    salePaidAdjustment?: IntNullableFilter<"SalesReturn"> | number | null
     createdAt?: DateTimeFilter<"SalesReturn"> | Date | string
     updatedAt?: DateTimeFilter<"SalesReturn"> | Date | string
     Sales?: XOR<SalesScalarRelationFilter, SalesWhereInput>
     Users?: XOR<UsersScalarRelationFilter, UsersWhereInput>
-    Customers?: XOR<CustomersScalarRelationFilter, CustomersWhereInput>
+    Customers?: XOR<CustomersNullableScalarRelationFilter, CustomersWhereInput> | null
     SalesReturnItems?: SalesReturnItemsListRelationFilter
   }
 
@@ -39374,7 +40784,9 @@ export namespace Prisma {
     note?: SortOrder
     sales_id?: SortOrder
     user_id?: SortOrder
-    customer_id?: SortOrder
+    customer_id?: SortOrderInput | SortOrder
+    saleAmountAdjustment?: SortOrderInput | SortOrder
+    salePaidAdjustment?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     Sales?: SalesOrderByWithRelationInput
@@ -39393,12 +40805,14 @@ export namespace Prisma {
     note?: StringFilter<"SalesReturn"> | string
     sales_id?: IntFilter<"SalesReturn"> | number
     user_id?: IntFilter<"SalesReturn"> | number
-    customer_id?: IntFilter<"SalesReturn"> | number
+    customer_id?: IntNullableFilter<"SalesReturn"> | number | null
+    saleAmountAdjustment?: IntNullableFilter<"SalesReturn"> | number | null
+    salePaidAdjustment?: IntNullableFilter<"SalesReturn"> | number | null
     createdAt?: DateTimeFilter<"SalesReturn"> | Date | string
     updatedAt?: DateTimeFilter<"SalesReturn"> | Date | string
     Sales?: XOR<SalesScalarRelationFilter, SalesWhereInput>
     Users?: XOR<UsersScalarRelationFilter, UsersWhereInput>
-    Customers?: XOR<CustomersScalarRelationFilter, CustomersWhereInput>
+    Customers?: XOR<CustomersNullableScalarRelationFilter, CustomersWhereInput> | null
     SalesReturnItems?: SalesReturnItemsListRelationFilter
   }, "id" | "returnNo">
 
@@ -39409,7 +40823,9 @@ export namespace Prisma {
     note?: SortOrder
     sales_id?: SortOrder
     user_id?: SortOrder
-    customer_id?: SortOrder
+    customer_id?: SortOrderInput | SortOrder
+    saleAmountAdjustment?: SortOrderInput | SortOrder
+    salePaidAdjustment?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: SalesReturnCountOrderByAggregateInput
@@ -39429,7 +40845,9 @@ export namespace Prisma {
     note?: StringWithAggregatesFilter<"SalesReturn"> | string
     sales_id?: IntWithAggregatesFilter<"SalesReturn"> | number
     user_id?: IntWithAggregatesFilter<"SalesReturn"> | number
-    customer_id?: IntWithAggregatesFilter<"SalesReturn"> | number
+    customer_id?: IntNullableWithAggregatesFilter<"SalesReturn"> | number | null
+    saleAmountAdjustment?: IntNullableWithAggregatesFilter<"SalesReturn"> | number | null
+    salePaidAdjustment?: IntNullableWithAggregatesFilter<"SalesReturn"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"SalesReturn"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"SalesReturn"> | Date | string
   }
@@ -39577,7 +40995,9 @@ export namespace Prisma {
     note?: StringFilter<"Exchanges"> | string
     sales_id?: IntFilter<"Exchanges"> | number
     user_id?: IntFilter<"Exchanges"> | number
-    customer_id?: IntFilter<"Exchanges"> | number
+    customer_id?: IntNullableFilter<"Exchanges"> | number | null
+    saleAmountAdjustment?: IntNullableFilter<"Exchanges"> | number | null
+    salePaidAdjustment?: IntNullableFilter<"Exchanges"> | number | null
     createdAt?: DateTimeFilter<"Exchanges"> | Date | string
     updatedAt?: DateTimeFilter<"Exchanges"> | Date | string
     Sales?: XOR<SalesNullableScalarRelationFilter, SalesWhereInput> | null
@@ -39594,7 +41014,9 @@ export namespace Prisma {
     note?: SortOrder
     sales_id?: SortOrder
     user_id?: SortOrder
-    customer_id?: SortOrder
+    customer_id?: SortOrderInput | SortOrder
+    saleAmountAdjustment?: SortOrderInput | SortOrder
+    salePaidAdjustment?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     Sales?: SalesOrderByWithRelationInput
@@ -39614,7 +41036,9 @@ export namespace Prisma {
     note?: StringFilter<"Exchanges"> | string
     sales_id?: IntFilter<"Exchanges"> | number
     user_id?: IntFilter<"Exchanges"> | number
-    customer_id?: IntFilter<"Exchanges"> | number
+    customer_id?: IntNullableFilter<"Exchanges"> | number | null
+    saleAmountAdjustment?: IntNullableFilter<"Exchanges"> | number | null
+    salePaidAdjustment?: IntNullableFilter<"Exchanges"> | number | null
     createdAt?: DateTimeFilter<"Exchanges"> | Date | string
     updatedAt?: DateTimeFilter<"Exchanges"> | Date | string
     Sales?: XOR<SalesNullableScalarRelationFilter, SalesWhereInput> | null
@@ -39631,7 +41055,9 @@ export namespace Prisma {
     note?: SortOrder
     sales_id?: SortOrder
     user_id?: SortOrder
-    customer_id?: SortOrder
+    customer_id?: SortOrderInput | SortOrder
+    saleAmountAdjustment?: SortOrderInput | SortOrder
+    salePaidAdjustment?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ExchangesCountOrderByAggregateInput
@@ -39652,7 +41078,9 @@ export namespace Prisma {
     note?: StringWithAggregatesFilter<"Exchanges"> | string
     sales_id?: IntWithAggregatesFilter<"Exchanges"> | number
     user_id?: IntWithAggregatesFilter<"Exchanges"> | number
-    customer_id?: IntWithAggregatesFilter<"Exchanges"> | number
+    customer_id?: IntNullableWithAggregatesFilter<"Exchanges"> | number | null
+    saleAmountAdjustment?: IntNullableWithAggregatesFilter<"Exchanges"> | number | null
+    salePaidAdjustment?: IntNullableWithAggregatesFilter<"Exchanges"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"Exchanges"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Exchanges"> | Date | string
   }
@@ -40253,6 +41681,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Services"> | Date | string
     Customers?: XOR<CustomersNullableScalarRelationFilter, CustomersWhereInput> | null
     Users?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    serviceSerials?: ServiceSerialsListRelationFilter
   }
 
   export type ServicesOrderByWithRelationInput = {
@@ -40268,6 +41697,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     Customers?: CustomersOrderByWithRelationInput
     Users?: UsersOrderByWithRelationInput
+    serviceSerials?: ServiceSerialsOrderByRelationAggregateInput
   }
 
   export type ServicesWhereUniqueInput = Prisma.AtLeast<{
@@ -40286,6 +41716,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Services"> | Date | string
     Customers?: XOR<CustomersNullableScalarRelationFilter, CustomersWhereInput> | null
     Users?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    serviceSerials?: ServiceSerialsListRelationFilter
   }, "id" | "serviceNo">
 
   export type ServicesOrderByWithAggregationInput = {
@@ -40364,6 +41795,67 @@ export namespace Prisma {
     key?: StringWithAggregatesFilter<"DocumentCounters"> | string
     value?: IntWithAggregatesFilter<"DocumentCounters"> | number
     updatedAt?: DateTimeWithAggregatesFilter<"DocumentCounters"> | Date | string
+  }
+
+  export type ServiceSerialsWhereInput = {
+    AND?: ServiceSerialsWhereInput | ServiceSerialsWhereInput[]
+    OR?: ServiceSerialsWhereInput[]
+    NOT?: ServiceSerialsWhereInput | ServiceSerialsWhereInput[]
+    id?: IntFilter<"ServiceSerials"> | number
+    service_id?: IntFilter<"ServiceSerials"> | number
+    serial_id?: IntFilter<"ServiceSerials"> | number
+    previousStatus?: EnumSerialStatusFilter<"ServiceSerials"> | $Enums.SerialStatus
+    createdAt?: DateTimeFilter<"ServiceSerials"> | Date | string
+    Services?: XOR<ServicesScalarRelationFilter, ServicesWhereInput>
+    ProductSerials?: XOR<ProductSerialsScalarRelationFilter, ProductSerialsWhereInput>
+  }
+
+  export type ServiceSerialsOrderByWithRelationInput = {
+    id?: SortOrder
+    service_id?: SortOrder
+    serial_id?: SortOrder
+    previousStatus?: SortOrder
+    createdAt?: SortOrder
+    Services?: ServicesOrderByWithRelationInput
+    ProductSerials?: ProductSerialsOrderByWithRelationInput
+  }
+
+  export type ServiceSerialsWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    service_id_serial_id?: ServiceSerialsService_idSerial_idCompoundUniqueInput
+    AND?: ServiceSerialsWhereInput | ServiceSerialsWhereInput[]
+    OR?: ServiceSerialsWhereInput[]
+    NOT?: ServiceSerialsWhereInput | ServiceSerialsWhereInput[]
+    service_id?: IntFilter<"ServiceSerials"> | number
+    serial_id?: IntFilter<"ServiceSerials"> | number
+    previousStatus?: EnumSerialStatusFilter<"ServiceSerials"> | $Enums.SerialStatus
+    createdAt?: DateTimeFilter<"ServiceSerials"> | Date | string
+    Services?: XOR<ServicesScalarRelationFilter, ServicesWhereInput>
+    ProductSerials?: XOR<ProductSerialsScalarRelationFilter, ProductSerialsWhereInput>
+  }, "id" | "service_id_serial_id">
+
+  export type ServiceSerialsOrderByWithAggregationInput = {
+    id?: SortOrder
+    service_id?: SortOrder
+    serial_id?: SortOrder
+    previousStatus?: SortOrder
+    createdAt?: SortOrder
+    _count?: ServiceSerialsCountOrderByAggregateInput
+    _avg?: ServiceSerialsAvgOrderByAggregateInput
+    _max?: ServiceSerialsMaxOrderByAggregateInput
+    _min?: ServiceSerialsMinOrderByAggregateInput
+    _sum?: ServiceSerialsSumOrderByAggregateInput
+  }
+
+  export type ServiceSerialsScalarWhereWithAggregatesInput = {
+    AND?: ServiceSerialsScalarWhereWithAggregatesInput | ServiceSerialsScalarWhereWithAggregatesInput[]
+    OR?: ServiceSerialsScalarWhereWithAggregatesInput[]
+    NOT?: ServiceSerialsScalarWhereWithAggregatesInput | ServiceSerialsScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ServiceSerials"> | number
+    service_id?: IntWithAggregatesFilter<"ServiceSerials"> | number
+    serial_id?: IntWithAggregatesFilter<"ServiceSerials"> | number
+    previousStatus?: EnumSerialStatusWithAggregatesFilter<"ServiceSerials"> | $Enums.SerialStatus
+    createdAt?: DateTimeWithAggregatesFilter<"ServiceSerials"> | Date | string
   }
 
   export type PermissionsCreateInput = {
@@ -41044,6 +42536,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsUncheckedCreateInput = {
@@ -41066,6 +42559,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsUpdateInput = {
@@ -41087,6 +42581,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type ProductSerialsUncheckedUpdateInput = {
@@ -41109,6 +42604,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type ProductSerialsCreateManyInput = {
@@ -41469,11 +42965,13 @@ export namespace Prisma {
     returnNo: string
     total_payback: number
     note: string
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Sales: SalesCreateNestedOneWithoutSalesReturnInput
     Users: UsersCreateNestedOneWithoutSalesReturnInput
-    Customers: CustomersCreateNestedOneWithoutSalesReturnInput
+    Customers?: CustomersCreateNestedOneWithoutSalesReturnInput
     SalesReturnItems?: SalesReturnItemsCreateNestedManyWithoutSalesReturnInput
   }
 
@@ -41484,7 +42982,9 @@ export namespace Prisma {
     note: string
     sales_id: number
     user_id: number
-    customer_id: number
+    customer_id?: number | null
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     SalesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutSalesReturnInput
@@ -41494,11 +42994,13 @@ export namespace Prisma {
     returnNo?: StringFieldUpdateOperationsInput | string
     total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Sales?: SalesUpdateOneRequiredWithoutSalesReturnNestedInput
     Users?: UsersUpdateOneRequiredWithoutSalesReturnNestedInput
-    Customers?: CustomersUpdateOneRequiredWithoutSalesReturnNestedInput
+    Customers?: CustomersUpdateOneWithoutSalesReturnNestedInput
     SalesReturnItems?: SalesReturnItemsUpdateManyWithoutSalesReturnNestedInput
   }
 
@@ -41509,7 +43011,9 @@ export namespace Prisma {
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
-    customer_id?: IntFieldUpdateOperationsInput | number
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutSalesReturnNestedInput
@@ -41522,7 +43026,9 @@ export namespace Prisma {
     note: string
     sales_id: number
     user_id: number
-    customer_id: number
+    customer_id?: number | null
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -41531,6 +43037,8 @@ export namespace Prisma {
     returnNo?: StringFieldUpdateOperationsInput | string
     total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -41542,7 +43050,9 @@ export namespace Prisma {
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
-    customer_id?: IntFieldUpdateOperationsInput | number
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -41664,6 +43174,8 @@ export namespace Prisma {
     totalPaid: number
     totalPayback: number
     note: string
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Sales?: SalesCreateNestedOneWithoutExchangesInput
@@ -41680,7 +43192,9 @@ export namespace Prisma {
     note: string
     sales_id: number
     user_id: number
-    customer_id: number
+    customer_id?: number | null
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ExchangeItems?: ExchangesItemsUncheckedCreateNestedManyWithoutExchangesInput
@@ -41691,6 +43205,8 @@ export namespace Prisma {
     totalPaid?: IntFieldUpdateOperationsInput | number
     totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Sales?: SalesUpdateOneWithoutExchangesNestedInput
@@ -41707,7 +43223,9 @@ export namespace Prisma {
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
-    customer_id?: IntFieldUpdateOperationsInput | number
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ExchangeItems?: ExchangesItemsUncheckedUpdateManyWithoutExchangesNestedInput
@@ -41721,7 +43239,9 @@ export namespace Prisma {
     note: string
     sales_id: number
     user_id: number
-    customer_id: number
+    customer_id?: number | null
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -41731,6 +43251,8 @@ export namespace Prisma {
     totalPaid?: IntFieldUpdateOperationsInput | number
     totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -41743,7 +43265,9 @@ export namespace Prisma {
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
-    customer_id?: IntFieldUpdateOperationsInput | number
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -42285,6 +43809,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     Customers?: CustomersCreateNestedOneWithoutServicesInput
     Users?: UsersCreateNestedOneWithoutServicesInput
+    serviceSerials?: ServiceSerialsCreateNestedManyWithoutServicesInput
   }
 
   export type ServicesUncheckedCreateInput = {
@@ -42298,6 +43823,7 @@ export namespace Prisma {
     user_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    serviceSerials?: ServiceSerialsUncheckedCreateNestedManyWithoutServicesInput
   }
 
   export type ServicesUpdateInput = {
@@ -42310,6 +43836,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Customers?: CustomersUpdateOneWithoutServicesNestedInput
     Users?: UsersUpdateOneWithoutServicesNestedInput
+    serviceSerials?: ServiceSerialsUpdateManyWithoutServicesNestedInput
   }
 
   export type ServicesUncheckedUpdateInput = {
@@ -42323,6 +43850,7 @@ export namespace Prisma {
     user_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    serviceSerials?: ServiceSerialsUncheckedUpdateManyWithoutServicesNestedInput
   }
 
   export type ServicesCreateManyInput = {
@@ -42401,6 +43929,57 @@ export namespace Prisma {
     key?: StringFieldUpdateOperationsInput | string
     value?: IntFieldUpdateOperationsInput | number
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ServiceSerialsCreateInput = {
+    previousStatus: $Enums.SerialStatus
+    createdAt?: Date | string
+    Services: ServicesCreateNestedOneWithoutServiceSerialsInput
+    ProductSerials: ProductSerialsCreateNestedOneWithoutServiceSerialsInput
+  }
+
+  export type ServiceSerialsUncheckedCreateInput = {
+    id?: number
+    service_id: number
+    serial_id: number
+    previousStatus: $Enums.SerialStatus
+    createdAt?: Date | string
+  }
+
+  export type ServiceSerialsUpdateInput = {
+    previousStatus?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    Services?: ServicesUpdateOneRequiredWithoutServiceSerialsNestedInput
+    ProductSerials?: ProductSerialsUpdateOneRequiredWithoutServiceSerialsNestedInput
+  }
+
+  export type ServiceSerialsUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    service_id?: IntFieldUpdateOperationsInput | number
+    serial_id?: IntFieldUpdateOperationsInput | number
+    previousStatus?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ServiceSerialsCreateManyInput = {
+    id?: number
+    service_id: number
+    serial_id: number
+    previousStatus: $Enums.SerialStatus
+    createdAt?: Date | string
+  }
+
+  export type ServiceSerialsUpdateManyMutationInput = {
+    previousStatus?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ServiceSerialsUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    service_id?: IntFieldUpdateOperationsInput | number
+    serial_id?: IntFieldUpdateOperationsInput | number
+    previousStatus?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -43252,6 +44831,12 @@ export namespace Prisma {
     none?: ExchangeItemSerialsWhereInput
   }
 
+  export type ServiceSerialsListRelationFilter = {
+    every?: ServiceSerialsWhereInput
+    some?: ServiceSerialsWhereInput
+    none?: ServiceSerialsWhereInput
+  }
+
   export type SalesItemSerialsOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -43269,6 +44854,10 @@ export namespace Prisma {
   }
 
   export type ExchangeItemSerialsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ServiceSerialsOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -43617,11 +45206,6 @@ export namespace Prisma {
     isNot?: SalesWhereInput
   }
 
-  export type CustomersScalarRelationFilter = {
-    is?: CustomersWhereInput
-    isNot?: CustomersWhereInput
-  }
-
   export type SalesReturnCountOrderByAggregateInput = {
     id?: SortOrder
     returnNo?: SortOrder
@@ -43630,6 +45214,8 @@ export namespace Prisma {
     sales_id?: SortOrder
     user_id?: SortOrder
     customer_id?: SortOrder
+    saleAmountAdjustment?: SortOrder
+    salePaidAdjustment?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -43640,6 +45226,8 @@ export namespace Prisma {
     sales_id?: SortOrder
     user_id?: SortOrder
     customer_id?: SortOrder
+    saleAmountAdjustment?: SortOrder
+    salePaidAdjustment?: SortOrder
   }
 
   export type SalesReturnMaxOrderByAggregateInput = {
@@ -43650,6 +45238,8 @@ export namespace Prisma {
     sales_id?: SortOrder
     user_id?: SortOrder
     customer_id?: SortOrder
+    saleAmountAdjustment?: SortOrder
+    salePaidAdjustment?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -43662,6 +45252,8 @@ export namespace Prisma {
     sales_id?: SortOrder
     user_id?: SortOrder
     customer_id?: SortOrder
+    saleAmountAdjustment?: SortOrder
+    salePaidAdjustment?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -43672,6 +45264,8 @@ export namespace Prisma {
     sales_id?: SortOrder
     user_id?: SortOrder
     customer_id?: SortOrder
+    saleAmountAdjustment?: SortOrder
+    salePaidAdjustment?: SortOrder
   }
 
   export type SalesReturnNullableScalarRelationFilter = {
@@ -43786,6 +45380,8 @@ export namespace Prisma {
     sales_id?: SortOrder
     user_id?: SortOrder
     customer_id?: SortOrder
+    saleAmountAdjustment?: SortOrder
+    salePaidAdjustment?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -43797,6 +45393,8 @@ export namespace Prisma {
     sales_id?: SortOrder
     user_id?: SortOrder
     customer_id?: SortOrder
+    saleAmountAdjustment?: SortOrder
+    salePaidAdjustment?: SortOrder
   }
 
   export type ExchangesMaxOrderByAggregateInput = {
@@ -43808,6 +45406,8 @@ export namespace Prisma {
     sales_id?: SortOrder
     user_id?: SortOrder
     customer_id?: SortOrder
+    saleAmountAdjustment?: SortOrder
+    salePaidAdjustment?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -43821,6 +45421,8 @@ export namespace Prisma {
     sales_id?: SortOrder
     user_id?: SortOrder
     customer_id?: SortOrder
+    saleAmountAdjustment?: SortOrder
+    salePaidAdjustment?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -43832,6 +45434,8 @@ export namespace Prisma {
     sales_id?: SortOrder
     user_id?: SortOrder
     customer_id?: SortOrder
+    saleAmountAdjustment?: SortOrder
+    salePaidAdjustment?: SortOrder
   }
 
   export type ExchangesNullableScalarRelationFilter = {
@@ -44327,6 +45931,52 @@ export namespace Prisma {
 
   export type DocumentCountersSumOrderByAggregateInput = {
     value?: SortOrder
+  }
+
+  export type ServicesScalarRelationFilter = {
+    is?: ServicesWhereInput
+    isNot?: ServicesWhereInput
+  }
+
+  export type ServiceSerialsService_idSerial_idCompoundUniqueInput = {
+    service_id: number
+    serial_id: number
+  }
+
+  export type ServiceSerialsCountOrderByAggregateInput = {
+    id?: SortOrder
+    service_id?: SortOrder
+    serial_id?: SortOrder
+    previousStatus?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ServiceSerialsAvgOrderByAggregateInput = {
+    id?: SortOrder
+    service_id?: SortOrder
+    serial_id?: SortOrder
+  }
+
+  export type ServiceSerialsMaxOrderByAggregateInput = {
+    id?: SortOrder
+    service_id?: SortOrder
+    serial_id?: SortOrder
+    previousStatus?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ServiceSerialsMinOrderByAggregateInput = {
+    id?: SortOrder
+    service_id?: SortOrder
+    serial_id?: SortOrder
+    previousStatus?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ServiceSerialsSumOrderByAggregateInput = {
+    id?: SortOrder
+    service_id?: SortOrder
+    serial_id?: SortOrder
   }
 
   export type RolePermissionsCreateNestedManyWithoutPermissionsInput = {
@@ -45712,6 +47362,13 @@ export namespace Prisma {
     connect?: ExchangeItemSerialsWhereUniqueInput | ExchangeItemSerialsWhereUniqueInput[]
   }
 
+  export type ServiceSerialsCreateNestedManyWithoutProductSerialsInput = {
+    create?: XOR<ServiceSerialsCreateWithoutProductSerialsInput, ServiceSerialsUncheckedCreateWithoutProductSerialsInput> | ServiceSerialsCreateWithoutProductSerialsInput[] | ServiceSerialsUncheckedCreateWithoutProductSerialsInput[]
+    connectOrCreate?: ServiceSerialsCreateOrConnectWithoutProductSerialsInput | ServiceSerialsCreateOrConnectWithoutProductSerialsInput[]
+    createMany?: ServiceSerialsCreateManyProductSerialsInputEnvelope
+    connect?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+  }
+
   export type SalesItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput = {
     create?: XOR<SalesItemSerialsCreateWithoutProductSerialsInput, SalesItemSerialsUncheckedCreateWithoutProductSerialsInput> | SalesItemSerialsCreateWithoutProductSerialsInput[] | SalesItemSerialsUncheckedCreateWithoutProductSerialsInput[]
     connectOrCreate?: SalesItemSerialsCreateOrConnectWithoutProductSerialsInput | SalesItemSerialsCreateOrConnectWithoutProductSerialsInput[]
@@ -45759,6 +47416,13 @@ export namespace Prisma {
     connectOrCreate?: ExchangeItemSerialsCreateOrConnectWithoutNewProductSerialsInput | ExchangeItemSerialsCreateOrConnectWithoutNewProductSerialsInput[]
     createMany?: ExchangeItemSerialsCreateManyNewProductSerialsInputEnvelope
     connect?: ExchangeItemSerialsWhereUniqueInput | ExchangeItemSerialsWhereUniqueInput[]
+  }
+
+  export type ServiceSerialsUncheckedCreateNestedManyWithoutProductSerialsInput = {
+    create?: XOR<ServiceSerialsCreateWithoutProductSerialsInput, ServiceSerialsUncheckedCreateWithoutProductSerialsInput> | ServiceSerialsCreateWithoutProductSerialsInput[] | ServiceSerialsUncheckedCreateWithoutProductSerialsInput[]
+    connectOrCreate?: ServiceSerialsCreateOrConnectWithoutProductSerialsInput | ServiceSerialsCreateOrConnectWithoutProductSerialsInput[]
+    createMany?: ServiceSerialsCreateManyProductSerialsInputEnvelope
+    connect?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
   }
 
   export type EnumSerialStatusFieldUpdateOperationsInput = {
@@ -45891,6 +47555,20 @@ export namespace Prisma {
     deleteMany?: ExchangeItemSerialsScalarWhereInput | ExchangeItemSerialsScalarWhereInput[]
   }
 
+  export type ServiceSerialsUpdateManyWithoutProductSerialsNestedInput = {
+    create?: XOR<ServiceSerialsCreateWithoutProductSerialsInput, ServiceSerialsUncheckedCreateWithoutProductSerialsInput> | ServiceSerialsCreateWithoutProductSerialsInput[] | ServiceSerialsUncheckedCreateWithoutProductSerialsInput[]
+    connectOrCreate?: ServiceSerialsCreateOrConnectWithoutProductSerialsInput | ServiceSerialsCreateOrConnectWithoutProductSerialsInput[]
+    upsert?: ServiceSerialsUpsertWithWhereUniqueWithoutProductSerialsInput | ServiceSerialsUpsertWithWhereUniqueWithoutProductSerialsInput[]
+    createMany?: ServiceSerialsCreateManyProductSerialsInputEnvelope
+    set?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    disconnect?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    delete?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    connect?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    update?: ServiceSerialsUpdateWithWhereUniqueWithoutProductSerialsInput | ServiceSerialsUpdateWithWhereUniqueWithoutProductSerialsInput[]
+    updateMany?: ServiceSerialsUpdateManyWithWhereWithoutProductSerialsInput | ServiceSerialsUpdateManyWithWhereWithoutProductSerialsInput[]
+    deleteMany?: ServiceSerialsScalarWhereInput | ServiceSerialsScalarWhereInput[]
+  }
+
   export type SalesItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput = {
     create?: XOR<SalesItemSerialsCreateWithoutProductSerialsInput, SalesItemSerialsUncheckedCreateWithoutProductSerialsInput> | SalesItemSerialsCreateWithoutProductSerialsInput[] | SalesItemSerialsUncheckedCreateWithoutProductSerialsInput[]
     connectOrCreate?: SalesItemSerialsCreateOrConnectWithoutProductSerialsInput | SalesItemSerialsCreateOrConnectWithoutProductSerialsInput[]
@@ -45987,6 +47665,20 @@ export namespace Prisma {
     update?: ExchangeItemSerialsUpdateWithWhereUniqueWithoutNewProductSerialsInput | ExchangeItemSerialsUpdateWithWhereUniqueWithoutNewProductSerialsInput[]
     updateMany?: ExchangeItemSerialsUpdateManyWithWhereWithoutNewProductSerialsInput | ExchangeItemSerialsUpdateManyWithWhereWithoutNewProductSerialsInput[]
     deleteMany?: ExchangeItemSerialsScalarWhereInput | ExchangeItemSerialsScalarWhereInput[]
+  }
+
+  export type ServiceSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput = {
+    create?: XOR<ServiceSerialsCreateWithoutProductSerialsInput, ServiceSerialsUncheckedCreateWithoutProductSerialsInput> | ServiceSerialsCreateWithoutProductSerialsInput[] | ServiceSerialsUncheckedCreateWithoutProductSerialsInput[]
+    connectOrCreate?: ServiceSerialsCreateOrConnectWithoutProductSerialsInput | ServiceSerialsCreateOrConnectWithoutProductSerialsInput[]
+    upsert?: ServiceSerialsUpsertWithWhereUniqueWithoutProductSerialsInput | ServiceSerialsUpsertWithWhereUniqueWithoutProductSerialsInput[]
+    createMany?: ServiceSerialsCreateManyProductSerialsInputEnvelope
+    set?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    disconnect?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    delete?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    connect?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    update?: ServiceSerialsUpdateWithWhereUniqueWithoutProductSerialsInput | ServiceSerialsUpdateWithWhereUniqueWithoutProductSerialsInput[]
+    updateMany?: ServiceSerialsUpdateManyWithWhereWithoutProductSerialsInput | ServiceSerialsUpdateManyWithWhereWithoutProductSerialsInput[]
+    deleteMany?: ServiceSerialsScalarWhereInput | ServiceSerialsScalarWhereInput[]
   }
 
   export type UsersCreateNestedOneWithoutExpensesInput = {
@@ -46315,10 +48007,12 @@ export namespace Prisma {
     update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutSalesReturnInput, UsersUpdateWithoutSalesReturnInput>, UsersUncheckedUpdateWithoutSalesReturnInput>
   }
 
-  export type CustomersUpdateOneRequiredWithoutSalesReturnNestedInput = {
+  export type CustomersUpdateOneWithoutSalesReturnNestedInput = {
     create?: XOR<CustomersCreateWithoutSalesReturnInput, CustomersUncheckedCreateWithoutSalesReturnInput>
     connectOrCreate?: CustomersCreateOrConnectWithoutSalesReturnInput
     upsert?: CustomersUpsertWithoutSalesReturnInput
+    disconnect?: CustomersWhereInput | boolean
+    delete?: CustomersWhereInput | boolean
     connect?: CustomersWhereUniqueInput
     update?: XOR<XOR<CustomersUpdateToOneWithWhereWithoutSalesReturnInput, CustomersUpdateWithoutSalesReturnInput>, CustomersUncheckedUpdateWithoutSalesReturnInput>
   }
@@ -47095,6 +48789,20 @@ export namespace Prisma {
     connect?: UsersWhereUniqueInput
   }
 
+  export type ServiceSerialsCreateNestedManyWithoutServicesInput = {
+    create?: XOR<ServiceSerialsCreateWithoutServicesInput, ServiceSerialsUncheckedCreateWithoutServicesInput> | ServiceSerialsCreateWithoutServicesInput[] | ServiceSerialsUncheckedCreateWithoutServicesInput[]
+    connectOrCreate?: ServiceSerialsCreateOrConnectWithoutServicesInput | ServiceSerialsCreateOrConnectWithoutServicesInput[]
+    createMany?: ServiceSerialsCreateManyServicesInputEnvelope
+    connect?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+  }
+
+  export type ServiceSerialsUncheckedCreateNestedManyWithoutServicesInput = {
+    create?: XOR<ServiceSerialsCreateWithoutServicesInput, ServiceSerialsUncheckedCreateWithoutServicesInput> | ServiceSerialsCreateWithoutServicesInput[] | ServiceSerialsUncheckedCreateWithoutServicesInput[]
+    connectOrCreate?: ServiceSerialsCreateOrConnectWithoutServicesInput | ServiceSerialsCreateOrConnectWithoutServicesInput[]
+    createMany?: ServiceSerialsCreateManyServicesInputEnvelope
+    connect?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+  }
+
   export type CustomersUpdateOneWithoutServicesNestedInput = {
     create?: XOR<CustomersCreateWithoutServicesInput, CustomersUncheckedCreateWithoutServicesInput>
     connectOrCreate?: CustomersCreateOrConnectWithoutServicesInput
@@ -47113,6 +48821,62 @@ export namespace Prisma {
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
     update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutServicesInput, UsersUpdateWithoutServicesInput>, UsersUncheckedUpdateWithoutServicesInput>
+  }
+
+  export type ServiceSerialsUpdateManyWithoutServicesNestedInput = {
+    create?: XOR<ServiceSerialsCreateWithoutServicesInput, ServiceSerialsUncheckedCreateWithoutServicesInput> | ServiceSerialsCreateWithoutServicesInput[] | ServiceSerialsUncheckedCreateWithoutServicesInput[]
+    connectOrCreate?: ServiceSerialsCreateOrConnectWithoutServicesInput | ServiceSerialsCreateOrConnectWithoutServicesInput[]
+    upsert?: ServiceSerialsUpsertWithWhereUniqueWithoutServicesInput | ServiceSerialsUpsertWithWhereUniqueWithoutServicesInput[]
+    createMany?: ServiceSerialsCreateManyServicesInputEnvelope
+    set?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    disconnect?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    delete?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    connect?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    update?: ServiceSerialsUpdateWithWhereUniqueWithoutServicesInput | ServiceSerialsUpdateWithWhereUniqueWithoutServicesInput[]
+    updateMany?: ServiceSerialsUpdateManyWithWhereWithoutServicesInput | ServiceSerialsUpdateManyWithWhereWithoutServicesInput[]
+    deleteMany?: ServiceSerialsScalarWhereInput | ServiceSerialsScalarWhereInput[]
+  }
+
+  export type ServiceSerialsUncheckedUpdateManyWithoutServicesNestedInput = {
+    create?: XOR<ServiceSerialsCreateWithoutServicesInput, ServiceSerialsUncheckedCreateWithoutServicesInput> | ServiceSerialsCreateWithoutServicesInput[] | ServiceSerialsUncheckedCreateWithoutServicesInput[]
+    connectOrCreate?: ServiceSerialsCreateOrConnectWithoutServicesInput | ServiceSerialsCreateOrConnectWithoutServicesInput[]
+    upsert?: ServiceSerialsUpsertWithWhereUniqueWithoutServicesInput | ServiceSerialsUpsertWithWhereUniqueWithoutServicesInput[]
+    createMany?: ServiceSerialsCreateManyServicesInputEnvelope
+    set?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    disconnect?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    delete?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    connect?: ServiceSerialsWhereUniqueInput | ServiceSerialsWhereUniqueInput[]
+    update?: ServiceSerialsUpdateWithWhereUniqueWithoutServicesInput | ServiceSerialsUpdateWithWhereUniqueWithoutServicesInput[]
+    updateMany?: ServiceSerialsUpdateManyWithWhereWithoutServicesInput | ServiceSerialsUpdateManyWithWhereWithoutServicesInput[]
+    deleteMany?: ServiceSerialsScalarWhereInput | ServiceSerialsScalarWhereInput[]
+  }
+
+  export type ServicesCreateNestedOneWithoutServiceSerialsInput = {
+    create?: XOR<ServicesCreateWithoutServiceSerialsInput, ServicesUncheckedCreateWithoutServiceSerialsInput>
+    connectOrCreate?: ServicesCreateOrConnectWithoutServiceSerialsInput
+    connect?: ServicesWhereUniqueInput
+  }
+
+  export type ProductSerialsCreateNestedOneWithoutServiceSerialsInput = {
+    create?: XOR<ProductSerialsCreateWithoutServiceSerialsInput, ProductSerialsUncheckedCreateWithoutServiceSerialsInput>
+    connectOrCreate?: ProductSerialsCreateOrConnectWithoutServiceSerialsInput
+    connect?: ProductSerialsWhereUniqueInput
+  }
+
+  export type ServicesUpdateOneRequiredWithoutServiceSerialsNestedInput = {
+    create?: XOR<ServicesCreateWithoutServiceSerialsInput, ServicesUncheckedCreateWithoutServiceSerialsInput>
+    connectOrCreate?: ServicesCreateOrConnectWithoutServiceSerialsInput
+    upsert?: ServicesUpsertWithoutServiceSerialsInput
+    connect?: ServicesWhereUniqueInput
+    update?: XOR<XOR<ServicesUpdateToOneWithWhereWithoutServiceSerialsInput, ServicesUpdateWithoutServiceSerialsInput>, ServicesUncheckedUpdateWithoutServiceSerialsInput>
+  }
+
+  export type ProductSerialsUpdateOneRequiredWithoutServiceSerialsNestedInput = {
+    create?: XOR<ProductSerialsCreateWithoutServiceSerialsInput, ProductSerialsUncheckedCreateWithoutServiceSerialsInput>
+    connectOrCreate?: ProductSerialsCreateOrConnectWithoutServiceSerialsInput
+    upsert?: ProductSerialsUpsertWithoutServiceSerialsInput
+    connect?: ProductSerialsWhereUniqueInput
+    update?: XOR<XOR<ProductSerialsUpdateToOneWithWhereWithoutServiceSerialsInput, ProductSerialsUpdateWithoutServiceSerialsInput>, ProductSerialsUncheckedUpdateWithoutServiceSerialsInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -47886,10 +49650,12 @@ export namespace Prisma {
     returnNo: string
     total_payback: number
     note: string
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Sales: SalesCreateNestedOneWithoutSalesReturnInput
-    Customers: CustomersCreateNestedOneWithoutSalesReturnInput
+    Customers?: CustomersCreateNestedOneWithoutSalesReturnInput
     SalesReturnItems?: SalesReturnItemsCreateNestedManyWithoutSalesReturnInput
   }
 
@@ -47899,7 +49665,9 @@ export namespace Prisma {
     total_payback: number
     note: string
     sales_id: number
-    customer_id: number
+    customer_id?: number | null
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     SalesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutSalesReturnInput
@@ -47920,6 +49688,8 @@ export namespace Prisma {
     totalPaid: number
     totalPayback: number
     note: string
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Sales?: SalesCreateNestedOneWithoutExchangesInput
@@ -47934,7 +49704,9 @@ export namespace Prisma {
     totalPayback: number
     note: string
     sales_id: number
-    customer_id: number
+    customer_id?: number | null
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ExchangeItems?: ExchangesItemsUncheckedCreateNestedManyWithoutExchangesInput
@@ -48029,6 +49801,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     Customers?: CustomersCreateNestedOneWithoutServicesInput
+    serviceSerials?: ServiceSerialsCreateNestedManyWithoutServicesInput
   }
 
   export type ServicesUncheckedCreateWithoutUsersInput = {
@@ -48041,6 +49814,7 @@ export namespace Prisma {
     customer_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    serviceSerials?: ServiceSerialsUncheckedCreateNestedManyWithoutServicesInput
   }
 
   export type ServicesCreateOrConnectWithoutUsersInput = {
@@ -48303,7 +50077,9 @@ export namespace Prisma {
     note?: StringFilter<"SalesReturn"> | string
     sales_id?: IntFilter<"SalesReturn"> | number
     user_id?: IntFilter<"SalesReturn"> | number
-    customer_id?: IntFilter<"SalesReturn"> | number
+    customer_id?: IntNullableFilter<"SalesReturn"> | number | null
+    saleAmountAdjustment?: IntNullableFilter<"SalesReturn"> | number | null
+    salePaidAdjustment?: IntNullableFilter<"SalesReturn"> | number | null
     createdAt?: DateTimeFilter<"SalesReturn"> | Date | string
     updatedAt?: DateTimeFilter<"SalesReturn"> | Date | string
   }
@@ -48335,7 +50111,9 @@ export namespace Prisma {
     note?: StringFilter<"Exchanges"> | string
     sales_id?: IntFilter<"Exchanges"> | number
     user_id?: IntFilter<"Exchanges"> | number
-    customer_id?: IntFilter<"Exchanges"> | number
+    customer_id?: IntNullableFilter<"Exchanges"> | number | null
+    saleAmountAdjustment?: IntNullableFilter<"Exchanges"> | number | null
+    salePaidAdjustment?: IntNullableFilter<"Exchanges"> | number | null
     createdAt?: DateTimeFilter<"Exchanges"> | Date | string
     updatedAt?: DateTimeFilter<"Exchanges"> | Date | string
   }
@@ -48567,6 +50345,8 @@ export namespace Prisma {
     returnNo: string
     total_payback: number
     note: string
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Sales: SalesCreateNestedOneWithoutSalesReturnInput
@@ -48581,6 +50361,8 @@ export namespace Prisma {
     note: string
     sales_id: number
     user_id: number
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     SalesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutSalesReturnInput
@@ -48601,6 +50383,8 @@ export namespace Prisma {
     totalPaid: number
     totalPayback: number
     note: string
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Sales?: SalesCreateNestedOneWithoutExchangesInput
@@ -48616,6 +50400,8 @@ export namespace Prisma {
     note: string
     sales_id: number
     user_id: number
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ExchangeItems?: ExchangesItemsUncheckedCreateNestedManyWithoutExchangesInput
@@ -48640,6 +50426,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     Users?: UsersCreateNestedOneWithoutServicesInput
+    serviceSerials?: ServiceSerialsCreateNestedManyWithoutServicesInput
   }
 
   export type ServicesUncheckedCreateWithoutCustomersInput = {
@@ -48652,6 +50439,7 @@ export namespace Prisma {
     user_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    serviceSerials?: ServiceSerialsUncheckedCreateNestedManyWithoutServicesInput
   }
 
   export type ServicesCreateOrConnectWithoutCustomersInput = {
@@ -48816,6 +50604,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsUncheckedCreateWithoutSupplierInput = {
@@ -48837,6 +50626,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsCreateOrConnectWithoutSupplierInput = {
@@ -49292,6 +51082,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsUncheckedCreateWithoutProductsInput = {
@@ -49313,6 +51104,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsCreateOrConnectWithoutProductsInput = {
@@ -49879,6 +51671,29 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ServiceSerialsCreateWithoutProductSerialsInput = {
+    previousStatus: $Enums.SerialStatus
+    createdAt?: Date | string
+    Services: ServicesCreateNestedOneWithoutServiceSerialsInput
+  }
+
+  export type ServiceSerialsUncheckedCreateWithoutProductSerialsInput = {
+    id?: number
+    service_id: number
+    previousStatus: $Enums.SerialStatus
+    createdAt?: Date | string
+  }
+
+  export type ServiceSerialsCreateOrConnectWithoutProductSerialsInput = {
+    where: ServiceSerialsWhereUniqueInput
+    create: XOR<ServiceSerialsCreateWithoutProductSerialsInput, ServiceSerialsUncheckedCreateWithoutProductSerialsInput>
+  }
+
+  export type ServiceSerialsCreateManyProductSerialsInputEnvelope = {
+    data: ServiceSerialsCreateManyProductSerialsInput | ServiceSerialsCreateManyProductSerialsInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ProductsUpsertWithoutProductSerialsInput = {
     update: XOR<ProductsUpdateWithoutProductSerialsInput, ProductsUncheckedUpdateWithoutProductSerialsInput>
     create: XOR<ProductsCreateWithoutProductSerialsInput, ProductsUncheckedCreateWithoutProductSerialsInput>
@@ -50135,6 +51950,33 @@ export namespace Prisma {
     data: XOR<ExchangeItemSerialsUpdateManyMutationInput, ExchangeItemSerialsUncheckedUpdateManyWithoutNewProductSerialsInput>
   }
 
+  export type ServiceSerialsUpsertWithWhereUniqueWithoutProductSerialsInput = {
+    where: ServiceSerialsWhereUniqueInput
+    update: XOR<ServiceSerialsUpdateWithoutProductSerialsInput, ServiceSerialsUncheckedUpdateWithoutProductSerialsInput>
+    create: XOR<ServiceSerialsCreateWithoutProductSerialsInput, ServiceSerialsUncheckedCreateWithoutProductSerialsInput>
+  }
+
+  export type ServiceSerialsUpdateWithWhereUniqueWithoutProductSerialsInput = {
+    where: ServiceSerialsWhereUniqueInput
+    data: XOR<ServiceSerialsUpdateWithoutProductSerialsInput, ServiceSerialsUncheckedUpdateWithoutProductSerialsInput>
+  }
+
+  export type ServiceSerialsUpdateManyWithWhereWithoutProductSerialsInput = {
+    where: ServiceSerialsScalarWhereInput
+    data: XOR<ServiceSerialsUpdateManyMutationInput, ServiceSerialsUncheckedUpdateManyWithoutProductSerialsInput>
+  }
+
+  export type ServiceSerialsScalarWhereInput = {
+    AND?: ServiceSerialsScalarWhereInput | ServiceSerialsScalarWhereInput[]
+    OR?: ServiceSerialsScalarWhereInput[]
+    NOT?: ServiceSerialsScalarWhereInput | ServiceSerialsScalarWhereInput[]
+    id?: IntFilter<"ServiceSerials"> | number
+    service_id?: IntFilter<"ServiceSerials"> | number
+    serial_id?: IntFilter<"ServiceSerials"> | number
+    previousStatus?: EnumSerialStatusFilter<"ServiceSerials"> | $Enums.SerialStatus
+    createdAt?: DateTimeFilter<"ServiceSerials"> | Date | string
+  }
+
   export type UsersCreateWithoutExpensesInput = {
     userId: string
     name: string
@@ -50356,10 +52198,12 @@ export namespace Prisma {
     returnNo: string
     total_payback: number
     note: string
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Users: UsersCreateNestedOneWithoutSalesReturnInput
-    Customers: CustomersCreateNestedOneWithoutSalesReturnInput
+    Customers?: CustomersCreateNestedOneWithoutSalesReturnInput
     SalesReturnItems?: SalesReturnItemsCreateNestedManyWithoutSalesReturnInput
   }
 
@@ -50369,7 +52213,9 @@ export namespace Prisma {
     total_payback: number
     note: string
     user_id: number
-    customer_id: number
+    customer_id?: number | null
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     SalesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutSalesReturnInput
@@ -50390,6 +52236,8 @@ export namespace Prisma {
     totalPaid: number
     totalPayback: number
     note: string
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Users?: UsersCreateNestedOneWithoutExchangesInput
@@ -50404,7 +52252,9 @@ export namespace Prisma {
     totalPayback: number
     note: string
     user_id: number
-    customer_id: number
+    customer_id?: number | null
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     ExchangeItems?: ExchangesItemsUncheckedCreateNestedManyWithoutExchangesInput
@@ -50831,6 +52681,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsUncheckedCreateWithoutSalesItemSerialsInput = {
@@ -50852,6 +52703,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsCreateOrConnectWithoutSalesItemSerialsInput = {
@@ -50916,6 +52768,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type ProductSerialsUncheckedUpdateWithoutSalesItemSerialsInput = {
@@ -50937,6 +52790,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type SalesCreateWithoutSalesReturnInput = {
@@ -51294,11 +53148,13 @@ export namespace Prisma {
     returnNo: string
     total_payback: number
     note: string
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Sales: SalesCreateNestedOneWithoutSalesReturnInput
     Users: UsersCreateNestedOneWithoutSalesReturnInput
-    Customers: CustomersCreateNestedOneWithoutSalesReturnInput
+    Customers?: CustomersCreateNestedOneWithoutSalesReturnInput
   }
 
   export type SalesReturnUncheckedCreateWithoutSalesReturnItemsInput = {
@@ -51308,7 +53164,9 @@ export namespace Prisma {
     note: string
     sales_id: number
     user_id: number
-    customer_id: number
+    customer_id?: number | null
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -51336,6 +53194,7 @@ export namespace Prisma {
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsUncheckedCreateWithoutSalesReturnItemsInput = {
@@ -51357,6 +53216,7 @@ export namespace Prisma {
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsCreateOrConnectWithoutSalesReturnItemsInput = {
@@ -51458,11 +53318,13 @@ export namespace Prisma {
     returnNo?: StringFieldUpdateOperationsInput | string
     total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Sales?: SalesUpdateOneRequiredWithoutSalesReturnNestedInput
     Users?: UsersUpdateOneRequiredWithoutSalesReturnNestedInput
-    Customers?: CustomersUpdateOneRequiredWithoutSalesReturnNestedInput
+    Customers?: CustomersUpdateOneWithoutSalesReturnNestedInput
   }
 
   export type SalesReturnUncheckedUpdateWithoutSalesReturnItemsInput = {
@@ -51472,7 +53334,9 @@ export namespace Prisma {
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
-    customer_id?: IntFieldUpdateOperationsInput | number
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -51506,6 +53370,7 @@ export namespace Prisma {
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type ProductSerialsUncheckedUpdateWithoutSalesReturnItemsInput = {
@@ -51527,6 +53392,7 @@ export namespace Prisma {
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type SalesReturnItemSerialsUpsertWithWhereUniqueWithoutSalesReturnItemsInput = {
@@ -51585,6 +53451,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsUncheckedCreateWithoutSalesReturnItemSerialsInput = {
@@ -51606,6 +53473,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsCreateOrConnectWithoutSalesReturnItemSerialsInput = {
@@ -51670,6 +53538,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type ProductSerialsUncheckedUpdateWithoutSalesReturnItemSerialsInput = {
@@ -51691,6 +53560,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type SalesCreateWithoutExchangesInput = {
@@ -52105,6 +53975,8 @@ export namespace Prisma {
     totalPaid: number
     totalPayback: number
     note: string
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Sales?: SalesCreateNestedOneWithoutExchangesInput
@@ -52120,7 +53992,9 @@ export namespace Prisma {
     note: string
     sales_id: number
     user_id: number
-    customer_id: number
+    customer_id?: number | null
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -52283,6 +54157,8 @@ export namespace Prisma {
     totalPaid?: IntFieldUpdateOperationsInput | number
     totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Sales?: SalesUpdateOneWithoutExchangesNestedInput
@@ -52298,7 +54174,9 @@ export namespace Prisma {
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
-    customer_id?: IntFieldUpdateOperationsInput | number
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -52365,6 +54243,7 @@ export namespace Prisma {
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
     salesReturnItems?: SalesReturnItemsCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsUncheckedCreateWithoutExchangeItemSerialsOldInput = {
@@ -52386,6 +54265,7 @@ export namespace Prisma {
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
     salesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsCreateOrConnectWithoutExchangeItemSerialsOldInput = {
@@ -52411,6 +54291,7 @@ export namespace Prisma {
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
     salesReturnItems?: SalesReturnItemsCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsCreateNestedManyWithoutOldProductSerialsInput
+    serviceSerials?: ServiceSerialsCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsUncheckedCreateWithoutExchangeItemSerialsNewInput = {
@@ -52432,6 +54313,7 @@ export namespace Prisma {
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
     salesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutOldProductSerialsInput
+    serviceSerials?: ServiceSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsCreateOrConnectWithoutExchangeItemSerialsNewInput = {
@@ -52502,6 +54384,7 @@ export namespace Prisma {
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
     salesReturnItems?: SalesReturnItemsUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type ProductSerialsUncheckedUpdateWithoutExchangeItemSerialsOldInput = {
@@ -52523,6 +54406,7 @@ export namespace Prisma {
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
     salesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type ProductSerialsUpsertWithoutExchangeItemSerialsNewInput = {
@@ -52554,6 +54438,7 @@ export namespace Prisma {
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
     salesReturnItems?: SalesReturnItemsUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUpdateManyWithoutOldProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type ProductSerialsUncheckedUpdateWithoutExchangeItemSerialsNewInput = {
@@ -52575,6 +54460,7 @@ export namespace Prisma {
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
     salesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedUpdateManyWithoutOldProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type SuppliersCreateWithoutPurchasesInput = {
@@ -53088,6 +54974,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsUncheckedCreateWithoutPurchaseItemSerialsInput = {
@@ -53109,6 +54996,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsCreateOrConnectWithoutPurchaseItemSerialsInput = {
@@ -53171,6 +55059,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type ProductSerialsUncheckedUpdateWithoutPurchaseItemSerialsInput = {
@@ -53192,6 +55081,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type PurchasesCreateWithoutPurchasesReturnInput = {
@@ -53718,6 +55608,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsUncheckedCreateWithoutPurchaseReturnItemSerialsInput = {
@@ -53739,6 +55630,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutProductSerialsInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutOldProductSerialsInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutNewProductSerialsInput
+    serviceSerials?: ServiceSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
   }
 
   export type ProductSerialsCreateOrConnectWithoutPurchaseReturnItemSerialsInput = {
@@ -53801,6 +55693,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type ProductSerialsUncheckedUpdateWithoutPurchaseReturnItemSerialsInput = {
@@ -53822,6 +55715,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type CustomersCreateWithoutServicesInput = {
@@ -53902,6 +55796,29 @@ export namespace Prisma {
   export type UsersCreateOrConnectWithoutServicesInput = {
     where: UsersWhereUniqueInput
     create: XOR<UsersCreateWithoutServicesInput, UsersUncheckedCreateWithoutServicesInput>
+  }
+
+  export type ServiceSerialsCreateWithoutServicesInput = {
+    previousStatus: $Enums.SerialStatus
+    createdAt?: Date | string
+    ProductSerials: ProductSerialsCreateNestedOneWithoutServiceSerialsInput
+  }
+
+  export type ServiceSerialsUncheckedCreateWithoutServicesInput = {
+    id?: number
+    serial_id: number
+    previousStatus: $Enums.SerialStatus
+    createdAt?: Date | string
+  }
+
+  export type ServiceSerialsCreateOrConnectWithoutServicesInput = {
+    where: ServiceSerialsWhereUniqueInput
+    create: XOR<ServiceSerialsCreateWithoutServicesInput, ServiceSerialsUncheckedCreateWithoutServicesInput>
+  }
+
+  export type ServiceSerialsCreateManyServicesInputEnvelope = {
+    data: ServiceSerialsCreateManyServicesInput | ServiceSerialsCreateManyServicesInput[]
+    skipDuplicates?: boolean
   }
 
   export type CustomersUpsertWithoutServicesInput = {
@@ -53994,6 +55911,190 @@ export namespace Prisma {
     createdProducts?: ProductsUncheckedUpdateManyWithoutCreatorNestedInput
     updatedProducts?: ProductsUncheckedUpdateManyWithoutUpdaterNestedInput
     expenses?: ExpensesUncheckedUpdateManyWithoutUsersNestedInput
+  }
+
+  export type ServiceSerialsUpsertWithWhereUniqueWithoutServicesInput = {
+    where: ServiceSerialsWhereUniqueInput
+    update: XOR<ServiceSerialsUpdateWithoutServicesInput, ServiceSerialsUncheckedUpdateWithoutServicesInput>
+    create: XOR<ServiceSerialsCreateWithoutServicesInput, ServiceSerialsUncheckedCreateWithoutServicesInput>
+  }
+
+  export type ServiceSerialsUpdateWithWhereUniqueWithoutServicesInput = {
+    where: ServiceSerialsWhereUniqueInput
+    data: XOR<ServiceSerialsUpdateWithoutServicesInput, ServiceSerialsUncheckedUpdateWithoutServicesInput>
+  }
+
+  export type ServiceSerialsUpdateManyWithWhereWithoutServicesInput = {
+    where: ServiceSerialsScalarWhereInput
+    data: XOR<ServiceSerialsUpdateManyMutationInput, ServiceSerialsUncheckedUpdateManyWithoutServicesInput>
+  }
+
+  export type ServicesCreateWithoutServiceSerialsInput = {
+    serviceNo: string
+    serviceProductName: string
+    serviceDescription: string
+    serviceCost: number
+    serviceStatus: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    Customers?: CustomersCreateNestedOneWithoutServicesInput
+    Users?: UsersCreateNestedOneWithoutServicesInput
+  }
+
+  export type ServicesUncheckedCreateWithoutServiceSerialsInput = {
+    id?: number
+    serviceNo: string
+    serviceProductName: string
+    serviceDescription: string
+    serviceCost: number
+    serviceStatus: string
+    customer_id?: number | null
+    user_id?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ServicesCreateOrConnectWithoutServiceSerialsInput = {
+    where: ServicesWhereUniqueInput
+    create: XOR<ServicesCreateWithoutServiceSerialsInput, ServicesUncheckedCreateWithoutServiceSerialsInput>
+  }
+
+  export type ProductSerialsCreateWithoutServiceSerialsInput = {
+    serial: string
+    status?: $Enums.SerialStatus
+    warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    Products?: ProductsCreateNestedOneWithoutProductSerialsInput
+    supplier?: SuppliersCreateNestedOneWithoutProductSerialsInput
+    SalesItemSerials?: SalesItemSerialsCreateNestedManyWithoutProductSerialsInput
+    salesReturnItemSerials?: SalesReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
+    purchaseItemSerials?: PurchaseItemSerialsCreateNestedManyWithoutProductSerialsInput
+    purchaseReturnItemSerials?: PurchaseReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
+    salesReturnItems?: SalesReturnItemsCreateNestedManyWithoutProductSerialsInput
+    exchangeItemSerialsOld?: ExchangeItemSerialsCreateNestedManyWithoutOldProductSerialsInput
+    exchangeItemSerialsNew?: ExchangeItemSerialsCreateNestedManyWithoutNewProductSerialsInput
+  }
+
+  export type ProductSerialsUncheckedCreateWithoutServiceSerialsInput = {
+    id?: number
+    serial: string
+    product_id: number
+    status?: $Enums.SerialStatus
+    warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
+    supplier_id?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    SalesItemSerials?: SalesItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
+    salesReturnItemSerials?: SalesReturnItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
+    purchaseItemSerials?: PurchaseItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
+    purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
+    salesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutProductSerialsInput
+    exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutOldProductSerialsInput
+    exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutNewProductSerialsInput
+  }
+
+  export type ProductSerialsCreateOrConnectWithoutServiceSerialsInput = {
+    where: ProductSerialsWhereUniqueInput
+    create: XOR<ProductSerialsCreateWithoutServiceSerialsInput, ProductSerialsUncheckedCreateWithoutServiceSerialsInput>
+  }
+
+  export type ServicesUpsertWithoutServiceSerialsInput = {
+    update: XOR<ServicesUpdateWithoutServiceSerialsInput, ServicesUncheckedUpdateWithoutServiceSerialsInput>
+    create: XOR<ServicesCreateWithoutServiceSerialsInput, ServicesUncheckedCreateWithoutServiceSerialsInput>
+    where?: ServicesWhereInput
+  }
+
+  export type ServicesUpdateToOneWithWhereWithoutServiceSerialsInput = {
+    where?: ServicesWhereInput
+    data: XOR<ServicesUpdateWithoutServiceSerialsInput, ServicesUncheckedUpdateWithoutServiceSerialsInput>
+  }
+
+  export type ServicesUpdateWithoutServiceSerialsInput = {
+    serviceNo?: StringFieldUpdateOperationsInput | string
+    serviceProductName?: StringFieldUpdateOperationsInput | string
+    serviceDescription?: StringFieldUpdateOperationsInput | string
+    serviceCost?: IntFieldUpdateOperationsInput | number
+    serviceStatus?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    Customers?: CustomersUpdateOneWithoutServicesNestedInput
+    Users?: UsersUpdateOneWithoutServicesNestedInput
+  }
+
+  export type ServicesUncheckedUpdateWithoutServiceSerialsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    serviceNo?: StringFieldUpdateOperationsInput | string
+    serviceProductName?: StringFieldUpdateOperationsInput | string
+    serviceDescription?: StringFieldUpdateOperationsInput | string
+    serviceCost?: IntFieldUpdateOperationsInput | number
+    serviceStatus?: StringFieldUpdateOperationsInput | string
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProductSerialsUpsertWithoutServiceSerialsInput = {
+    update: XOR<ProductSerialsUpdateWithoutServiceSerialsInput, ProductSerialsUncheckedUpdateWithoutServiceSerialsInput>
+    create: XOR<ProductSerialsCreateWithoutServiceSerialsInput, ProductSerialsUncheckedCreateWithoutServiceSerialsInput>
+    where?: ProductSerialsWhereInput
+  }
+
+  export type ProductSerialsUpdateToOneWithWhereWithoutServiceSerialsInput = {
+    where?: ProductSerialsWhereInput
+    data: XOR<ProductSerialsUpdateWithoutServiceSerialsInput, ProductSerialsUncheckedUpdateWithoutServiceSerialsInput>
+  }
+
+  export type ProductSerialsUpdateWithoutServiceSerialsInput = {
+    serial?: StringFieldUpdateOperationsInput | string
+    status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
+    warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    Products?: ProductsUpdateOneWithoutProductSerialsNestedInput
+    supplier?: SuppliersUpdateOneWithoutProductSerialsNestedInput
+    SalesItemSerials?: SalesItemSerialsUpdateManyWithoutProductSerialsNestedInput
+    salesReturnItemSerials?: SalesReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
+    purchaseItemSerials?: PurchaseItemSerialsUpdateManyWithoutProductSerialsNestedInput
+    purchaseReturnItemSerials?: PurchaseReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
+    salesReturnItems?: SalesReturnItemsUpdateManyWithoutProductSerialsNestedInput
+    exchangeItemSerialsOld?: ExchangeItemSerialsUpdateManyWithoutOldProductSerialsNestedInput
+    exchangeItemSerialsNew?: ExchangeItemSerialsUpdateManyWithoutNewProductSerialsNestedInput
+  }
+
+  export type ProductSerialsUncheckedUpdateWithoutServiceSerialsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    serial?: StringFieldUpdateOperationsInput | string
+    product_id?: IntFieldUpdateOperationsInput | number
+    status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
+    warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    SalesItemSerials?: SalesItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
+    salesReturnItemSerials?: SalesReturnItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
+    purchaseItemSerials?: PurchaseItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
+    purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
+    salesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutProductSerialsNestedInput
+    exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedUpdateManyWithoutOldProductSerialsNestedInput
+    exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedUpdateManyWithoutNewProductSerialsNestedInput
   }
 
   export type RolePermissionsCreateManyPermissionsInput = {
@@ -54168,7 +56269,9 @@ export namespace Prisma {
     total_payback: number
     note: string
     sales_id: number
-    customer_id: number
+    customer_id?: number | null
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -54180,7 +56283,9 @@ export namespace Prisma {
     totalPayback: number
     note: string
     sales_id: number
-    customer_id: number
+    customer_id?: number | null
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -54334,10 +56439,12 @@ export namespace Prisma {
     returnNo?: StringFieldUpdateOperationsInput | string
     total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Sales?: SalesUpdateOneRequiredWithoutSalesReturnNestedInput
-    Customers?: CustomersUpdateOneRequiredWithoutSalesReturnNestedInput
+    Customers?: CustomersUpdateOneWithoutSalesReturnNestedInput
     SalesReturnItems?: SalesReturnItemsUpdateManyWithoutSalesReturnNestedInput
   }
 
@@ -54347,7 +56454,9 @@ export namespace Prisma {
     total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
-    customer_id?: IntFieldUpdateOperationsInput | number
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutSalesReturnNestedInput
@@ -54359,7 +56468,9 @@ export namespace Prisma {
     total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
-    customer_id?: IntFieldUpdateOperationsInput | number
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -54369,6 +56480,8 @@ export namespace Prisma {
     totalPaid?: IntFieldUpdateOperationsInput | number
     totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Sales?: SalesUpdateOneWithoutExchangesNestedInput
@@ -54383,7 +56496,9 @@ export namespace Prisma {
     totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
-    customer_id?: IntFieldUpdateOperationsInput | number
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ExchangeItems?: ExchangesItemsUncheckedUpdateManyWithoutExchangesNestedInput
@@ -54396,7 +56511,9 @@ export namespace Prisma {
     totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
-    customer_id?: IntFieldUpdateOperationsInput | number
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -54483,6 +56600,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Customers?: CustomersUpdateOneWithoutServicesNestedInput
+    serviceSerials?: ServiceSerialsUpdateManyWithoutServicesNestedInput
   }
 
   export type ServicesUncheckedUpdateWithoutUsersInput = {
@@ -54495,6 +56613,7 @@ export namespace Prisma {
     customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    serviceSerials?: ServiceSerialsUncheckedUpdateManyWithoutServicesNestedInput
   }
 
   export type ServicesUncheckedUpdateManyWithoutUsersInput = {
@@ -54685,6 +56804,8 @@ export namespace Prisma {
     note: string
     sales_id: number
     user_id: number
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -54697,6 +56818,8 @@ export namespace Prisma {
     note: string
     sales_id: number
     user_id: number
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -54767,6 +56890,8 @@ export namespace Prisma {
     returnNo?: StringFieldUpdateOperationsInput | string
     total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Sales?: SalesUpdateOneRequiredWithoutSalesReturnNestedInput
@@ -54781,6 +56906,8 @@ export namespace Prisma {
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutSalesReturnNestedInput
@@ -54793,6 +56920,8 @@ export namespace Prisma {
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -54802,6 +56931,8 @@ export namespace Prisma {
     totalPaid?: IntFieldUpdateOperationsInput | number
     totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Sales?: SalesUpdateOneWithoutExchangesNestedInput
@@ -54817,6 +56948,8 @@ export namespace Prisma {
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ExchangeItems?: ExchangesItemsUncheckedUpdateManyWithoutExchangesNestedInput
@@ -54830,6 +56963,8 @@ export namespace Prisma {
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -54843,6 +56978,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Users?: UsersUpdateOneWithoutServicesNestedInput
+    serviceSerials?: ServiceSerialsUpdateManyWithoutServicesNestedInput
   }
 
   export type ServicesUncheckedUpdateWithoutCustomersInput = {
@@ -54855,6 +56991,7 @@ export namespace Prisma {
     user_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    serviceSerials?: ServiceSerialsUncheckedUpdateManyWithoutServicesNestedInput
   }
 
   export type ServicesUncheckedUpdateManyWithoutCustomersInput = {
@@ -54997,6 +57134,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type ProductSerialsUncheckedUpdateWithoutSupplierInput = {
@@ -55018,6 +57156,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type ProductSerialsUncheckedUpdateManyWithoutSupplierInput = {
@@ -55357,6 +57496,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type ProductSerialsUncheckedUpdateWithoutProductsInput = {
@@ -55378,6 +57518,7 @@ export namespace Prisma {
     salesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutProductSerialsNestedInput
     exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedUpdateManyWithoutOldProductSerialsNestedInput
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedUpdateManyWithoutNewProductSerialsNestedInput
+    serviceSerials?: ServiceSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
   }
 
   export type ProductSerialsUncheckedUpdateManyWithoutProductsInput = {
@@ -55444,6 +57585,13 @@ export namespace Prisma {
     serial_id_old: number
     exchangePrice: number
     exchangedAt?: Date | string
+  }
+
+  export type ServiceSerialsCreateManyProductSerialsInput = {
+    id?: number
+    service_id: number
+    previousStatus: $Enums.SerialStatus
+    createdAt?: Date | string
   }
 
   export type SalesItemSerialsUpdateWithoutProductSerialsInput = {
@@ -55597,6 +57745,26 @@ export namespace Prisma {
     exchangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ServiceSerialsUpdateWithoutProductSerialsInput = {
+    previousStatus?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    Services?: ServicesUpdateOneRequiredWithoutServiceSerialsNestedInput
+  }
+
+  export type ServiceSerialsUncheckedUpdateWithoutProductSerialsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    service_id?: IntFieldUpdateOperationsInput | number
+    previousStatus?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ServiceSerialsUncheckedUpdateManyWithoutProductSerialsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    service_id?: IntFieldUpdateOperationsInput | number
+    previousStatus?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type SalesItemsCreateManySalesInput = {
     id?: number
     quantity: number
@@ -55611,7 +57779,9 @@ export namespace Prisma {
     total_payback: number
     note: string
     user_id: number
-    customer_id: number
+    customer_id?: number | null
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -55623,7 +57793,9 @@ export namespace Prisma {
     totalPayback: number
     note: string
     user_id: number
-    customer_id: number
+    customer_id?: number | null
+    saleAmountAdjustment?: number | null
+    salePaidAdjustment?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -55657,10 +57829,12 @@ export namespace Prisma {
     returnNo?: StringFieldUpdateOperationsInput | string
     total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Users?: UsersUpdateOneRequiredWithoutSalesReturnNestedInput
-    Customers?: CustomersUpdateOneRequiredWithoutSalesReturnNestedInput
+    Customers?: CustomersUpdateOneWithoutSalesReturnNestedInput
     SalesReturnItems?: SalesReturnItemsUpdateManyWithoutSalesReturnNestedInput
   }
 
@@ -55670,7 +57844,9 @@ export namespace Prisma {
     total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     user_id?: IntFieldUpdateOperationsInput | number
-    customer_id?: IntFieldUpdateOperationsInput | number
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutSalesReturnNestedInput
@@ -55682,7 +57858,9 @@ export namespace Prisma {
     total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     user_id?: IntFieldUpdateOperationsInput | number
-    customer_id?: IntFieldUpdateOperationsInput | number
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -55692,6 +57870,8 @@ export namespace Prisma {
     totalPaid?: IntFieldUpdateOperationsInput | number
     totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Users?: UsersUpdateOneWithoutExchangesNestedInput
@@ -55706,7 +57886,9 @@ export namespace Prisma {
     totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     user_id?: IntFieldUpdateOperationsInput | number
-    customer_id?: IntFieldUpdateOperationsInput | number
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ExchangeItems?: ExchangesItemsUncheckedUpdateManyWithoutExchangesNestedInput
@@ -55719,7 +57901,9 @@ export namespace Prisma {
     totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     user_id?: IntFieldUpdateOperationsInput | number
-    customer_id?: IntFieldUpdateOperationsInput | number
+    customer_id?: NullableIntFieldUpdateOperationsInput | number | null
+    saleAmountAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
+    salePaidAdjustment?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -56042,6 +58226,33 @@ export namespace Prisma {
     serial_id?: IntFieldUpdateOperationsInput | number
     returnedPrice?: IntFieldUpdateOperationsInput | number
     returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ServiceSerialsCreateManyServicesInput = {
+    id?: number
+    serial_id: number
+    previousStatus: $Enums.SerialStatus
+    createdAt?: Date | string
+  }
+
+  export type ServiceSerialsUpdateWithoutServicesInput = {
+    previousStatus?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ProductSerials?: ProductSerialsUpdateOneRequiredWithoutServiceSerialsNestedInput
+  }
+
+  export type ServiceSerialsUncheckedUpdateWithoutServicesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    serial_id?: IntFieldUpdateOperationsInput | number
+    previousStatus?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ServiceSerialsUncheckedUpdateManyWithoutServicesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    serial_id?: IntFieldUpdateOperationsInput | number
+    previousStatus?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

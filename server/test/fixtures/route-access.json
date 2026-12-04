@@ -699,16 +699,6 @@
  },
  {
   "method": "GET",
-  "path": "/api/salesreturn/debug-schema",
-  "auth": true,
-  "roles": [
-   "Admin",
-   "Administrator",
-   "Super Admin"
-  ]
- },
- {
-  "method": "GET",
   "path": "/api/salesreturn",
   "auth": true,
   "roles": null

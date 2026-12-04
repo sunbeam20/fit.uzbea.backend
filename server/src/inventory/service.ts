@@ -258,3 +258,38 @@ export async function reverseReceive(
   product.quantity = (await syncSerializedProductQuantity(db, product.id)) ?? product.quantity;
   return { product, serials: rows.map(({ id, serial, retailPrice }) => ({ id, serial, retailPrice })) };
 }
+
+/**
+ * Service open (spec §5.2): a Sold / Available / Returned serial goes
+ * InService. Returns the status it had, to restore on completion. Serials
+ * that are already InService or otherwise unavailable are refused.
+ */
+export async function takeIntoService(db: Db, serial: string) {
+  const rows = await db.$queryRaw<{ id: number; product_id: number; status: SerialStatus }[]>(Prisma.sql`
+    SELECT id, product_id, status::text AS status FROM "ProductSerials" WHERE serial = ${serial}`);
+  const row = rows[0];
+  if (!row) return null;
+  await lockProduct(db, row.product_id);
+  const from = STOCK_EVENTS.serviceOpen.serial.from as readonly SerialStatus[];
+  const locked = await db.$queryRaw<{ status: SerialStatus }[]>(Prisma.sql`
+    SELECT status::text AS status FROM "ProductSerials" WHERE id = ${row.id} FOR UPDATE`);
+  if (!from.includes(locked[0].status)) {
+    throw new AppError(409, `Serial ${serial} is ${locked[0].status} and can't be taken in for service`, "SERIAL_STATUS");
+  }
+  await db.productSerials.update({ where: { id: row.id }, data: { status: "InService" } });
+  await syncSerializedProductQuantity(db, row.product_id);
+  return { id: row.id, productId: row.product_id, previousStatus: locked[0].status };
+}
+
+/** Service complete / delete: an InService serial goes back to `status`. Others are left alone. */
+export async function releaseFromService(db: Db, serialId: number, status: SerialStatus) {
+  const serial = await db.productSerials.findUnique({ where: { id: serialId }, select: { product_id: true } });
+  if (!serial) return false;
+  await lockProduct(db, serial.product_id);
+  const { count } = await db.productSerials.updateMany({
+    where: { id: serialId, status: "InService" },
+    data: { status: status === "InService" ? "Sold" : status },
+  });
+  await syncSerializedProductQuantity(db, serial.product_id);
+  return count > 0;
+}

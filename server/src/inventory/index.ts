@@ -3,6 +3,8 @@ export {
   applyStockEvent,
   receiveStock,
   reverseReceive,
+  takeIntoService,
+  releaseFromService,
   lockProduct,
   insufficientStock,
   type StockChange,

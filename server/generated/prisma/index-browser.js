@@ -271,6 +271,8 @@ exports.Prisma.SalesReturnScalarFieldEnum = {
   sales_id: 'sales_id',
   user_id: 'user_id',
   customer_id: 'customer_id',
+  saleAmountAdjustment: 'saleAmountAdjustment',
+  salePaidAdjustment: 'salePaidAdjustment',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -301,6 +303,8 @@ exports.Prisma.ExchangesScalarFieldEnum = {
   sales_id: 'sales_id',
   user_id: 'user_id',
   customer_id: 'customer_id',
+  saleAmountAdjustment: 'saleAmountAdjustment',
+  salePaidAdjustment: 'salePaidAdjustment',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -402,6 +406,14 @@ exports.Prisma.DocumentCountersScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.ServiceSerialsScalarFieldEnum = {
+  id: 'id',
+  service_id: 'service_id',
+  serial_id: 'serial_id',
+  previousStatus: 'previousStatus',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -485,7 +497,8 @@ exports.Prisma.ModelName = {
   PurchasesReturnItems: 'PurchasesReturnItems',
   PurchaseReturnItemSerials: 'PurchaseReturnItemSerials',
   Services: 'Services',
-  DocumentCounters: 'DocumentCounters'
+  DocumentCounters: 'DocumentCounters',
+  ServiceSerials: 'ServiceSerials'
 };
 
 /**
