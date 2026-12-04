@@ -13,6 +13,8 @@ export class AppError extends Error {
     message: string,
     public readonly code?: string,
     public readonly details?: unknown,
+    /** Extra top-level response fields kept from the pre-redesign API (e.g. duplicates). */
+    public readonly extra?: Record<string, unknown>,
   ) {
     super(message);
     this.name = "AppError";
@@ -55,6 +57,7 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     send(res, err.status, err.message, {
       ...(err.code ? { code: err.code } : {}),
       ...(err.details !== undefined ? { errors: err.details } : {}),
+      ...err.extra,
     });
     return;
   }

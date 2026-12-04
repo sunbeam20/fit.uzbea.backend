@@ -32,6 +32,18 @@ export const amount = (label: string) =>
     .finite(`${label} must be a number`)
     .min(0, `${label} can't be negative`);
 
+/** true / false, also accepting "true" / "false" strings (z.coerce.boolean treats "false" as true). */
+export const boolish = z.preprocess(
+  (value) => (value === "true" ? true : value === "false" ? false : value),
+  z.boolean({ invalid_type_error: "Must be true or false" }),
+);
+
+/** Optional foreign key: "", null and 0 mean "none". */
+export const optionalId = z.preprocess(
+  (value) => (value === "" || value === 0 || value === "0" ? null : value),
+  positiveId.nullable().optional(),
+);
+
 /** Page / pageSize query params with sensible bounds. */
 export const paging = z.object({
   page: z.coerce.number().int().min(1).default(1),

@@ -7,7 +7,7 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import dashboardRoutes from "./routes/dashboardRoutes";
-import productRoutes from "./routes/productRoutes";
+import productRoutes from "./modules/products/products.routes";
 import categoryRoutes from "./modules/categories/categories.routes";
 import salesReturnRoutes from "./routes/salesReturnRoutes";
 import purchaseReturnRoutes from "./routes/purchaseReturnRoutes";
