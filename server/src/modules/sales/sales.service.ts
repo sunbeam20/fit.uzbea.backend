@@ -75,10 +75,15 @@ export async function createSale(input: SaleCreate, userId: number) {
       if (product.status !== "Active") throw badRequest(`Product ${product.name} is not active`);
     }
 
-    const totalAmount = input.items.reduce((sum, item) => sum + lineTotal(item), 0);
+    const subtotal = input.items.reduce((sum, item) => sum + lineTotal(item), 0);
+    const orderDiscount = input.orderDiscount ?? 0;
+    if (orderDiscount > subtotal) throw badRequest("Order discount can't be more than the order total");
+    const totalAmount = subtotal - orderDiscount;
     const totalPaid = input.totalPaid ?? 0;
     const totaldiscount =
-      input.totaldiscount ?? input.discount ?? input.items.reduce((sum, item) => sum + lineDiscountAmount(item), 0);
+      input.totaldiscount ??
+      input.discount ??
+      input.items.reduce((sum, item) => sum + lineDiscountAmount(item), 0) + orderDiscount;
 
     const sale = await tx.sales.create({
       data: {

@@ -45,4 +45,9 @@ describe("sale payload", () => {
     expect(saleCreate.parse({ ...base, customer_id: null }).customer_id).toBeNull();
     expect(saleCreate.parse(base).customer_id).toBeUndefined();
   });
+
+  it("accepts an order discount", () => {
+    expect(saleCreate.parse({ items: [{ product_id: 1, quantity: 1, unitPrice: 10 }], orderDiscount: 5 }).orderDiscount).toBe(5);
+    expect(saleCreate.safeParse({ items: [{ product_id: 1, quantity: 1, unitPrice: 10 }], orderDiscount: -1 }).success).toBe(false);
+  });
 });

@@ -48,6 +48,8 @@ export const saleCreate = z
     totalPaid: wholeAmount("Paid amount").optional(),
     totaldiscount: wholeAmount("Discount").optional(),
     discount: wholeAmount("Discount").optional(),
+    /** Discount on the whole order, taken off after the line totals (spec §6.4). */
+    orderDiscount: wholeAmount("Order discount").optional(),
     dueDate: dateString,
     payment_method: optionalText,
     paymentMethod: optionalText,
