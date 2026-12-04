@@ -13,11 +13,10 @@ import salesReturnRoutes from "./routes/salesReturnRoutes";
 import purchaseReturnRoutes from "./routes/purchaseReturnRoutes";
 import exchangeRoutes from "./routes/exchangeRoutes";
 import serviceRoutes from "./routes/serviceRoutes";
-import salesRoutes from "./routes/salesRoutes";
+import { salesRouter as salesRoutes, posRouter as posRoutes } from "./modules/sales/sales.routes";
 import customerRoutes from "./modules/customers/customers.routes";
 import purchaseRoutes from "./routes/purchaseRoutes";
 import authRoutes from "./routes/authRoutes";
-import posRoutes from "./routes/posRoutes";
 import supplierRoutes from "./modules/suppliers/suppliers.routes";
 import userRoutes from "./routes/userRoutes";
 import permissionRoutes from "./routes/permissionRoutes";
@@ -26,6 +25,8 @@ import expenseRoutes from "./routes/expenseRoutes";
 
 const app = express();
 app.disable("x-powered-by");
+// Backstop: never serialise a password field, even if a query includes a full Users row.
+app.set("json replacer", (key: string, value: unknown) => (key === "password" ? undefined : value));
 app.use(express.json({ limit: "1mb" }));
 app.use(helmet());
 app.use(helmet.crossOriginResourcePolicy({ policy: "cross-origin" }));
