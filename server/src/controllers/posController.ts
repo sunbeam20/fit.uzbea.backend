@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { PrismaClient } from "../../generated/prisma";
 import { generateId } from "../utils/idGenerator";
+import { syncSerializedProducts } from "../utils/inventoryReconcile";
 
 const prisma = new PrismaClient();
 
@@ -18,9 +19,9 @@ export const createSaleFromPOS = async (req: Request, res: Response): Promise<vo
         } = req.body;
 
         // Start a transaction
-        const result = await prisma.$transaction(async (prisma) => {
+        const result = await prisma.$transaction(async (tx) => {
             // 1. Create the sale
-            const sale = await prisma.sales.create({
+            const sale = await tx.sales.create({
                 data: {
                     saleNo: await generateId('sales', 'SALE'),
                     totalAmount: parseFloat(totalAmount.toString()),
@@ -34,10 +35,18 @@ export const createSaleFromPOS = async (req: Request, res: Response): Promise<vo
                 },
             });
 
-            // 2. Add sale items and update product quantities
+            const touchedSerialized: number[] = [];
+
+            // 2. Add sale items and update product quantities / serials
             for (const item of items) {
-                // Create sale item
-                await prisma.salesItems.create({
+                const product = await tx.products.findUnique({
+                    where: { id: item.product_id },
+                });
+                if (!product) {
+                    throw new Error(`Product ${item.product_id} not found`);
+                }
+
+                const saleItem = await tx.salesItems.create({
                     data: {
                         quantity: item.quantity,
                         unitPrice: parseFloat(item.unitPrice.toString()),
@@ -46,25 +55,60 @@ export const createSaleFromPOS = async (req: Request, res: Response): Promise<vo
                     },
                 });
 
-                // Update product quantity (decrease stock)
-                await prisma.products.update({
-                    where: { id: item.product_id },
-                    data: {
-                        quantity: {
-                            decrement: item.quantity,
+                if (product.useIndividualSerials) {
+                    const serialCodes: string[] = Array.isArray(item.serials)
+                        ? item.serials
+                        : [];
+                    const serials = serialCodes.length
+                        ? await tx.productSerials.findMany({
+                            where: {
+                                product_id: product.id,
+                                serial: { in: serialCodes },
+                                status: "Available",
+                            },
+                          })
+                        : await tx.productSerials.findMany({
+                            where: { product_id: product.id, status: "Available" },
+                            take: item.quantity,
+                            orderBy: { id: "asc" },
+                          });
+
+                    if (serials.length < item.quantity) {
+                        throw new Error(
+                            `Insufficient available serials for ${product.name}`,
+                        );
+                    }
+
+                    for (const serial of serials) {
+                        await tx.productSerials.update({
+                            where: { id: serial.id },
+                            data: { status: "Sold" },
+                        });
+                        await tx.salesItemSerials.create({
+                            data: {
+                                salesItem_id: saleItem.id,
+                                serial_id: serial.id,
+                                soldPrice: parseFloat(item.unitPrice.toString()),
+                                soldAt: new Date(),
+                            },
+                        });
+                    }
+                    touchedSerialized.push(product.id);
+                } else {
+                    await tx.products.update({
+                        where: { id: item.product_id },
+                        data: {
+                            quantity: {
+                                decrement: item.quantity,
+                            },
                         },
-                    },
-                });
+                    });
+                }
             }
 
-            // 3. If there's an advance payment, create a transaction record
-            if (totalPaid > 0) {
-                await prisma.$executeRaw`
-                    INSERT INTO "Transactions" (sale_id, amount, type, created_at)
-                    VALUES (${sale.id}, ${totalPaid}, 'payment', NOW())
-                `;
-            }
+            await syncSerializedProducts(tx, touchedSerialized);
 
+            // Payment amount is stored on the sale (totalPaid). No separate Transactions table.
             return sale;
         });
 

@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { PrismaClient } from '../../generated/prisma';
 import { generateId } from '../utils/idGenerator';
+import { syncSerializedProducts } from '../utils/inventoryReconcile';
 
 const prisma = new PrismaClient();
 
@@ -136,55 +137,237 @@ export const getExchangeById = async (req: Request, res: Response) => {
 // POST create new exchange
 export const createExchange = async (req: Request, res: Response) => {
   try {
-    const { 
-      sales_id, 
-      user_id, 
-      customer_id, 
-      totalPaid, 
-      totalPayback, 
-      note, 
-      items 
-    } = req.body;
+    const body = req.body || {};
+    const sales_id = body.sales_id ?? body.sale_id;
+    const user_id = body.user_id;
+    const customer_id = body.customer_id;
+    const totalPaid = body.totalPaid ?? body.total_paid;
+    const totalPayback = body.totalPayback ?? body.total_payback;
+    const note = body.note ?? body.reason;
+    let items = body.items;
 
-    // Validate required fields
-    if (!sales_id || !user_id || !customer_id || !totalPaid || !totalPayback || !items || !Array.isArray(items)) {
+    // Legacy POS shape: old_items + new_items → paired items[]
+    if ((!items || !Array.isArray(items)) && Array.isArray(body.old_items)) {
+      const oldItems = body.old_items;
+      const newItems = Array.isArray(body.new_items) ? body.new_items : [];
+      const pairCount = Math.max(oldItems.length, newItems.length || 1);
+      items = Array.from({ length: pairCount }, (_, i) => {
+        const oldItem = oldItems[i] || oldItems[oldItems.length - 1];
+        const newItem = newItems[i] || newItems[newItems.length - 1] || {};
+        const oldSerials = oldItem.serials || oldItem.old_serials || [];
+        const newSerials = newItem.serials || newItem.new_serials || [];
+        return {
+          old_product_id: oldItem.product_id ?? oldItem.old_product_id,
+          new_product_id:
+            newItem.product_id ??
+            newItem.new_product_id ??
+            oldItem.product_id,
+          quantity: oldItem.quantity ?? oldItem.exchangeQuantity ?? 1,
+          unit_price: newItem.price ?? newItem.unit_price ?? oldItem.price ?? 0,
+          old_unit_price: oldItem.price ?? oldItem.unitPrice ?? oldItem.unit_price ?? 0,
+          note: oldItem.note || note || "",
+          old_serial: oldSerials[0],
+          new_serial: newSerials[0],
+          old_serials: oldSerials,
+          new_serials: newSerials,
+        };
+      });
+    }
+
+    // Validate required fields (0 is a valid money amount)
+    if (
+      sales_id == null ||
+      user_id == null ||
+      customer_id == null ||
+      totalPaid == null ||
+      totalPayback == null ||
+      !items ||
+      !Array.isArray(items)
+    ) {
       res.status(400).json({ 
         message: "Missing required fields: sales_id, user_id, customer_id, totalPaid, totalPayback, items" 
       });
       return;
     }
 
-    // Create exchange
-    const newExchange = await prisma.exchanges.create({
-      data: {
-        exchangeNo: await generateId('exchanges', 'EXC'),
-        sales_id: parseInt(sales_id),
-        user_id: parseInt(user_id),
-        customer_id: parseInt(customer_id),
-        totalPaid: parseFloat(totalPaid),
-        totalPayback: parseFloat(totalPayback),
-        note: note || 'No reason provided',
-        ExchangeItems: {
-          create: items.map((item: any) => ({
-            oldProduct_id: item.old_product_id,
-            newProduct_id: item.new_product_id,
-            quantity: item.quantity,
-            unitPrice: parseFloat(item.unit_price),
-            note: item.note || ''
-          }))
-        }
-      },
-      include: {
-        ExchangeItems: {
-          include: {
-            oldProduct: true,
-            newProduct: true
+    const newExchange = await prisma.$transaction(async (tx) => {
+      const created = await tx.exchanges.create({
+        data: {
+          exchangeNo: await generateId('exchanges', 'EXC'),
+          sales_id: parseInt(sales_id),
+          user_id: parseInt(user_id),
+          customer_id: parseInt(customer_id),
+          totalPaid: parseFloat(totalPaid),
+          totalPayback: parseFloat(totalPayback),
+          note: note || 'No reason provided',
+          ExchangeItems: {
+            create: items.map((item: any) => ({
+              oldProduct_id: item.old_product_id,
+              newProduct_id: item.new_product_id,
+              quantity: item.quantity,
+              unitPrice: parseFloat(item.unit_price ?? item.unitPrice ?? 0),
+              note: item.note || ''
+            }))
           }
         },
-        Customers: true,
-        Sales: true,
-        Users: true
+        include: {
+          ExchangeItems: {
+            include: {
+              oldProduct: true,
+              newProduct: true
+            }
+          },
+          Customers: true,
+          Sales: true,
+          Users: true
+        }
+      });
+
+      const touchedProductIds: number[] = [];
+      for (const item of items) {
+        const oldProductId = item.old_product_id
+          ? parseInt(item.old_product_id)
+          : NaN;
+        const newProductId = item.new_product_id
+          ? parseInt(item.new_product_id)
+          : NaN;
+        const qty = parseInt(item.quantity) || 1;
+
+        const oldSerialIds: number[] = Array.isArray(item.old_serial_ids)
+          ? item.old_serial_ids.map((id: any) => parseInt(id)).filter(Number.isFinite)
+          : item.old_serial_id
+            ? [parseInt(item.old_serial_id)]
+            : [];
+        const newSerialIds: number[] = Array.isArray(item.new_serial_ids)
+          ? item.new_serial_ids.map((id: any) => parseInt(id)).filter(Number.isFinite)
+          : item.new_serial_id
+            ? [parseInt(item.new_serial_id)]
+            : [];
+        const oldSerialCodes: string[] = Array.isArray(item.old_serials)
+          ? item.old_serials.map((s: any) => String(s).trim()).filter(Boolean)
+          : item.old_serial
+            ? [String(item.old_serial).trim()]
+            : [];
+        const newSerialCodes: string[] = Array.isArray(item.new_serials)
+          ? item.new_serials.map((s: any) => String(s).trim()).filter(Boolean)
+          : item.new_serial
+            ? [String(item.new_serial).trim()]
+            : [];
+
+        let oldSerialTouched = false;
+        let newSerialTouched = false;
+
+        for (const serialId of oldSerialIds) {
+          await tx.productSerials.update({
+            where: { id: serialId },
+            data: { status: 'Exchanged' },
+          });
+          oldSerialTouched = true;
+        }
+        for (const serial of oldSerialCodes) {
+          await tx.productSerials.updateMany({
+            where: { serial },
+            data: { status: 'Exchanged' },
+          });
+          oldSerialTouched = true;
+        }
+        if (!oldSerialTouched && Number.isFinite(oldProductId)) {
+          // Auto-pick Sold serials for returned quantity
+          const oldSerialRows = await tx.productSerials.findMany({
+            where: { product_id: oldProductId, status: 'Sold' },
+            orderBy: { id: 'desc' },
+            take: qty,
+          });
+          for (const row of oldSerialRows) {
+            await tx.productSerials.update({
+              where: { id: row.id },
+              data: { status: 'Exchanged' },
+            });
+            oldSerialTouched = true;
+          }
+        }
+
+        for (const serialId of newSerialIds) {
+          await tx.productSerials.update({
+            where: { id: serialId },
+            data: { status: 'Sold' },
+          });
+          newSerialTouched = true;
+        }
+        for (const serial of newSerialCodes) {
+          await tx.productSerials.updateMany({
+            where: { serial },
+            data: { status: 'Sold' },
+          });
+          newSerialTouched = true;
+        }
+        if (!newSerialTouched && Number.isFinite(newProductId)) {
+          // Auto-pick Available serials for replacement quantity
+          const newSerialRows = await tx.productSerials.findMany({
+            where: { product_id: newProductId, status: 'Available' },
+            orderBy: { id: 'asc' },
+            take: qty,
+          });
+          for (const row of newSerialRows) {
+            await tx.productSerials.update({
+              where: { id: row.id },
+              data: { status: 'Sold' },
+            });
+            newSerialTouched = true;
+          }
+        }
+
+        if (oldSerialTouched && Number.isFinite(oldProductId)) {
+          touchedProductIds.push(oldProductId);
+        }
+        if (newSerialTouched && Number.isFinite(newProductId)) {
+          touchedProductIds.push(newProductId);
+        }
+
+        // Non-serialized qty adjustments only when no serials were involved
+        if (Number.isFinite(newProductId) && !newSerialTouched) {
+          await tx.products.update({
+            where: { id: newProductId },
+            data: { quantity: { decrement: qty } },
+          });
+        }
+        if (Number.isFinite(oldProductId) && !oldSerialTouched) {
+          await tx.products.update({
+            where: { id: oldProductId },
+            data: { quantity: { increment: qty } },
+          });
+        }
       }
+
+      await syncSerializedProducts(tx, touchedProductIds);
+
+      // Adjust original sale dues: remove exchanged-out value from sale totals
+      const sale = await tx.sales.findUnique({
+        where: { id: parseInt(sales_id) },
+      });
+      if (sale) {
+        const oldValue = items.reduce((sum: number, item: any) => {
+          const unit = Number(
+            item.old_unit_price ?? item.old_price ?? item.unit_price ?? item.unitPrice ?? 0,
+          );
+          const q = Number(item.quantity) || 0;
+          return sum + unit * q;
+        }, 0);
+        const payback = parseFloat(String(totalPayback)) || 0;
+        const nextAmount = Math.max(0, Number(sale.totalAmount) - oldValue);
+        let nextPaid = Math.max(0, Number(sale.totalPaid) - payback);
+        nextPaid = Math.min(nextPaid, nextAmount);
+        await tx.sales.update({
+          where: { id: sale.id },
+          data: {
+            totalAmount: Math.round(nextAmount),
+            totalPaid: Math.round(nextPaid),
+            status: nextPaid >= nextAmount ? 'Completed' : 'Pending',
+          },
+        });
+      }
+
+      return created;
     });
 
     // Transform the response

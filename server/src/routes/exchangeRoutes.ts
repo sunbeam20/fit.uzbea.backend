@@ -6,14 +6,18 @@ import {
   updateExchange, 
   deleteExchange 
 } from '../controllers/exchangeController';
-import { checkPageAccess } from '../middleware/permissionMiddleware';
+import { authenticate, authorize } from '../controllers/authController';
 
 const router = express.Router();
 
+router.use(authenticate);
+
+const canExchange = authorize(['Sales', 'Sales Manager', 'Manager', 'Admin']);
+
 router.get("/", getExchanges);
 router.get("/:id", getExchangeById);
-router.post("/", createExchange);
-router.put("/:id", updateExchange);
-router.delete("/:id", deleteExchange);
+router.post("/", canExchange, createExchange);
+router.put("/:id", canExchange, updateExchange);
+router.delete("/:id", authorize(['Manager', 'Admin']), deleteExchange);
 
 export default router;

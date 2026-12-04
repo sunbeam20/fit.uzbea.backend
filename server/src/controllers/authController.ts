@@ -41,10 +41,11 @@ export const register = async (req: Request, res: Response) => {
       });
     }
 
-    // Get default role
-    const defaultRole = await prisma.roles.findFirst({
-      where: { name: 'Sales' }
-    });
+    // Prefer Sales Executive (seeded); fall back to any role containing "Sales"
+    const defaultRole =
+      (await prisma.roles.findFirst({ where: { name: 'Sales Executive' } })) ||
+      (await prisma.roles.findFirst({ where: { name: { contains: 'Sales' } } })) ||
+      (await prisma.roles.findFirst());
 
     if (!defaultRole) {
       return res.status(500).json({
@@ -52,8 +53,7 @@ export const register = async (req: Request, res: Response) => {
       });
     }
 
-    // TEMPORARY: Store plain text password (for testing only)
-    // const hashedPassword = await bcrypt.hash(password, 10); // REMOVED
+    const hashedPassword = await bcrypt.hash(password, 10);
 
     // Create user
     const user = await prisma.users.create({
@@ -61,7 +61,7 @@ export const register = async (req: Request, res: Response) => {
         userId: await generateId('users', 'USR'),
         name,
         email,
-        password: password, // Store plain text password
+        password: hashedPassword,
         role_id: defaultRole.id,
         status: 'Active',
       },
@@ -103,10 +103,6 @@ export const login = async (req: Request, res: Response) => {
   try {
     const { email, password } = req.body;
 
-    console.log('=== LOGIN ATTEMPT (PLAIN TEXT) ===');
-    console.log('Email:', email);
-    console.log('Password provided:', password);
-
     if (!email || !password) {
       return res.status(400).json({
         message: 'Email and password are required'
@@ -124,32 +120,20 @@ export const login = async (req: Request, res: Response) => {
       }
     });
 
-    console.log('User found:', user ? 'YES' : 'NO');
-    
     if (!user) {
-      console.log('User not found or inactive');
       return res.status(401).json({
         message: 'Invalid credentials'
       });
     }
 
-    console.log('User ID:', user.id);
-    console.log('Stored password (plain text):', user.password);
-    
-    // TEMPORARY: Direct plain text comparison (for testing only)
-    // const isValidPassword = await bcrypt.compare(password, user.password); // REMOVED
-    const isValidPassword = (password === user.password);
-    console.log('Password comparison result:', isValidPassword);
-    
+    const isValidPassword = await bcrypt.compare(password, user.password);
+
     if (!isValidPassword) {
-      console.log('Password comparison failed');
       return res.status(401).json({
         message: 'Invalid credentials'
       });
     }
 
-    console.log('Password valid, generating token...');
-    
     // Generate token
     const token = jwt.sign(
       { 
@@ -163,8 +147,7 @@ export const login = async (req: Request, res: Response) => {
 
     // Return user data (without password)
     const { password: _, ...userWithoutPassword } = user;
-    console.log('Login successful for user:', user.email);
-    
+
     res.json({
       user: {
         ...userWithoutPassword,
@@ -293,6 +276,47 @@ export const authenticate = async (
   }
 };
 
+/** Expand role aliases so seed names match route guards. */
+function expandAllowedRoles(roles: string[]): Set<string> {
+  const allowed = new Set<string>();
+  for (const role of roles) {
+    allowed.add(role);
+    const key = role.toLowerCase();
+    if (key === "admin" || key === "administrator") {
+      ["Admin", "Administrator", "Super Admin"].forEach((r) => allowed.add(r));
+    }
+    if (key === "super admin") {
+      allowed.add("Super Admin");
+    }
+    if (key === "sales" || key === "sales executive") {
+      ["Sales", "Sales Executive"].forEach((r) => allowed.add(r));
+    }
+    if (key === "sales manager") {
+      allowed.add("Sales Manager");
+    }
+    // Store Manager only — do not fold Purchase/Inventory/Sales managers in
+    if (key === "manager" || key === "store manager") {
+      ["Manager", "Store Manager"].forEach((r) => allowed.add(r));
+    }
+    if (key === "purchase" || key === "purchase manager") {
+      ["Purchase", "Purchase Manager"].forEach((r) => allowed.add(r));
+    }
+    if (key === "inventory" || key === "inventory manager") {
+      ["Inventory", "Inventory Manager"].forEach((r) => allowed.add(r));
+    }
+    if (key === "technician" || key === "service technician") {
+      ["Technician", "Service Technician"].forEach((r) => allowed.add(r));
+    }
+    if (key === "accountant") {
+      allowed.add("Accountant");
+    }
+    if (key === "customer support") {
+      allowed.add("Customer Support");
+    }
+  }
+  return allowed;
+}
+
 export const authorize = (roles: string[]) => {
   return (req: AuthRequest, res: Response, next: NextFunction) => {
     if (!req.user) {
@@ -303,7 +327,15 @@ export const authorize = (roles: string[]) => {
       return;
     }
 
-    if (!roles.includes(req.user.Roles?.name)) {
+    const userRole = req.user.Roles?.name;
+    // Super Admin bypasses role gates
+    if (userRole === "Super Admin") {
+      next();
+      return;
+    }
+
+    const allowed = expandAllowedRoles(roles);
+    if (!userRole || !allowed.has(userRole)) {
       res.status(403).json({ 
         success: false,
         message: "Insufficient permissions" 

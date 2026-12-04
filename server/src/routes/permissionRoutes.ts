@@ -15,6 +15,7 @@ router.get('/roles/:roleId/permissions', authenticate, authorize(['Admin']), get
 router.put('/roles/permissions', authenticate, authorize(['Admin']), updateRolePermissions);
 router.get('/users/:userId/permissions', authenticate, getUserPermissions);
 router.put('/users/:userId/permissions', authenticate, authorize(['Admin']), updateUserPermissionOverrides);
+// authorize(['Admin']) also accepts Administrator + Super Admin via role aliases
 
 
 export default router;

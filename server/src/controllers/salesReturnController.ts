@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { PrismaClient } from "../../generated/prisma";
 import { generateId } from '../utils/idGenerator';
+import { syncSerializedProducts } from '../utils/inventoryReconcile';
 
 const prisma = new PrismaClient();
 
@@ -124,8 +125,15 @@ export const createSalesReturn = async (req: Request, res: Response) => {
 
     console.log("Received sales return request:", req.body);
 
-    // Validate required fields
-    if (!sales_id || !user_id || !customer_id || !total_payback || !items || !Array.isArray(items)) {
+    // Validate required fields (0 is a valid payback)
+    if (
+      sales_id == null ||
+      user_id == null ||
+      customer_id == null ||
+      total_payback == null ||
+      !items ||
+      !Array.isArray(items)
+    ) {
       res.status(400).json({ 
         message: "Missing required fields: sales_id, user_id, customer_id, total_payback, items" 
       });
@@ -143,56 +151,96 @@ export const createSalesReturn = async (req: Request, res: Response) => {
     }
 
     // Generate return number
-    const returnNo = await generateId('salesReturn', 'SRN');
+    const returnNo = await generateId('sales_return', 'SRN');
 
-    // Create sales return WITH CORRECT RELATION SYNTAX
-    const newSalesReturn = await prisma.salesReturn.create({
-      data: {
-        returnNo: returnNo,
-        sales_id: parseInt(sales_id),
-        user_id: parseInt(user_id),
-        customer_id: parseInt(customer_id),
-        total_payback: parseFloat(total_payback),
-        note: note || 'No reason provided',
-        SalesReturnItems: {
-          create: items.map((item: any) => ({
-            quantity: item.quantity,
-            unitPrice: item.unitPrice || item.price || 0,
-            // Use the relation name, not the foreign key field name
-            Products: {
-              connect: { id: item.product_id }
-            }
-          }))
-        }
-      },
-      include: {
-        SalesReturnItems: {
-          include: {
-            Products: true
+    const newSalesReturn = await prisma.$transaction(async (tx) => {
+      const created = await tx.salesReturn.create({
+        data: {
+          returnNo: returnNo,
+          sales_id: parseInt(sales_id),
+          user_id: parseInt(user_id),
+          customer_id: parseInt(customer_id),
+          total_payback: parseFloat(total_payback),
+          note: note || 'No reason provided',
+          SalesReturnItems: {
+            create: items.map((item: any) => ({
+              quantity: item.quantity,
+              unitPrice: item.unitPrice || item.price || 0,
+              Products: {
+                connect: { id: item.product_id }
+              }
+            }))
           }
         },
-        Customers: true,
-        Sales: true,
-        Users: true
-      }
-    });
-
-    // If items have serials, update their status
-    for (const item of items) {
-      if (item.serials && Array.isArray(item.serials) && item.serials.length > 0) {
-        // Update each serial to mark it as returned
-        for (const serial of item.serials) {
-          await prisma.productSerials.updateMany({
-            where: {
-              serial: serial,
-            },
-            data: {
-              status: 'Returned', // Changed from 'Available' to 'Returned'
+        include: {
+          SalesReturnItems: {
+            include: {
+              Products: true
             }
+          },
+          Customers: true,
+          Sales: true,
+          Users: true
+        }
+      });
+
+      const touchedProductIds: number[] = [];
+      for (const item of items) {
+        const productId = parseInt(item.product_id);
+        const qty = parseInt(item.quantity);
+        const product = await tx.products.findUnique({
+          where: { id: productId },
+          select: { useIndividualSerials: true },
+        });
+
+        if (item.serials && Array.isArray(item.serials) && item.serials.length > 0) {
+          for (const serial of item.serials) {
+            await tx.productSerials.updateMany({
+              where: { serial },
+              data: { status: 'Available' },
+            });
+          }
+        }
+
+        if (product?.useIndividualSerials) {
+          touchedProductIds.push(productId);
+        } else {
+          await tx.products.update({
+            where: { id: productId },
+            data: {
+              quantity: { increment: qty },
+            },
           });
         }
       }
-    }
+
+      await syncSerializedProducts(tx, touchedProductIds);
+
+      // Adjust original sale totals so due / Cash In stay accurate
+      const sale = await tx.sales.findUnique({
+        where: { id: parseInt(sales_id) },
+      });
+      if (sale) {
+        const returnValue = items.reduce((sum: number, item: any) => {
+          const unit = Number(item.unitPrice ?? item.price ?? 0);
+          const qty = Number(item.quantity) || 0;
+          return sum + unit * qty;
+        }, 0);
+        const payback = parseFloat(String(total_payback)) || 0;
+        const nextAmount = Math.max(0, Number(sale.totalAmount) - returnValue);
+        const nextPaid = Math.max(0, Number(sale.totalPaid) - payback);
+        await tx.sales.update({
+          where: { id: sale.id },
+          data: {
+            totalAmount: Math.round(nextAmount),
+            totalPaid: Math.round(nextPaid),
+            status: nextPaid >= nextAmount ? "Completed" : "Pending",
+          },
+        });
+      }
+
+      return created;
+    });
 
     // Transform the response
     const transformedReturn = {
@@ -213,7 +261,6 @@ export const createSalesReturn = async (req: Request, res: Response) => {
         product_name: item.Products?.name || 'Unknown Product',
         quantity: item.quantity,
         price: parseFloat(item.unitPrice.toString()),
-        // Note: discount and returnReason fields don't exist in your SalesReturnItems model
       })),
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString()

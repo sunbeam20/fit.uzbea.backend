@@ -1,5 +1,7 @@
 import { Request, Response } from "express";
 import { PrismaClient } from "../../generated/prisma";
+import { generateId } from "../utils/idGenerator";
+import { syncSerializedProducts } from "../utils/inventoryReconcile";
 
 const prisma = new PrismaClient();
 
@@ -12,7 +14,7 @@ interface SaleItem {
 }
 
 interface CreateSaleBody {
-  customer_id: number;
+  customer_id?: number | null;
   user_id: number;
   totalAmount: number;
   totalPaid?: number;
@@ -23,39 +25,20 @@ interface CreateSaleBody {
 
 interface UpdateSaleBody {
   totalPaid?: number;
+  totalAmount?: number;
   dueDate?: string;
   customer_id?: number;
   user_id?: number;
   totaldiscount?: number;
+  paymentMethod?: string;
+  note?: string;
+  paymentAppend?: string; // append a Cash In / payment line to note
+  status?: string;
 }
 
-// Helper function to generate sale number
+// Helper function to generate sale number (handles mixed legacy prefixes)
 async function generateSaleNumber(): Promise<string> {
-  // Get the last sale number
-  const lastSale = await prisma.sales.findFirst({
-    orderBy: {
-      id: "desc",
-    },
-    select: {
-      saleNo: true,
-    },
-  });
-
-  if (!lastSale || !lastSale.saleNo) {
-    return "S-00001";
-  }
-
-  // Extract number and increment
-  const match = lastSale.saleNo.match(/S-(\d+)/);
-  if (!match) {
-    return "S-00001";
-  }
-
-  const lastNumber = parseInt(match[1], 10);
-  const nextNumber = lastNumber + 1;
-
-  // Format with leading zeros
-  return `S-${nextNumber.toString().padStart(5, "0")}`;
+  return generateId("sales", "SALE");
 }
 
 // Helper function to get product's retail price based on whether it's serialized
@@ -234,8 +217,8 @@ export const createSale = async (
     console.log("=== CREATE SALE REQUEST ===");
     console.log("Request body:", req.body);
 
-    // Validate required fields
-    if (!customer_id || !user_id || !totalAmount || !items || !items.length) {
+    // Validate required fields (customer_id optional = Walk-in)
+    if (!user_id || !totalAmount || !items || !items.length) {
       res.status(400).json({ error: "Missing required fields" });
       return;
     }
@@ -245,13 +228,16 @@ export const createSale = async (
 
     // Start transaction to ensure data consistency
     const result = await prisma.$transaction(async (tx) => {
-      // Validate customer exists
-      const customer = await tx.customers.findUnique({
-        where: { id: customer_id },
-      });
+      let resolvedCustomerId: number | null =
+        customer_id != null ? Number(customer_id) : null;
 
-      if (!customer) {
-        throw new Error(`Customer with ID ${customer_id} not found`);
+      if (resolvedCustomerId) {
+        const customer = await tx.customers.findUnique({
+          where: { id: resolvedCustomerId },
+        });
+        if (!customer) {
+          throw new Error(`Customer with ID ${resolvedCustomerId} not found`);
+        }
       }
 
       // Validate user exists
@@ -375,7 +361,7 @@ export const createSale = async (
           totaldiscount: totaldiscount || 0,
           dueDate: dueDate ? new Date(dueDate) : null,
           status: (totalPaid || 0) >= calculatedTotal ? "Completed" : "Pending",
-          customer_id,
+          customer_id: resolvedCustomerId,
           user_id,
         },
       });
@@ -423,16 +409,7 @@ export const createSale = async (
               })
             );
 
-            // Update product quantity (decrement by number of serials sold)
-            await tx.products.update({
-              where: { id: product.id },
-              data: {
-                quantity: {
-                  decrement: item.quantity,
-                },
-                updatedAt: new Date(),
-              },
-            });
+            // Quantity for serialized products is reconciled from Available serials
           } else {
             // For non-serialized products, decrement quantity
             await tx.products.update({
@@ -451,6 +428,13 @@ export const createSale = async (
             serials: serials ? serials.map((s) => s.serial) : null,
           };
         })
+      );
+
+      await syncSerializedProducts(
+        tx,
+        productValidations
+          .filter((v) => v.product.useIndividualSerials)
+          .map((v) => v.product.id),
       );
 
       return {
@@ -662,16 +646,6 @@ export const createSaleFromPOS = async (
                 });
               })
             );
-
-            // Update product quantity
-            await tx.products.update({
-              where: { id: item.product_id },
-              data: {
-                quantity: {
-                  decrement: item.quantity,
-                },
-              },
-            });
           } else {
             // Update product quantity for non-serialized
             await tx.products.update({
@@ -686,6 +660,13 @@ export const createSaleFromPOS = async (
 
           return saleItem;
         })
+      );
+
+      await syncSerializedProducts(
+        tx,
+        processedItems
+          .filter((item) => item.product.useIndividualSerials)
+          .map((item) => item.product_id),
       );
 
       return { sale, saleItems };
@@ -720,6 +701,40 @@ export const createSaleFromPOS = async (
   }
 };
 
+// Due / partially paid sales for Cash IN
+export const getDueSales = async (
+  _req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const sales = await prisma.sales.findMany({
+      where: {
+        OR: [{ status: "Pending" }, { status: "pending" }],
+      },
+      include: {
+        Customers: true,
+        Users: true,
+        SalesItems: {
+          include: { Products: true },
+        },
+      },
+      orderBy: { id: "desc" },
+    });
+
+    const due = sales
+      .map((s) => ({
+        ...s,
+        dueAmount: Number(s.totalAmount) - Number(s.totalPaid),
+      }))
+      .filter((s) => s.dueAmount > 0);
+
+    res.json(due);
+  } catch (error) {
+    console.error("Error fetching due sales:", error);
+    res.status(500).json({ error: "Failed to fetch due sales" });
+  }
+};
+
 // Update sale
 export const updateSale = async (
   req: Request<{ id: string }, {}, UpdateSaleBody>,
@@ -727,8 +742,18 @@ export const updateSale = async (
 ): Promise<void> => {
   try {
     const { id } = req.params;
-    const { totalPaid, dueDate, customer_id, user_id, totaldiscount } =
-      req.body;
+    const {
+      totalPaid,
+      totalAmount,
+      dueDate,
+      customer_id,
+      user_id,
+      totaldiscount,
+      paymentMethod,
+      note,
+      paymentAppend,
+      status: requestedStatus,
+    } = req.body;
 
     // Validate sale exists
     const existingSale = await prisma.sales.findUnique({
@@ -766,20 +791,42 @@ export const updateSale = async (
       }
     }
 
-    // Update sale status based on payment
-    let status = existingSale.status;
-    // if (totalPaid !== undefined) {
-    //   status = totalPaid >= existingSale.totalAmount ? "Completed" : "Pending";
-    // }
+    const nextAmount =
+      totalAmount !== undefined
+        ? Number(totalAmount)
+        : Number(existingSale.totalAmount);
+    const paid =
+      totalPaid !== undefined ? Number(totalPaid) : Number(existingSale.totalPaid);
+
+    const statusRaw = String(requestedStatus || "").toLowerCase();
+    let status: string;
+    if (statusRaw === "cancelled") {
+      status = "Cancelled";
+    } else if (paid >= nextAmount) {
+      status = "Completed";
+    } else {
+      status = "Pending";
+    }
+
+    let nextNote = note !== undefined ? note : existingSale.note;
+    if (paymentAppend && String(paymentAppend).trim()) {
+      const line = String(paymentAppend).trim();
+      nextNote = existingSale.note ? `${existingSale.note}\n${line}` : line;
+    }
 
     const updatedSale = await prisma.sales.update({
       where: { id: parseInt(id) },
       data: {
-        ...(totalPaid !== undefined && { totalPaid }),
+        ...(totalPaid !== undefined && { totalPaid: Math.round(paid) }),
+        ...(totalAmount !== undefined && {
+          totalAmount: Math.round(nextAmount),
+        }),
         ...(totaldiscount !== undefined && { totaldiscount }),
         ...(dueDate && { dueDate: new Date(dueDate) }),
         ...(customer_id && { customer_id }),
         ...(user_id && { user_id }),
+        ...(paymentMethod !== undefined && { paymentMethod }),
+        ...(nextNote !== undefined && { note: nextNote }),
         status,
       },
       include: {
@@ -854,12 +901,9 @@ export const deleteSale = async (
           }
 
           if (product.useIndividualSerials) {
-            // For serialized products
-            // 1. Restore each serial status to 'Available'
-            // 2. Delete SalesItemSerials records
+            // For serialized products restore serials; qty synced after loop
             await Promise.all(
               salesItem.salesItemSerials.map(async (salesItemSerial) => {
-                // Restore serial status
                 await tx.productSerials.update({
                   where: { id: salesItemSerial.serial_id },
                   data: {
@@ -869,17 +913,6 @@ export const deleteSale = async (
                 });
               })
             );
-
-            // Restore product quantity
-            await tx.products.update({
-              where: { id: product.id },
-              data: {
-                quantity: {
-                  increment: salesItem.quantity,
-                },
-                updatedAt: new Date(),
-              },
-            });
           } else {
             // For non-serialized products, restore quantity
             await tx.products.update({
@@ -898,6 +931,13 @@ export const deleteSale = async (
             where: { salesItem_id: salesItem.id },
           });
         })
+      );
+
+      await syncSerializedProducts(
+        tx,
+        sale.SalesItems.filter((si) => si.Products?.useIndividualSerials).map(
+          (si) => si.product_id,
+        ),
       );
 
       // Delete sale items

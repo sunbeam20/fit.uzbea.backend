@@ -3539,13 +3539,13 @@ export namespace Prisma {
   export type SuppliersCountOutputType = {
     Purchases: number
     PurchasesReturn: number
-    products: number
+    productSerials: number
   }
 
   export type SuppliersCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Purchases?: boolean | SuppliersCountOutputTypeCountPurchasesArgs
     PurchasesReturn?: boolean | SuppliersCountOutputTypeCountPurchasesReturnArgs
-    products?: boolean | SuppliersCountOutputTypeCountProductsArgs
+    productSerials?: boolean | SuppliersCountOutputTypeCountProductSerialsArgs
   }
 
   // Custom InputTypes
@@ -3576,8 +3576,8 @@ export namespace Prisma {
   /**
    * SuppliersCountOutputType without action
    */
-  export type SuppliersCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ProductsWhereInput
+  export type SuppliersCountOutputTypeCountProductSerialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProductSerialsWhereInput
   }
 
 
@@ -11404,7 +11404,7 @@ export namespace Prisma {
     address?: boolean
     Purchases?: boolean | Suppliers$PurchasesArgs<ExtArgs>
     PurchasesReturn?: boolean | Suppliers$PurchasesReturnArgs<ExtArgs>
-    products?: boolean | Suppliers$productsArgs<ExtArgs>
+    productSerials?: boolean | Suppliers$productSerialsArgs<ExtArgs>
     _count?: boolean | SuppliersCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["suppliers"]>
 
@@ -11439,7 +11439,7 @@ export namespace Prisma {
   export type SuppliersInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Purchases?: boolean | Suppliers$PurchasesArgs<ExtArgs>
     PurchasesReturn?: boolean | Suppliers$PurchasesReturnArgs<ExtArgs>
-    products?: boolean | Suppliers$productsArgs<ExtArgs>
+    productSerials?: boolean | Suppliers$productSerialsArgs<ExtArgs>
     _count?: boolean | SuppliersCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type SuppliersIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -11450,7 +11450,7 @@ export namespace Prisma {
     objects: {
       Purchases: Prisma.$PurchasesPayload<ExtArgs>[]
       PurchasesReturn: Prisma.$PurchasesReturnPayload<ExtArgs>[]
-      products: Prisma.$ProductsPayload<ExtArgs>[]
+      productSerials: Prisma.$ProductSerialsPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -11855,7 +11855,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     Purchases<T extends Suppliers$PurchasesArgs<ExtArgs> = {}>(args?: Subset<T, Suppliers$PurchasesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     PurchasesReturn<T extends Suppliers$PurchasesReturnArgs<ExtArgs> = {}>(args?: Subset<T, Suppliers$PurchasesReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasesReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    products<T extends Suppliers$productsArgs<ExtArgs> = {}>(args?: Subset<T, Suppliers$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    productSerials<T extends Suppliers$productSerialsArgs<ExtArgs> = {}>(args?: Subset<T, Suppliers$productSerialsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductSerialsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12327,27 +12327,27 @@ export namespace Prisma {
   }
 
   /**
-   * Suppliers.products
+   * Suppliers.productSerials
    */
-  export type Suppliers$productsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Suppliers$productSerialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Products
+     * Select specific fields to fetch from the ProductSerials
      */
-    select?: ProductsSelect<ExtArgs> | null
+    select?: ProductSerialsSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Products
+     * Omit specific fields from the ProductSerials
      */
-    omit?: ProductsOmit<ExtArgs> | null
+    omit?: ProductSerialsOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: ProductsInclude<ExtArgs> | null
-    where?: ProductsWhereInput
-    orderBy?: ProductsOrderByWithRelationInput | ProductsOrderByWithRelationInput[]
-    cursor?: ProductsWhereUniqueInput
+    include?: ProductSerialsInclude<ExtArgs> | null
+    where?: ProductSerialsWhereInput
+    orderBy?: ProductSerialsOrderByWithRelationInput | ProductSerialsOrderByWithRelationInput[]
+    cursor?: ProductSerialsWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: ProductsScalarFieldEnum | ProductsScalarFieldEnum[]
+    distinct?: ProductSerialsScalarFieldEnum | ProductSerialsScalarFieldEnum[]
   }
 
   /**
@@ -13449,11 +13449,8 @@ export namespace Prisma {
   export type ProductsAvgAggregateOutputType = {
     id: number | null
     quantity: number | null
-    purchasePrice: Decimal | null
-    wholesalePrice: Decimal | null
-    retailPrice: Decimal | null
+    retailPrice: number | null
     category_id: number | null
-    supplier_id: number | null
     created_by: number | null
     updated_by: number | null
   }
@@ -13461,11 +13458,8 @@ export namespace Prisma {
   export type ProductsSumAggregateOutputType = {
     id: number | null
     quantity: number | null
-    purchasePrice: Decimal | null
-    wholesalePrice: Decimal | null
-    retailPrice: Decimal | null
+    retailPrice: number | null
     category_id: number | null
-    supplier_id: number | null
     created_by: number | null
     updated_by: number | null
   }
@@ -13477,14 +13471,10 @@ export namespace Prisma {
     specification: string | null
     description: string | null
     quantity: number | null
-    purchasePrice: Decimal | null
-    wholesalePrice: Decimal | null
-    retailPrice: Decimal | null
+    retailPrice: number | null
     useIndividualSerials: boolean | null
-    productType: $Enums.ProductType | null
     status: $Enums.ProductStatus | null
     category_id: number | null
-    supplier_id: number | null
     created_by: number | null
     updated_by: number | null
     createdAt: Date | null
@@ -13498,14 +13488,10 @@ export namespace Prisma {
     specification: string | null
     description: string | null
     quantity: number | null
-    purchasePrice: Decimal | null
-    wholesalePrice: Decimal | null
-    retailPrice: Decimal | null
+    retailPrice: number | null
     useIndividualSerials: boolean | null
-    productType: $Enums.ProductType | null
     status: $Enums.ProductStatus | null
     category_id: number | null
-    supplier_id: number | null
     created_by: number | null
     updated_by: number | null
     createdAt: Date | null
@@ -13519,14 +13505,10 @@ export namespace Prisma {
     specification: number
     description: number
     quantity: number
-    purchasePrice: number
-    wholesalePrice: number
     retailPrice: number
     useIndividualSerials: number
-    productType: number
     status: number
     category_id: number
-    supplier_id: number
     created_by: number
     updated_by: number
     createdAt: number
@@ -13538,11 +13520,8 @@ export namespace Prisma {
   export type ProductsAvgAggregateInputType = {
     id?: true
     quantity?: true
-    purchasePrice?: true
-    wholesalePrice?: true
     retailPrice?: true
     category_id?: true
-    supplier_id?: true
     created_by?: true
     updated_by?: true
   }
@@ -13550,11 +13529,8 @@ export namespace Prisma {
   export type ProductsSumAggregateInputType = {
     id?: true
     quantity?: true
-    purchasePrice?: true
-    wholesalePrice?: true
     retailPrice?: true
     category_id?: true
-    supplier_id?: true
     created_by?: true
     updated_by?: true
   }
@@ -13566,14 +13542,10 @@ export namespace Prisma {
     specification?: true
     description?: true
     quantity?: true
-    purchasePrice?: true
-    wholesalePrice?: true
     retailPrice?: true
     useIndividualSerials?: true
-    productType?: true
     status?: true
     category_id?: true
-    supplier_id?: true
     created_by?: true
     updated_by?: true
     createdAt?: true
@@ -13587,14 +13559,10 @@ export namespace Prisma {
     specification?: true
     description?: true
     quantity?: true
-    purchasePrice?: true
-    wholesalePrice?: true
     retailPrice?: true
     useIndividualSerials?: true
-    productType?: true
     status?: true
     category_id?: true
-    supplier_id?: true
     created_by?: true
     updated_by?: true
     createdAt?: true
@@ -13608,14 +13576,10 @@ export namespace Prisma {
     specification?: true
     description?: true
     quantity?: true
-    purchasePrice?: true
-    wholesalePrice?: true
     retailPrice?: true
     useIndividualSerials?: true
-    productType?: true
     status?: true
     category_id?: true
-    supplier_id?: true
     created_by?: true
     updated_by?: true
     createdAt?: true
@@ -13716,14 +13680,10 @@ export namespace Prisma {
     specification: string | null
     description: string | null
     quantity: number
-    purchasePrice: Decimal
-    wholesalePrice: Decimal
-    retailPrice: Decimal
+    retailPrice: number | null
     useIndividualSerials: boolean
-    productType: $Enums.ProductType
     status: $Enums.ProductStatus
     category_id: number
-    supplier_id: number | null
     created_by: number | null
     updated_by: number | null
     createdAt: Date
@@ -13756,20 +13716,15 @@ export namespace Prisma {
     specification?: boolean
     description?: boolean
     quantity?: boolean
-    purchasePrice?: boolean
-    wholesalePrice?: boolean
     retailPrice?: boolean
     useIndividualSerials?: boolean
-    productType?: boolean
     status?: boolean
     category_id?: boolean
-    supplier_id?: boolean
     created_by?: boolean
     updated_by?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     Categories?: boolean | Products$CategoriesArgs<ExtArgs>
-    supplier?: boolean | Products$supplierArgs<ExtArgs>
     creator?: boolean | Products$creatorArgs<ExtArgs>
     updater?: boolean | Products$updaterArgs<ExtArgs>
     SalesItems?: boolean | Products$SalesItemsArgs<ExtArgs>
@@ -13789,20 +13744,15 @@ export namespace Prisma {
     specification?: boolean
     description?: boolean
     quantity?: boolean
-    purchasePrice?: boolean
-    wholesalePrice?: boolean
     retailPrice?: boolean
     useIndividualSerials?: boolean
-    productType?: boolean
     status?: boolean
     category_id?: boolean
-    supplier_id?: boolean
     created_by?: boolean
     updated_by?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     Categories?: boolean | Products$CategoriesArgs<ExtArgs>
-    supplier?: boolean | Products$supplierArgs<ExtArgs>
     creator?: boolean | Products$creatorArgs<ExtArgs>
     updater?: boolean | Products$updaterArgs<ExtArgs>
   }, ExtArgs["result"]["products"]>
@@ -13814,20 +13764,15 @@ export namespace Prisma {
     specification?: boolean
     description?: boolean
     quantity?: boolean
-    purchasePrice?: boolean
-    wholesalePrice?: boolean
     retailPrice?: boolean
     useIndividualSerials?: boolean
-    productType?: boolean
     status?: boolean
     category_id?: boolean
-    supplier_id?: boolean
     created_by?: boolean
     updated_by?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     Categories?: boolean | Products$CategoriesArgs<ExtArgs>
-    supplier?: boolean | Products$supplierArgs<ExtArgs>
     creator?: boolean | Products$creatorArgs<ExtArgs>
     updater?: boolean | Products$updaterArgs<ExtArgs>
   }, ExtArgs["result"]["products"]>
@@ -13839,24 +13784,19 @@ export namespace Prisma {
     specification?: boolean
     description?: boolean
     quantity?: boolean
-    purchasePrice?: boolean
-    wholesalePrice?: boolean
     retailPrice?: boolean
     useIndividualSerials?: boolean
-    productType?: boolean
     status?: boolean
     category_id?: boolean
-    supplier_id?: boolean
     created_by?: boolean
     updated_by?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ProductsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productCode" | "name" | "specification" | "description" | "quantity" | "purchasePrice" | "wholesalePrice" | "retailPrice" | "useIndividualSerials" | "productType" | "status" | "category_id" | "supplier_id" | "created_by" | "updated_by" | "createdAt" | "updatedAt", ExtArgs["result"]["products"]>
+  export type ProductsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productCode" | "name" | "specification" | "description" | "quantity" | "retailPrice" | "useIndividualSerials" | "status" | "category_id" | "created_by" | "updated_by" | "createdAt" | "updatedAt", ExtArgs["result"]["products"]>
   export type ProductsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Categories?: boolean | Products$CategoriesArgs<ExtArgs>
-    supplier?: boolean | Products$supplierArgs<ExtArgs>
     creator?: boolean | Products$creatorArgs<ExtArgs>
     updater?: boolean | Products$updaterArgs<ExtArgs>
     SalesItems?: boolean | Products$SalesItemsArgs<ExtArgs>
@@ -13870,13 +13810,11 @@ export namespace Prisma {
   }
   export type ProductsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Categories?: boolean | Products$CategoriesArgs<ExtArgs>
-    supplier?: boolean | Products$supplierArgs<ExtArgs>
     creator?: boolean | Products$creatorArgs<ExtArgs>
     updater?: boolean | Products$updaterArgs<ExtArgs>
   }
   export type ProductsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Categories?: boolean | Products$CategoriesArgs<ExtArgs>
-    supplier?: boolean | Products$supplierArgs<ExtArgs>
     creator?: boolean | Products$creatorArgs<ExtArgs>
     updater?: boolean | Products$updaterArgs<ExtArgs>
   }
@@ -13885,7 +13823,6 @@ export namespace Prisma {
     name: "Products"
     objects: {
       Categories: Prisma.$CategoriesPayload<ExtArgs> | null
-      supplier: Prisma.$SuppliersPayload<ExtArgs> | null
       creator: Prisma.$UsersPayload<ExtArgs> | null
       updater: Prisma.$UsersPayload<ExtArgs> | null
       SalesItems: Prisma.$SalesItemsPayload<ExtArgs>[]
@@ -13903,14 +13840,10 @@ export namespace Prisma {
       specification: string | null
       description: string | null
       quantity: number
-      purchasePrice: Prisma.Decimal
-      wholesalePrice: Prisma.Decimal
-      retailPrice: Prisma.Decimal
+      retailPrice: number | null
       useIndividualSerials: boolean
-      productType: $Enums.ProductType
       status: $Enums.ProductStatus
       category_id: number
-      supplier_id: number | null
       created_by: number | null
       updated_by: number | null
       createdAt: Date
@@ -14310,7 +14243,6 @@ export namespace Prisma {
   export interface Prisma__ProductsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     Categories<T extends Products$CategoriesArgs<ExtArgs> = {}>(args?: Subset<T, Products$CategoriesArgs<ExtArgs>>): Prisma__CategoriesClient<$Result.GetResult<Prisma.$CategoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    supplier<T extends Products$supplierArgs<ExtArgs> = {}>(args?: Subset<T, Products$supplierArgs<ExtArgs>>): Prisma__SuppliersClient<$Result.GetResult<Prisma.$SuppliersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     creator<T extends Products$creatorArgs<ExtArgs> = {}>(args?: Subset<T, Products$creatorArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     updater<T extends Products$updaterArgs<ExtArgs> = {}>(args?: Subset<T, Products$updaterArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     SalesItems<T extends Products$SalesItemsArgs<ExtArgs> = {}>(args?: Subset<T, Products$SalesItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesItemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -14355,14 +14287,10 @@ export namespace Prisma {
     readonly specification: FieldRef<"Products", 'String'>
     readonly description: FieldRef<"Products", 'String'>
     readonly quantity: FieldRef<"Products", 'Int'>
-    readonly purchasePrice: FieldRef<"Products", 'Decimal'>
-    readonly wholesalePrice: FieldRef<"Products", 'Decimal'>
-    readonly retailPrice: FieldRef<"Products", 'Decimal'>
+    readonly retailPrice: FieldRef<"Products", 'Int'>
     readonly useIndividualSerials: FieldRef<"Products", 'Boolean'>
-    readonly productType: FieldRef<"Products", 'ProductType'>
     readonly status: FieldRef<"Products", 'ProductStatus'>
     readonly category_id: FieldRef<"Products", 'Int'>
-    readonly supplier_id: FieldRef<"Products", 'Int'>
     readonly created_by: FieldRef<"Products", 'Int'>
     readonly updated_by: FieldRef<"Products", 'Int'>
     readonly createdAt: FieldRef<"Products", 'DateTime'>
@@ -14782,25 +14710,6 @@ export namespace Prisma {
   }
 
   /**
-   * Products.supplier
-   */
-  export type Products$supplierArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Suppliers
-     */
-    select?: SuppliersSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Suppliers
-     */
-    omit?: SuppliersOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SuppliersInclude<ExtArgs> | null
-    where?: SuppliersWhereInput
-  }
-
-  /**
    * Products.creator
    */
   export type Products$creatorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -15040,11 +14949,19 @@ export namespace Prisma {
   export type ProductSerialsAvgAggregateOutputType = {
     id: number | null
     product_id: number | null
+    purchasePrice: number | null
+    wholesalePrice: number | null
+    retailPrice: number | null
+    supplier_id: number | null
   }
 
   export type ProductSerialsSumAggregateOutputType = {
     id: number | null
     product_id: number | null
+    purchasePrice: number | null
+    wholesalePrice: number | null
+    retailPrice: number | null
+    supplier_id: number | null
   }
 
   export type ProductSerialsMinAggregateOutputType = {
@@ -15053,6 +14970,11 @@ export namespace Prisma {
     product_id: number | null
     status: $Enums.SerialStatus | null
     warranty: $Enums.Warranty | null
+    purchasePrice: number | null
+    wholesalePrice: number | null
+    retailPrice: number | null
+    productType: $Enums.ProductType | null
+    supplier_id: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -15063,6 +14985,11 @@ export namespace Prisma {
     product_id: number | null
     status: $Enums.SerialStatus | null
     warranty: $Enums.Warranty | null
+    purchasePrice: number | null
+    wholesalePrice: number | null
+    retailPrice: number | null
+    productType: $Enums.ProductType | null
+    supplier_id: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -15073,6 +15000,11 @@ export namespace Prisma {
     product_id: number
     status: number
     warranty: number
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType: number
+    supplier_id: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -15082,11 +15014,19 @@ export namespace Prisma {
   export type ProductSerialsAvgAggregateInputType = {
     id?: true
     product_id?: true
+    purchasePrice?: true
+    wholesalePrice?: true
+    retailPrice?: true
+    supplier_id?: true
   }
 
   export type ProductSerialsSumAggregateInputType = {
     id?: true
     product_id?: true
+    purchasePrice?: true
+    wholesalePrice?: true
+    retailPrice?: true
+    supplier_id?: true
   }
 
   export type ProductSerialsMinAggregateInputType = {
@@ -15095,6 +15035,11 @@ export namespace Prisma {
     product_id?: true
     status?: true
     warranty?: true
+    purchasePrice?: true
+    wholesalePrice?: true
+    retailPrice?: true
+    productType?: true
+    supplier_id?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -15105,6 +15050,11 @@ export namespace Prisma {
     product_id?: true
     status?: true
     warranty?: true
+    purchasePrice?: true
+    wholesalePrice?: true
+    retailPrice?: true
+    productType?: true
+    supplier_id?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -15115,6 +15065,11 @@ export namespace Prisma {
     product_id?: true
     status?: true
     warranty?: true
+    purchasePrice?: true
+    wholesalePrice?: true
+    retailPrice?: true
+    productType?: true
+    supplier_id?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -15212,6 +15167,11 @@ export namespace Prisma {
     product_id: number
     status: $Enums.SerialStatus
     warranty: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType: $Enums.ProductType
+    supplier_id: number | null
     createdAt: Date
     updatedAt: Date
     _count: ProductSerialsCountAggregateOutputType | null
@@ -15241,9 +15201,15 @@ export namespace Prisma {
     product_id?: boolean
     status?: boolean
     warranty?: boolean
+    purchasePrice?: boolean
+    wholesalePrice?: boolean
+    retailPrice?: boolean
+    productType?: boolean
+    supplier_id?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     Products?: boolean | ProductSerials$ProductsArgs<ExtArgs>
+    supplier?: boolean | ProductSerials$supplierArgs<ExtArgs>
     SalesItemSerials?: boolean | ProductSerials$SalesItemSerialsArgs<ExtArgs>
     salesReturnItemSerials?: boolean | ProductSerials$salesReturnItemSerialsArgs<ExtArgs>
     purchaseItemSerials?: boolean | ProductSerials$purchaseItemSerialsArgs<ExtArgs>
@@ -15260,9 +15226,15 @@ export namespace Prisma {
     product_id?: boolean
     status?: boolean
     warranty?: boolean
+    purchasePrice?: boolean
+    wholesalePrice?: boolean
+    retailPrice?: boolean
+    productType?: boolean
+    supplier_id?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     Products?: boolean | ProductSerials$ProductsArgs<ExtArgs>
+    supplier?: boolean | ProductSerials$supplierArgs<ExtArgs>
   }, ExtArgs["result"]["productSerials"]>
 
   export type ProductSerialsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -15271,9 +15243,15 @@ export namespace Prisma {
     product_id?: boolean
     status?: boolean
     warranty?: boolean
+    purchasePrice?: boolean
+    wholesalePrice?: boolean
+    retailPrice?: boolean
+    productType?: boolean
+    supplier_id?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     Products?: boolean | ProductSerials$ProductsArgs<ExtArgs>
+    supplier?: boolean | ProductSerials$supplierArgs<ExtArgs>
   }, ExtArgs["result"]["productSerials"]>
 
   export type ProductSerialsSelectScalar = {
@@ -15282,13 +15260,19 @@ export namespace Prisma {
     product_id?: boolean
     status?: boolean
     warranty?: boolean
+    purchasePrice?: boolean
+    wholesalePrice?: boolean
+    retailPrice?: boolean
+    productType?: boolean
+    supplier_id?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ProductSerialsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "serial" | "product_id" | "status" | "warranty" | "createdAt" | "updatedAt", ExtArgs["result"]["productSerials"]>
+  export type ProductSerialsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "serial" | "product_id" | "status" | "warranty" | "purchasePrice" | "wholesalePrice" | "retailPrice" | "productType" | "supplier_id" | "createdAt" | "updatedAt", ExtArgs["result"]["productSerials"]>
   export type ProductSerialsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Products?: boolean | ProductSerials$ProductsArgs<ExtArgs>
+    supplier?: boolean | ProductSerials$supplierArgs<ExtArgs>
     SalesItemSerials?: boolean | ProductSerials$SalesItemSerialsArgs<ExtArgs>
     salesReturnItemSerials?: boolean | ProductSerials$salesReturnItemSerialsArgs<ExtArgs>
     purchaseItemSerials?: boolean | ProductSerials$purchaseItemSerialsArgs<ExtArgs>
@@ -15300,15 +15284,18 @@ export namespace Prisma {
   }
   export type ProductSerialsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Products?: boolean | ProductSerials$ProductsArgs<ExtArgs>
+    supplier?: boolean | ProductSerials$supplierArgs<ExtArgs>
   }
   export type ProductSerialsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Products?: boolean | ProductSerials$ProductsArgs<ExtArgs>
+    supplier?: boolean | ProductSerials$supplierArgs<ExtArgs>
   }
 
   export type $ProductSerialsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "ProductSerials"
     objects: {
       Products: Prisma.$ProductsPayload<ExtArgs> | null
+      supplier: Prisma.$SuppliersPayload<ExtArgs> | null
       SalesItemSerials: Prisma.$SalesItemSerialsPayload<ExtArgs>[]
       salesReturnItemSerials: Prisma.$SalesReturnItemSerialsPayload<ExtArgs>[]
       purchaseItemSerials: Prisma.$PurchaseItemSerialsPayload<ExtArgs>[]
@@ -15323,6 +15310,11 @@ export namespace Prisma {
       product_id: number
       status: $Enums.SerialStatus
       warranty: $Enums.Warranty
+      purchasePrice: number
+      wholesalePrice: number
+      retailPrice: number
+      productType: $Enums.ProductType
+      supplier_id: number | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["productSerials"]>
@@ -15720,6 +15712,7 @@ export namespace Prisma {
   export interface Prisma__ProductSerialsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     Products<T extends ProductSerials$ProductsArgs<ExtArgs> = {}>(args?: Subset<T, ProductSerials$ProductsArgs<ExtArgs>>): Prisma__ProductsClient<$Result.GetResult<Prisma.$ProductsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    supplier<T extends ProductSerials$supplierArgs<ExtArgs> = {}>(args?: Subset<T, ProductSerials$supplierArgs<ExtArgs>>): Prisma__SuppliersClient<$Result.GetResult<Prisma.$SuppliersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     SalesItemSerials<T extends ProductSerials$SalesItemSerialsArgs<ExtArgs> = {}>(args?: Subset<T, ProductSerials$SalesItemSerialsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesItemSerialsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     salesReturnItemSerials<T extends ProductSerials$salesReturnItemSerialsArgs<ExtArgs> = {}>(args?: Subset<T, ProductSerials$salesReturnItemSerialsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesReturnItemSerialsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     purchaseItemSerials<T extends ProductSerials$purchaseItemSerialsArgs<ExtArgs> = {}>(args?: Subset<T, ProductSerials$purchaseItemSerialsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchaseItemSerialsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -15761,6 +15754,11 @@ export namespace Prisma {
     readonly product_id: FieldRef<"ProductSerials", 'Int'>
     readonly status: FieldRef<"ProductSerials", 'SerialStatus'>
     readonly warranty: FieldRef<"ProductSerials", 'Warranty'>
+    readonly purchasePrice: FieldRef<"ProductSerials", 'Int'>
+    readonly wholesalePrice: FieldRef<"ProductSerials", 'Int'>
+    readonly retailPrice: FieldRef<"ProductSerials", 'Int'>
+    readonly productType: FieldRef<"ProductSerials", 'ProductType'>
+    readonly supplier_id: FieldRef<"ProductSerials", 'Int'>
     readonly createdAt: FieldRef<"ProductSerials", 'DateTime'>
     readonly updatedAt: FieldRef<"ProductSerials", 'DateTime'>
   }
@@ -16178,6 +16176,25 @@ export namespace Prisma {
   }
 
   /**
+   * ProductSerials.supplier
+   */
+  export type ProductSerials$supplierArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Suppliers
+     */
+    select?: SuppliersSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Suppliers
+     */
+    omit?: SuppliersOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuppliersInclude<ExtArgs> | null
+    where?: SuppliersWhereInput
+  }
+
+  /**
    * ProductSerials.SalesItemSerials
    */
   export type ProductSerials$SalesItemSerialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -16378,13 +16395,13 @@ export namespace Prisma {
 
   export type ExpensesAvgAggregateOutputType = {
     id: number | null
-    amount: Decimal | null
+    amount: number | null
     user_id: number | null
   }
 
   export type ExpensesSumAggregateOutputType = {
     id: number | null
-    amount: Decimal | null
+    amount: number | null
     user_id: number | null
   }
 
@@ -16392,7 +16409,7 @@ export namespace Prisma {
     id: number | null
     expenseNo: string | null
     title: string | null
-    amount: Decimal | null
+    amount: number | null
     date: Date | null
     description: string | null
     user_id: number | null
@@ -16404,7 +16421,7 @@ export namespace Prisma {
     id: number | null
     expenseNo: string | null
     title: string | null
-    amount: Decimal | null
+    amount: number | null
     date: Date | null
     description: string | null
     user_id: number | null
@@ -16565,7 +16582,7 @@ export namespace Prisma {
     id: number
     expenseNo: string
     title: string
-    amount: Decimal
+    amount: number
     date: Date
     description: string | null
     user_id: number
@@ -16663,7 +16680,7 @@ export namespace Prisma {
       id: number
       expenseNo: string
       title: string
-      amount: Prisma.Decimal
+      amount: number
       date: Date
       description: string | null
       user_id: number
@@ -17096,7 +17113,7 @@ export namespace Prisma {
     readonly id: FieldRef<"Expenses", 'Int'>
     readonly expenseNo: FieldRef<"Expenses", 'String'>
     readonly title: FieldRef<"Expenses", 'String'>
-    readonly amount: FieldRef<"Expenses", 'Decimal'>
+    readonly amount: FieldRef<"Expenses", 'Int'>
     readonly date: FieldRef<"Expenses", 'DateTime'>
     readonly description: FieldRef<"Expenses", 'String'>
     readonly user_id: FieldRef<"Expenses", 'Int'>
@@ -17530,18 +17547,18 @@ export namespace Prisma {
 
   export type SalesAvgAggregateOutputType = {
     id: number | null
-    totalAmount: Decimal | null
-    totalPaid: Decimal | null
-    totaldiscount: Decimal | null
+    totalAmount: number | null
+    totalPaid: number | null
+    totaldiscount: number | null
     customer_id: number | null
     user_id: number | null
   }
 
   export type SalesSumAggregateOutputType = {
     id: number | null
-    totalAmount: Decimal | null
-    totalPaid: Decimal | null
-    totaldiscount: Decimal | null
+    totalAmount: number | null
+    totalPaid: number | null
+    totaldiscount: number | null
     customer_id: number | null
     user_id: number | null
   }
@@ -17549,11 +17566,13 @@ export namespace Prisma {
   export type SalesMinAggregateOutputType = {
     id: number | null
     saleNo: string | null
-    totalAmount: Decimal | null
-    totalPaid: Decimal | null
-    totaldiscount: Decimal | null
+    totalAmount: number | null
+    totalPaid: number | null
+    totaldiscount: number | null
     dueDate: Date | null
     status: string | null
+    paymentMethod: string | null
+    note: string | null
     customer_id: number | null
     user_id: number | null
     createdAt: Date | null
@@ -17563,11 +17582,13 @@ export namespace Prisma {
   export type SalesMaxAggregateOutputType = {
     id: number | null
     saleNo: string | null
-    totalAmount: Decimal | null
-    totalPaid: Decimal | null
-    totaldiscount: Decimal | null
+    totalAmount: number | null
+    totalPaid: number | null
+    totaldiscount: number | null
     dueDate: Date | null
     status: string | null
+    paymentMethod: string | null
+    note: string | null
     customer_id: number | null
     user_id: number | null
     createdAt: Date | null
@@ -17582,6 +17603,8 @@ export namespace Prisma {
     totaldiscount: number
     dueDate: number
     status: number
+    paymentMethod: number
+    note: number
     customer_id: number
     user_id: number
     createdAt: number
@@ -17616,6 +17639,8 @@ export namespace Prisma {
     totaldiscount?: true
     dueDate?: true
     status?: true
+    paymentMethod?: true
+    note?: true
     customer_id?: true
     user_id?: true
     createdAt?: true
@@ -17630,6 +17655,8 @@ export namespace Prisma {
     totaldiscount?: true
     dueDate?: true
     status?: true
+    paymentMethod?: true
+    note?: true
     customer_id?: true
     user_id?: true
     createdAt?: true
@@ -17644,6 +17671,8 @@ export namespace Prisma {
     totaldiscount?: true
     dueDate?: true
     status?: true
+    paymentMethod?: true
+    note?: true
     customer_id?: true
     user_id?: true
     createdAt?: true
@@ -17740,11 +17769,13 @@ export namespace Prisma {
   export type SalesGroupByOutputType = {
     id: number
     saleNo: string
-    totalAmount: Decimal
-    totalPaid: Decimal
-    totaldiscount: Decimal | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount: number | null
     dueDate: Date | null
     status: string
+    paymentMethod: string | null
+    note: string | null
     customer_id: number | null
     user_id: number
     createdAt: Date
@@ -17778,6 +17809,8 @@ export namespace Prisma {
     totaldiscount?: boolean
     dueDate?: boolean
     status?: boolean
+    paymentMethod?: boolean
+    note?: boolean
     customer_id?: boolean
     user_id?: boolean
     createdAt?: boolean
@@ -17798,6 +17831,8 @@ export namespace Prisma {
     totaldiscount?: boolean
     dueDate?: boolean
     status?: boolean
+    paymentMethod?: boolean
+    note?: boolean
     customer_id?: boolean
     user_id?: boolean
     createdAt?: boolean
@@ -17814,6 +17849,8 @@ export namespace Prisma {
     totaldiscount?: boolean
     dueDate?: boolean
     status?: boolean
+    paymentMethod?: boolean
+    note?: boolean
     customer_id?: boolean
     user_id?: boolean
     createdAt?: boolean
@@ -17830,13 +17867,15 @@ export namespace Prisma {
     totaldiscount?: boolean
     dueDate?: boolean
     status?: boolean
+    paymentMethod?: boolean
+    note?: boolean
     customer_id?: boolean
     user_id?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type SalesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "saleNo" | "totalAmount" | "totalPaid" | "totaldiscount" | "dueDate" | "status" | "customer_id" | "user_id" | "createdAt" | "updatedAt", ExtArgs["result"]["sales"]>
+  export type SalesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "saleNo" | "totalAmount" | "totalPaid" | "totaldiscount" | "dueDate" | "status" | "paymentMethod" | "note" | "customer_id" | "user_id" | "createdAt" | "updatedAt", ExtArgs["result"]["sales"]>
   export type SalesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Customers?: boolean | Sales$CustomersArgs<ExtArgs>
     Users?: boolean | Sales$UsersArgs<ExtArgs>
@@ -17866,11 +17905,13 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       saleNo: string
-      totalAmount: Prisma.Decimal
-      totalPaid: Prisma.Decimal
-      totaldiscount: Prisma.Decimal | null
+      totalAmount: number
+      totalPaid: number
+      totaldiscount: number | null
       dueDate: Date | null
       status: string
+      paymentMethod: string | null
+      note: string | null
       customer_id: number | null
       user_id: number
       createdAt: Date
@@ -18305,11 +18346,13 @@ export namespace Prisma {
   interface SalesFieldRefs {
     readonly id: FieldRef<"Sales", 'Int'>
     readonly saleNo: FieldRef<"Sales", 'String'>
-    readonly totalAmount: FieldRef<"Sales", 'Decimal'>
-    readonly totalPaid: FieldRef<"Sales", 'Decimal'>
-    readonly totaldiscount: FieldRef<"Sales", 'Decimal'>
+    readonly totalAmount: FieldRef<"Sales", 'Int'>
+    readonly totalPaid: FieldRef<"Sales", 'Int'>
+    readonly totaldiscount: FieldRef<"Sales", 'Int'>
     readonly dueDate: FieldRef<"Sales", 'DateTime'>
     readonly status: FieldRef<"Sales", 'String'>
+    readonly paymentMethod: FieldRef<"Sales", 'String'>
+    readonly note: FieldRef<"Sales", 'String'>
     readonly customer_id: FieldRef<"Sales", 'Int'>
     readonly user_id: FieldRef<"Sales", 'Int'>
     readonly createdAt: FieldRef<"Sales", 'DateTime'>
@@ -18853,8 +18896,8 @@ export namespace Prisma {
   export type SalesItemsAvgAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
-    discount: Decimal | null
+    unitPrice: number | null
+    discount: number | null
     sales_id: number | null
     product_id: number | null
   }
@@ -18862,8 +18905,8 @@ export namespace Prisma {
   export type SalesItemsSumAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
-    discount: Decimal | null
+    unitPrice: number | null
+    discount: number | null
     sales_id: number | null
     product_id: number | null
   }
@@ -18871,8 +18914,8 @@ export namespace Prisma {
   export type SalesItemsMinAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
-    discount: Decimal | null
+    unitPrice: number | null
+    discount: number | null
     sales_id: number | null
     product_id: number | null
   }
@@ -18880,8 +18923,8 @@ export namespace Prisma {
   export type SalesItemsMaxAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
-    discount: Decimal | null
+    unitPrice: number | null
+    discount: number | null
     sales_id: number | null
     product_id: number | null
   }
@@ -19032,8 +19075,8 @@ export namespace Prisma {
   export type SalesItemsGroupByOutputType = {
     id: number
     quantity: number
-    unitPrice: Decimal
-    discount: Decimal | null
+    unitPrice: number
+    discount: number | null
     sales_id: number
     product_id: number
     _count: SalesItemsCountAggregateOutputType | null
@@ -19127,8 +19170,8 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       quantity: number
-      unitPrice: Prisma.Decimal
-      discount: Prisma.Decimal | null
+      unitPrice: number
+      discount: number | null
       sales_id: number
       product_id: number
     }, ExtArgs["result"]["salesItems"]>
@@ -19559,8 +19602,8 @@ export namespace Prisma {
   interface SalesItemsFieldRefs {
     readonly id: FieldRef<"SalesItems", 'Int'>
     readonly quantity: FieldRef<"SalesItems", 'Int'>
-    readonly unitPrice: FieldRef<"SalesItems", 'Decimal'>
-    readonly discount: FieldRef<"SalesItems", 'Decimal'>
+    readonly unitPrice: FieldRef<"SalesItems", 'Int'>
+    readonly discount: FieldRef<"SalesItems", 'Int'>
     readonly sales_id: FieldRef<"SalesItems", 'Int'>
     readonly product_id: FieldRef<"SalesItems", 'Int'>
   }
@@ -20055,30 +20098,38 @@ export namespace Prisma {
     id: number | null
     salesItem_id: number | null
     serial_id: number | null
+    soldPrice: number | null
   }
 
   export type SalesItemSerialsSumAggregateOutputType = {
     id: number | null
     salesItem_id: number | null
     serial_id: number | null
+    soldPrice: number | null
   }
 
   export type SalesItemSerialsMinAggregateOutputType = {
     id: number | null
     salesItem_id: number | null
     serial_id: number | null
+    soldPrice: number | null
+    soldAt: Date | null
   }
 
   export type SalesItemSerialsMaxAggregateOutputType = {
     id: number | null
     salesItem_id: number | null
     serial_id: number | null
+    soldPrice: number | null
+    soldAt: Date | null
   }
 
   export type SalesItemSerialsCountAggregateOutputType = {
     id: number
     salesItem_id: number
     serial_id: number
+    soldPrice: number
+    soldAt: number
     _all: number
   }
 
@@ -20087,30 +20138,38 @@ export namespace Prisma {
     id?: true
     salesItem_id?: true
     serial_id?: true
+    soldPrice?: true
   }
 
   export type SalesItemSerialsSumAggregateInputType = {
     id?: true
     salesItem_id?: true
     serial_id?: true
+    soldPrice?: true
   }
 
   export type SalesItemSerialsMinAggregateInputType = {
     id?: true
     salesItem_id?: true
     serial_id?: true
+    soldPrice?: true
+    soldAt?: true
   }
 
   export type SalesItemSerialsMaxAggregateInputType = {
     id?: true
     salesItem_id?: true
     serial_id?: true
+    soldPrice?: true
+    soldAt?: true
   }
 
   export type SalesItemSerialsCountAggregateInputType = {
     id?: true
     salesItem_id?: true
     serial_id?: true
+    soldPrice?: true
+    soldAt?: true
     _all?: true
   }
 
@@ -20204,6 +20263,8 @@ export namespace Prisma {
     id: number
     salesItem_id: number
     serial_id: number
+    soldPrice: number
+    soldAt: Date
     _count: SalesItemSerialsCountAggregateOutputType | null
     _avg: SalesItemSerialsAvgAggregateOutputType | null
     _sum: SalesItemSerialsSumAggregateOutputType | null
@@ -20229,6 +20290,8 @@ export namespace Prisma {
     id?: boolean
     salesItem_id?: boolean
     serial_id?: boolean
+    soldPrice?: boolean
+    soldAt?: boolean
     SalesItems?: boolean | SalesItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["salesItemSerials"]>
@@ -20237,6 +20300,8 @@ export namespace Prisma {
     id?: boolean
     salesItem_id?: boolean
     serial_id?: boolean
+    soldPrice?: boolean
+    soldAt?: boolean
     SalesItems?: boolean | SalesItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["salesItemSerials"]>
@@ -20245,6 +20310,8 @@ export namespace Prisma {
     id?: boolean
     salesItem_id?: boolean
     serial_id?: boolean
+    soldPrice?: boolean
+    soldAt?: boolean
     SalesItems?: boolean | SalesItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["salesItemSerials"]>
@@ -20253,9 +20320,11 @@ export namespace Prisma {
     id?: boolean
     salesItem_id?: boolean
     serial_id?: boolean
+    soldPrice?: boolean
+    soldAt?: boolean
   }
 
-  export type SalesItemSerialsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "salesItem_id" | "serial_id", ExtArgs["result"]["salesItemSerials"]>
+  export type SalesItemSerialsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "salesItem_id" | "serial_id" | "soldPrice" | "soldAt", ExtArgs["result"]["salesItemSerials"]>
   export type SalesItemSerialsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     SalesItems?: boolean | SalesItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
@@ -20279,6 +20348,8 @@ export namespace Prisma {
       id: number
       salesItem_id: number
       serial_id: number
+      soldPrice: number
+      soldAt: Date
     }, ExtArgs["result"]["salesItemSerials"]>
     composites: {}
   }
@@ -20707,6 +20778,8 @@ export namespace Prisma {
     readonly id: FieldRef<"SalesItemSerials", 'Int'>
     readonly salesItem_id: FieldRef<"SalesItemSerials", 'Int'>
     readonly serial_id: FieldRef<"SalesItemSerials", 'Int'>
+    readonly soldPrice: FieldRef<"SalesItemSerials", 'Int'>
+    readonly soldAt: FieldRef<"SalesItemSerials", 'DateTime'>
   }
     
 
@@ -21135,7 +21208,7 @@ export namespace Prisma {
 
   export type SalesReturnAvgAggregateOutputType = {
     id: number | null
-    total_payback: Decimal | null
+    total_payback: number | null
     sales_id: number | null
     user_id: number | null
     customer_id: number | null
@@ -21143,7 +21216,7 @@ export namespace Prisma {
 
   export type SalesReturnSumAggregateOutputType = {
     id: number | null
-    total_payback: Decimal | null
+    total_payback: number | null
     sales_id: number | null
     user_id: number | null
     customer_id: number | null
@@ -21152,7 +21225,7 @@ export namespace Prisma {
   export type SalesReturnMinAggregateOutputType = {
     id: number | null
     returnNo: string | null
-    total_payback: Decimal | null
+    total_payback: number | null
     note: string | null
     sales_id: number | null
     user_id: number | null
@@ -21164,7 +21237,7 @@ export namespace Prisma {
   export type SalesReturnMaxAggregateOutputType = {
     id: number | null
     returnNo: string | null
-    total_payback: Decimal | null
+    total_payback: number | null
     note: string | null
     sales_id: number | null
     user_id: number | null
@@ -21329,7 +21402,7 @@ export namespace Prisma {
   export type SalesReturnGroupByOutputType = {
     id: number
     returnNo: string
-    total_payback: Decimal
+    total_payback: number
     note: string
     sales_id: number
     user_id: number
@@ -21446,7 +21519,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       returnNo: string
-      total_payback: Prisma.Decimal
+      total_payback: number
       note: string
       sales_id: number
       user_id: number
@@ -21882,7 +21955,7 @@ export namespace Prisma {
   interface SalesReturnFieldRefs {
     readonly id: FieldRef<"SalesReturn", 'Int'>
     readonly returnNo: FieldRef<"SalesReturn", 'String'>
-    readonly total_payback: FieldRef<"SalesReturn", 'Decimal'>
+    readonly total_payback: FieldRef<"SalesReturn", 'Int'>
     readonly note: FieldRef<"SalesReturn", 'String'>
     readonly sales_id: FieldRef<"SalesReturn", 'Int'>
     readonly user_id: FieldRef<"SalesReturn", 'Int'>
@@ -22342,7 +22415,7 @@ export namespace Prisma {
   export type SalesReturnItemsAvgAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     product_id: number | null
     salesReturn_id: number | null
     productSerialsId: number | null
@@ -22351,7 +22424,7 @@ export namespace Prisma {
   export type SalesReturnItemsSumAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     product_id: number | null
     salesReturn_id: number | null
     productSerialsId: number | null
@@ -22360,7 +22433,7 @@ export namespace Prisma {
   export type SalesReturnItemsMinAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     product_id: number | null
     salesReturn_id: number | null
     productSerialsId: number | null
@@ -22369,7 +22442,7 @@ export namespace Prisma {
   export type SalesReturnItemsMaxAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     product_id: number | null
     salesReturn_id: number | null
     productSerialsId: number | null
@@ -22521,7 +22594,7 @@ export namespace Prisma {
   export type SalesReturnItemsGroupByOutputType = {
     id: number
     quantity: number
-    unitPrice: Decimal
+    unitPrice: number
     product_id: number
     salesReturn_id: number
     productSerialsId: number | null
@@ -22623,7 +22696,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       quantity: number
-      unitPrice: Prisma.Decimal
+      unitPrice: number
       product_id: number
       salesReturn_id: number
       productSerialsId: number | null
@@ -23056,7 +23129,7 @@ export namespace Prisma {
   interface SalesReturnItemsFieldRefs {
     readonly id: FieldRef<"SalesReturnItems", 'Int'>
     readonly quantity: FieldRef<"SalesReturnItems", 'Int'>
-    readonly unitPrice: FieldRef<"SalesReturnItems", 'Decimal'>
+    readonly unitPrice: FieldRef<"SalesReturnItems", 'Int'>
     readonly product_id: FieldRef<"SalesReturnItems", 'Int'>
     readonly salesReturn_id: FieldRef<"SalesReturnItems", 'Int'>
     readonly productSerialsId: FieldRef<"SalesReturnItems", 'Int'>
@@ -23571,30 +23644,38 @@ export namespace Prisma {
     id: number | null
     salesReturnItem_id: number | null
     serial_id: number | null
+    returnedPrice: number | null
   }
 
   export type SalesReturnItemSerialsSumAggregateOutputType = {
     id: number | null
     salesReturnItem_id: number | null
     serial_id: number | null
+    returnedPrice: number | null
   }
 
   export type SalesReturnItemSerialsMinAggregateOutputType = {
     id: number | null
     salesReturnItem_id: number | null
     serial_id: number | null
+    returnedPrice: number | null
+    returnedAt: Date | null
   }
 
   export type SalesReturnItemSerialsMaxAggregateOutputType = {
     id: number | null
     salesReturnItem_id: number | null
     serial_id: number | null
+    returnedPrice: number | null
+    returnedAt: Date | null
   }
 
   export type SalesReturnItemSerialsCountAggregateOutputType = {
     id: number
     salesReturnItem_id: number
     serial_id: number
+    returnedPrice: number
+    returnedAt: number
     _all: number
   }
 
@@ -23603,30 +23684,38 @@ export namespace Prisma {
     id?: true
     salesReturnItem_id?: true
     serial_id?: true
+    returnedPrice?: true
   }
 
   export type SalesReturnItemSerialsSumAggregateInputType = {
     id?: true
     salesReturnItem_id?: true
     serial_id?: true
+    returnedPrice?: true
   }
 
   export type SalesReturnItemSerialsMinAggregateInputType = {
     id?: true
     salesReturnItem_id?: true
     serial_id?: true
+    returnedPrice?: true
+    returnedAt?: true
   }
 
   export type SalesReturnItemSerialsMaxAggregateInputType = {
     id?: true
     salesReturnItem_id?: true
     serial_id?: true
+    returnedPrice?: true
+    returnedAt?: true
   }
 
   export type SalesReturnItemSerialsCountAggregateInputType = {
     id?: true
     salesReturnItem_id?: true
     serial_id?: true
+    returnedPrice?: true
+    returnedAt?: true
     _all?: true
   }
 
@@ -23720,6 +23809,8 @@ export namespace Prisma {
     id: number
     salesReturnItem_id: number
     serial_id: number
+    returnedPrice: number
+    returnedAt: Date
     _count: SalesReturnItemSerialsCountAggregateOutputType | null
     _avg: SalesReturnItemSerialsAvgAggregateOutputType | null
     _sum: SalesReturnItemSerialsSumAggregateOutputType | null
@@ -23745,6 +23836,8 @@ export namespace Prisma {
     id?: boolean
     salesReturnItem_id?: boolean
     serial_id?: boolean
+    returnedPrice?: boolean
+    returnedAt?: boolean
     SalesReturnItems?: boolean | SalesReturnItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["salesReturnItemSerials"]>
@@ -23753,6 +23846,8 @@ export namespace Prisma {
     id?: boolean
     salesReturnItem_id?: boolean
     serial_id?: boolean
+    returnedPrice?: boolean
+    returnedAt?: boolean
     SalesReturnItems?: boolean | SalesReturnItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["salesReturnItemSerials"]>
@@ -23761,6 +23856,8 @@ export namespace Prisma {
     id?: boolean
     salesReturnItem_id?: boolean
     serial_id?: boolean
+    returnedPrice?: boolean
+    returnedAt?: boolean
     SalesReturnItems?: boolean | SalesReturnItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["salesReturnItemSerials"]>
@@ -23769,9 +23866,11 @@ export namespace Prisma {
     id?: boolean
     salesReturnItem_id?: boolean
     serial_id?: boolean
+    returnedPrice?: boolean
+    returnedAt?: boolean
   }
 
-  export type SalesReturnItemSerialsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "salesReturnItem_id" | "serial_id", ExtArgs["result"]["salesReturnItemSerials"]>
+  export type SalesReturnItemSerialsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "salesReturnItem_id" | "serial_id" | "returnedPrice" | "returnedAt", ExtArgs["result"]["salesReturnItemSerials"]>
   export type SalesReturnItemSerialsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     SalesReturnItems?: boolean | SalesReturnItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
@@ -23795,6 +23894,8 @@ export namespace Prisma {
       id: number
       salesReturnItem_id: number
       serial_id: number
+      returnedPrice: number
+      returnedAt: Date
     }, ExtArgs["result"]["salesReturnItemSerials"]>
     composites: {}
   }
@@ -24223,6 +24324,8 @@ export namespace Prisma {
     readonly id: FieldRef<"SalesReturnItemSerials", 'Int'>
     readonly salesReturnItem_id: FieldRef<"SalesReturnItemSerials", 'Int'>
     readonly serial_id: FieldRef<"SalesReturnItemSerials", 'Int'>
+    readonly returnedPrice: FieldRef<"SalesReturnItemSerials", 'Int'>
+    readonly returnedAt: FieldRef<"SalesReturnItemSerials", 'DateTime'>
   }
     
 
@@ -24651,8 +24754,8 @@ export namespace Prisma {
 
   export type ExchangesAvgAggregateOutputType = {
     id: number | null
-    totalPaid: Decimal | null
-    totalPayback: Decimal | null
+    totalPaid: number | null
+    totalPayback: number | null
     sales_id: number | null
     user_id: number | null
     customer_id: number | null
@@ -24660,8 +24763,8 @@ export namespace Prisma {
 
   export type ExchangesSumAggregateOutputType = {
     id: number | null
-    totalPaid: Decimal | null
-    totalPayback: Decimal | null
+    totalPaid: number | null
+    totalPayback: number | null
     sales_id: number | null
     user_id: number | null
     customer_id: number | null
@@ -24670,8 +24773,8 @@ export namespace Prisma {
   export type ExchangesMinAggregateOutputType = {
     id: number | null
     exchangeNo: string | null
-    totalPaid: Decimal | null
-    totalPayback: Decimal | null
+    totalPaid: number | null
+    totalPayback: number | null
     note: string | null
     sales_id: number | null
     user_id: number | null
@@ -24683,8 +24786,8 @@ export namespace Prisma {
   export type ExchangesMaxAggregateOutputType = {
     id: number | null
     exchangeNo: string | null
-    totalPaid: Decimal | null
-    totalPayback: Decimal | null
+    totalPaid: number | null
+    totalPayback: number | null
     note: string | null
     sales_id: number | null
     user_id: number | null
@@ -24855,8 +24958,8 @@ export namespace Prisma {
   export type ExchangesGroupByOutputType = {
     id: number
     exchangeNo: string
-    totalPaid: Decimal
-    totalPayback: Decimal
+    totalPaid: number
+    totalPayback: number
     note: string
     sales_id: number
     user_id: number
@@ -24977,8 +25080,8 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       exchangeNo: string
-      totalPaid: Prisma.Decimal
-      totalPayback: Prisma.Decimal
+      totalPaid: number
+      totalPayback: number
       note: string
       sales_id: number
       user_id: number
@@ -25414,8 +25517,8 @@ export namespace Prisma {
   interface ExchangesFieldRefs {
     readonly id: FieldRef<"Exchanges", 'Int'>
     readonly exchangeNo: FieldRef<"Exchanges", 'String'>
-    readonly totalPaid: FieldRef<"Exchanges", 'Decimal'>
-    readonly totalPayback: FieldRef<"Exchanges", 'Decimal'>
+    readonly totalPaid: FieldRef<"Exchanges", 'Int'>
+    readonly totalPayback: FieldRef<"Exchanges", 'Int'>
     readonly note: FieldRef<"Exchanges", 'String'>
     readonly sales_id: FieldRef<"Exchanges", 'Int'>
     readonly user_id: FieldRef<"Exchanges", 'Int'>
@@ -25932,7 +26035,7 @@ export namespace Prisma {
   export type ExchangesItemsAvgAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     oldProduct_id: number | null
     newProduct_id: number | null
     exchangeId: number | null
@@ -25941,7 +26044,7 @@ export namespace Prisma {
   export type ExchangesItemsSumAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     oldProduct_id: number | null
     newProduct_id: number | null
     exchangeId: number | null
@@ -25950,7 +26053,7 @@ export namespace Prisma {
   export type ExchangesItemsMinAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     note: string | null
     oldProduct_id: number | null
     newProduct_id: number | null
@@ -25962,7 +26065,7 @@ export namespace Prisma {
   export type ExchangesItemsMaxAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     note: string | null
     oldProduct_id: number | null
     newProduct_id: number | null
@@ -26129,7 +26232,7 @@ export namespace Prisma {
   export type ExchangesItemsGroupByOutputType = {
     id: number
     quantity: number
-    unitPrice: Decimal
+    unitPrice: number
     note: string
     oldProduct_id: number
     newProduct_id: number
@@ -26246,7 +26349,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       quantity: number
-      unitPrice: Prisma.Decimal
+      unitPrice: number
       note: string
       oldProduct_id: number
       newProduct_id: number
@@ -26682,7 +26785,7 @@ export namespace Prisma {
   interface ExchangesItemsFieldRefs {
     readonly id: FieldRef<"ExchangesItems", 'Int'>
     readonly quantity: FieldRef<"ExchangesItems", 'Int'>
-    readonly unitPrice: FieldRef<"ExchangesItems", 'Decimal'>
+    readonly unitPrice: FieldRef<"ExchangesItems", 'Int'>
     readonly note: FieldRef<"ExchangesItems", 'String'>
     readonly oldProduct_id: FieldRef<"ExchangesItems", 'Int'>
     readonly newProduct_id: FieldRef<"ExchangesItems", 'Int'>
@@ -27201,6 +27304,7 @@ export namespace Prisma {
     exchangeItem_id: number | null
     serial_id_old: number | null
     serial_id_new: number | null
+    exchangePrice: number | null
   }
 
   export type ExchangeItemSerialsSumAggregateOutputType = {
@@ -27208,6 +27312,7 @@ export namespace Prisma {
     exchangeItem_id: number | null
     serial_id_old: number | null
     serial_id_new: number | null
+    exchangePrice: number | null
   }
 
   export type ExchangeItemSerialsMinAggregateOutputType = {
@@ -27215,6 +27320,8 @@ export namespace Prisma {
     exchangeItem_id: number | null
     serial_id_old: number | null
     serial_id_new: number | null
+    exchangePrice: number | null
+    exchangedAt: Date | null
   }
 
   export type ExchangeItemSerialsMaxAggregateOutputType = {
@@ -27222,6 +27329,8 @@ export namespace Prisma {
     exchangeItem_id: number | null
     serial_id_old: number | null
     serial_id_new: number | null
+    exchangePrice: number | null
+    exchangedAt: Date | null
   }
 
   export type ExchangeItemSerialsCountAggregateOutputType = {
@@ -27229,6 +27338,8 @@ export namespace Prisma {
     exchangeItem_id: number
     serial_id_old: number
     serial_id_new: number
+    exchangePrice: number
+    exchangedAt: number
     _all: number
   }
 
@@ -27238,6 +27349,7 @@ export namespace Prisma {
     exchangeItem_id?: true
     serial_id_old?: true
     serial_id_new?: true
+    exchangePrice?: true
   }
 
   export type ExchangeItemSerialsSumAggregateInputType = {
@@ -27245,6 +27357,7 @@ export namespace Prisma {
     exchangeItem_id?: true
     serial_id_old?: true
     serial_id_new?: true
+    exchangePrice?: true
   }
 
   export type ExchangeItemSerialsMinAggregateInputType = {
@@ -27252,6 +27365,8 @@ export namespace Prisma {
     exchangeItem_id?: true
     serial_id_old?: true
     serial_id_new?: true
+    exchangePrice?: true
+    exchangedAt?: true
   }
 
   export type ExchangeItemSerialsMaxAggregateInputType = {
@@ -27259,6 +27374,8 @@ export namespace Prisma {
     exchangeItem_id?: true
     serial_id_old?: true
     serial_id_new?: true
+    exchangePrice?: true
+    exchangedAt?: true
   }
 
   export type ExchangeItemSerialsCountAggregateInputType = {
@@ -27266,6 +27383,8 @@ export namespace Prisma {
     exchangeItem_id?: true
     serial_id_old?: true
     serial_id_new?: true
+    exchangePrice?: true
+    exchangedAt?: true
     _all?: true
   }
 
@@ -27360,6 +27479,8 @@ export namespace Prisma {
     exchangeItem_id: number
     serial_id_old: number
     serial_id_new: number
+    exchangePrice: number
+    exchangedAt: Date
     _count: ExchangeItemSerialsCountAggregateOutputType | null
     _avg: ExchangeItemSerialsAvgAggregateOutputType | null
     _sum: ExchangeItemSerialsSumAggregateOutputType | null
@@ -27386,6 +27507,8 @@ export namespace Prisma {
     exchangeItem_id?: boolean
     serial_id_old?: boolean
     serial_id_new?: boolean
+    exchangePrice?: boolean
+    exchangedAt?: boolean
     ExchangesItems?: boolean | ExchangesItemsDefaultArgs<ExtArgs>
     OldProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
     NewProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
@@ -27396,6 +27519,8 @@ export namespace Prisma {
     exchangeItem_id?: boolean
     serial_id_old?: boolean
     serial_id_new?: boolean
+    exchangePrice?: boolean
+    exchangedAt?: boolean
     ExchangesItems?: boolean | ExchangesItemsDefaultArgs<ExtArgs>
     OldProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
     NewProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
@@ -27406,6 +27531,8 @@ export namespace Prisma {
     exchangeItem_id?: boolean
     serial_id_old?: boolean
     serial_id_new?: boolean
+    exchangePrice?: boolean
+    exchangedAt?: boolean
     ExchangesItems?: boolean | ExchangesItemsDefaultArgs<ExtArgs>
     OldProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
     NewProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
@@ -27416,9 +27543,11 @@ export namespace Prisma {
     exchangeItem_id?: boolean
     serial_id_old?: boolean
     serial_id_new?: boolean
+    exchangePrice?: boolean
+    exchangedAt?: boolean
   }
 
-  export type ExchangeItemSerialsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "exchangeItem_id" | "serial_id_old" | "serial_id_new", ExtArgs["result"]["exchangeItemSerials"]>
+  export type ExchangeItemSerialsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "exchangeItem_id" | "serial_id_old" | "serial_id_new" | "exchangePrice" | "exchangedAt", ExtArgs["result"]["exchangeItemSerials"]>
   export type ExchangeItemSerialsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     ExchangesItems?: boolean | ExchangesItemsDefaultArgs<ExtArgs>
     OldProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
@@ -27447,6 +27576,8 @@ export namespace Prisma {
       exchangeItem_id: number
       serial_id_old: number
       serial_id_new: number
+      exchangePrice: number
+      exchangedAt: Date
     }, ExtArgs["result"]["exchangeItemSerials"]>
     composites: {}
   }
@@ -27877,6 +28008,8 @@ export namespace Prisma {
     readonly exchangeItem_id: FieldRef<"ExchangeItemSerials", 'Int'>
     readonly serial_id_old: FieldRef<"ExchangeItemSerials", 'Int'>
     readonly serial_id_new: FieldRef<"ExchangeItemSerials", 'Int'>
+    readonly exchangePrice: FieldRef<"ExchangeItemSerials", 'Int'>
+    readonly exchangedAt: FieldRef<"ExchangeItemSerials", 'DateTime'>
   }
     
 
@@ -28305,16 +28438,16 @@ export namespace Prisma {
 
   export type PurchasesAvgAggregateOutputType = {
     id: number | null
-    totalAmount: Decimal | null
-    totalPaid: Decimal | null
+    totalAmount: number | null
+    totalPaid: number | null
     supplier_id: number | null
     user_id: number | null
   }
 
   export type PurchasesSumAggregateOutputType = {
     id: number | null
-    totalAmount: Decimal | null
-    totalPaid: Decimal | null
+    totalAmount: number | null
+    totalPaid: number | null
     supplier_id: number | null
     user_id: number | null
   }
@@ -28322,8 +28455,8 @@ export namespace Prisma {
   export type PurchasesMinAggregateOutputType = {
     id: number | null
     purchaseNo: string | null
-    totalAmount: Decimal | null
-    totalPaid: Decimal | null
+    totalAmount: number | null
+    totalPaid: number | null
     dueDate: Date | null
     note: string | null
     supplier_id: number | null
@@ -28335,8 +28468,8 @@ export namespace Prisma {
   export type PurchasesMaxAggregateOutputType = {
     id: number | null
     purchaseNo: string | null
-    totalAmount: Decimal | null
-    totalPaid: Decimal | null
+    totalAmount: number | null
+    totalPaid: number | null
     dueDate: Date | null
     note: string | null
     supplier_id: number | null
@@ -28505,8 +28638,8 @@ export namespace Prisma {
   export type PurchasesGroupByOutputType = {
     id: number
     purchaseNo: string
-    totalAmount: Decimal
-    totalPaid: Decimal
+    totalAmount: number
+    totalPaid: number
     dueDate: Date
     note: string | null
     supplier_id: number
@@ -28623,8 +28756,8 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       purchaseNo: string
-      totalAmount: Prisma.Decimal
-      totalPaid: Prisma.Decimal
+      totalAmount: number
+      totalPaid: number
       dueDate: Date
       note: string | null
       supplier_id: number
@@ -29060,8 +29193,8 @@ export namespace Prisma {
   interface PurchasesFieldRefs {
     readonly id: FieldRef<"Purchases", 'Int'>
     readonly purchaseNo: FieldRef<"Purchases", 'String'>
-    readonly totalAmount: FieldRef<"Purchases", 'Decimal'>
-    readonly totalPaid: FieldRef<"Purchases", 'Decimal'>
+    readonly totalAmount: FieldRef<"Purchases", 'Int'>
+    readonly totalPaid: FieldRef<"Purchases", 'Int'>
     readonly dueDate: FieldRef<"Purchases", 'DateTime'>
     readonly note: FieldRef<"Purchases", 'String'>
     readonly supplier_id: FieldRef<"Purchases", 'Int'>
@@ -29545,7 +29678,7 @@ export namespace Prisma {
   export type PurchasesItemsAvgAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     purchase_id: number | null
     product_id: number | null
   }
@@ -29553,7 +29686,7 @@ export namespace Prisma {
   export type PurchasesItemsSumAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     purchase_id: number | null
     product_id: number | null
   }
@@ -29561,7 +29694,7 @@ export namespace Prisma {
   export type PurchasesItemsMinAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     purchase_id: number | null
     product_id: number | null
   }
@@ -29569,7 +29702,7 @@ export namespace Prisma {
   export type PurchasesItemsMaxAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     purchase_id: number | null
     product_id: number | null
   }
@@ -29714,7 +29847,7 @@ export namespace Prisma {
   export type PurchasesItemsGroupByOutputType = {
     id: number
     quantity: number
-    unitPrice: Decimal
+    unitPrice: number
     purchase_id: number
     product_id: number
     _count: PurchasesItemsCountAggregateOutputType | null
@@ -29804,7 +29937,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       quantity: number
-      unitPrice: Prisma.Decimal
+      unitPrice: number
       purchase_id: number
       product_id: number
     }, ExtArgs["result"]["purchasesItems"]>
@@ -30235,7 +30368,7 @@ export namespace Prisma {
   interface PurchasesItemsFieldRefs {
     readonly id: FieldRef<"PurchasesItems", 'Int'>
     readonly quantity: FieldRef<"PurchasesItems", 'Int'>
-    readonly unitPrice: FieldRef<"PurchasesItems", 'Decimal'>
+    readonly unitPrice: FieldRef<"PurchasesItems", 'Int'>
     readonly purchase_id: FieldRef<"PurchasesItems", 'Int'>
     readonly product_id: FieldRef<"PurchasesItems", 'Int'>
   }
@@ -30692,30 +30825,38 @@ export namespace Prisma {
     id: number | null
     purchaseItem_id: number | null
     serial_id: number | null
+    purchasedPrice: number | null
   }
 
   export type PurchaseItemSerialsSumAggregateOutputType = {
     id: number | null
     purchaseItem_id: number | null
     serial_id: number | null
+    purchasedPrice: number | null
   }
 
   export type PurchaseItemSerialsMinAggregateOutputType = {
     id: number | null
     purchaseItem_id: number | null
     serial_id: number | null
+    purchasedPrice: number | null
+    purchasedAt: Date | null
   }
 
   export type PurchaseItemSerialsMaxAggregateOutputType = {
     id: number | null
     purchaseItem_id: number | null
     serial_id: number | null
+    purchasedPrice: number | null
+    purchasedAt: Date | null
   }
 
   export type PurchaseItemSerialsCountAggregateOutputType = {
     id: number
     purchaseItem_id: number
     serial_id: number
+    purchasedPrice: number
+    purchasedAt: number
     _all: number
   }
 
@@ -30724,30 +30865,38 @@ export namespace Prisma {
     id?: true
     purchaseItem_id?: true
     serial_id?: true
+    purchasedPrice?: true
   }
 
   export type PurchaseItemSerialsSumAggregateInputType = {
     id?: true
     purchaseItem_id?: true
     serial_id?: true
+    purchasedPrice?: true
   }
 
   export type PurchaseItemSerialsMinAggregateInputType = {
     id?: true
     purchaseItem_id?: true
     serial_id?: true
+    purchasedPrice?: true
+    purchasedAt?: true
   }
 
   export type PurchaseItemSerialsMaxAggregateInputType = {
     id?: true
     purchaseItem_id?: true
     serial_id?: true
+    purchasedPrice?: true
+    purchasedAt?: true
   }
 
   export type PurchaseItemSerialsCountAggregateInputType = {
     id?: true
     purchaseItem_id?: true
     serial_id?: true
+    purchasedPrice?: true
+    purchasedAt?: true
     _all?: true
   }
 
@@ -30841,6 +30990,8 @@ export namespace Prisma {
     id: number
     purchaseItem_id: number
     serial_id: number
+    purchasedPrice: number
+    purchasedAt: Date
     _count: PurchaseItemSerialsCountAggregateOutputType | null
     _avg: PurchaseItemSerialsAvgAggregateOutputType | null
     _sum: PurchaseItemSerialsSumAggregateOutputType | null
@@ -30866,6 +31017,8 @@ export namespace Prisma {
     id?: boolean
     purchaseItem_id?: boolean
     serial_id?: boolean
+    purchasedPrice?: boolean
+    purchasedAt?: boolean
     PurchasesItems?: boolean | PurchasesItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["purchaseItemSerials"]>
@@ -30874,6 +31027,8 @@ export namespace Prisma {
     id?: boolean
     purchaseItem_id?: boolean
     serial_id?: boolean
+    purchasedPrice?: boolean
+    purchasedAt?: boolean
     PurchasesItems?: boolean | PurchasesItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["purchaseItemSerials"]>
@@ -30882,6 +31037,8 @@ export namespace Prisma {
     id?: boolean
     purchaseItem_id?: boolean
     serial_id?: boolean
+    purchasedPrice?: boolean
+    purchasedAt?: boolean
     PurchasesItems?: boolean | PurchasesItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["purchaseItemSerials"]>
@@ -30890,9 +31047,11 @@ export namespace Prisma {
     id?: boolean
     purchaseItem_id?: boolean
     serial_id?: boolean
+    purchasedPrice?: boolean
+    purchasedAt?: boolean
   }
 
-  export type PurchaseItemSerialsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "purchaseItem_id" | "serial_id", ExtArgs["result"]["purchaseItemSerials"]>
+  export type PurchaseItemSerialsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "purchaseItem_id" | "serial_id" | "purchasedPrice" | "purchasedAt", ExtArgs["result"]["purchaseItemSerials"]>
   export type PurchaseItemSerialsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     PurchasesItems?: boolean | PurchasesItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
@@ -30916,6 +31075,8 @@ export namespace Prisma {
       id: number
       purchaseItem_id: number
       serial_id: number
+      purchasedPrice: number
+      purchasedAt: Date
     }, ExtArgs["result"]["purchaseItemSerials"]>
     composites: {}
   }
@@ -31344,6 +31505,8 @@ export namespace Prisma {
     readonly id: FieldRef<"PurchaseItemSerials", 'Int'>
     readonly purchaseItem_id: FieldRef<"PurchaseItemSerials", 'Int'>
     readonly serial_id: FieldRef<"PurchaseItemSerials", 'Int'>
+    readonly purchasedPrice: FieldRef<"PurchaseItemSerials", 'Int'>
+    readonly purchasedAt: FieldRef<"PurchaseItemSerials", 'DateTime'>
   }
     
 
@@ -31772,7 +31935,7 @@ export namespace Prisma {
 
   export type PurchasesReturnAvgAggregateOutputType = {
     id: number | null
-    totalPaid: Decimal | null
+    totalPaid: number | null
     purchase_id: number | null
     user_id: number | null
     supplier_id: number | null
@@ -31780,7 +31943,7 @@ export namespace Prisma {
 
   export type PurchasesReturnSumAggregateOutputType = {
     id: number | null
-    totalPaid: Decimal | null
+    totalPaid: number | null
     purchase_id: number | null
     user_id: number | null
     supplier_id: number | null
@@ -31789,7 +31952,7 @@ export namespace Prisma {
   export type PurchasesReturnMinAggregateOutputType = {
     id: number | null
     returnNo: string | null
-    totalPaid: Decimal | null
+    totalPaid: number | null
     note: string | null
     purchase_id: number | null
     user_id: number | null
@@ -31801,7 +31964,7 @@ export namespace Prisma {
   export type PurchasesReturnMaxAggregateOutputType = {
     id: number | null
     returnNo: string | null
-    totalPaid: Decimal | null
+    totalPaid: number | null
     note: string | null
     purchase_id: number | null
     user_id: number | null
@@ -31966,7 +32129,7 @@ export namespace Prisma {
   export type PurchasesReturnGroupByOutputType = {
     id: number
     returnNo: string
-    totalPaid: Decimal
+    totalPaid: number
     note: string
     purchase_id: number
     user_id: number
@@ -32083,7 +32246,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       returnNo: string
-      totalPaid: Prisma.Decimal
+      totalPaid: number
       note: string
       purchase_id: number
       user_id: number
@@ -32519,7 +32682,7 @@ export namespace Prisma {
   interface PurchasesReturnFieldRefs {
     readonly id: FieldRef<"PurchasesReturn", 'Int'>
     readonly returnNo: FieldRef<"PurchasesReturn", 'String'>
-    readonly totalPaid: FieldRef<"PurchasesReturn", 'Decimal'>
+    readonly totalPaid: FieldRef<"PurchasesReturn", 'Int'>
     readonly note: FieldRef<"PurchasesReturn", 'String'>
     readonly purchase_id: FieldRef<"PurchasesReturn", 'Int'>
     readonly user_id: FieldRef<"PurchasesReturn", 'Int'>
@@ -32979,7 +33142,7 @@ export namespace Prisma {
   export type PurchasesReturnItemsAvgAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     products_id: number | null
     purchaseReturn_id: number | null
   }
@@ -32987,7 +33150,7 @@ export namespace Prisma {
   export type PurchasesReturnItemsSumAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     products_id: number | null
     purchaseReturn_id: number | null
   }
@@ -32995,7 +33158,7 @@ export namespace Prisma {
   export type PurchasesReturnItemsMinAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     products_id: number | null
     purchaseReturn_id: number | null
   }
@@ -33003,7 +33166,7 @@ export namespace Prisma {
   export type PurchasesReturnItemsMaxAggregateOutputType = {
     id: number | null
     quantity: number | null
-    unitPrice: Decimal | null
+    unitPrice: number | null
     products_id: number | null
     purchaseReturn_id: number | null
   }
@@ -33148,7 +33311,7 @@ export namespace Prisma {
   export type PurchasesReturnItemsGroupByOutputType = {
     id: number
     quantity: number
-    unitPrice: Decimal
+    unitPrice: number
     products_id: number
     purchaseReturn_id: number
     _count: PurchasesReturnItemsCountAggregateOutputType | null
@@ -33238,7 +33401,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       quantity: number
-      unitPrice: Prisma.Decimal
+      unitPrice: number
       products_id: number
       purchaseReturn_id: number
     }, ExtArgs["result"]["purchasesReturnItems"]>
@@ -33669,7 +33832,7 @@ export namespace Prisma {
   interface PurchasesReturnItemsFieldRefs {
     readonly id: FieldRef<"PurchasesReturnItems", 'Int'>
     readonly quantity: FieldRef<"PurchasesReturnItems", 'Int'>
-    readonly unitPrice: FieldRef<"PurchasesReturnItems", 'Decimal'>
+    readonly unitPrice: FieldRef<"PurchasesReturnItems", 'Int'>
     readonly products_id: FieldRef<"PurchasesReturnItems", 'Int'>
     readonly purchaseReturn_id: FieldRef<"PurchasesReturnItems", 'Int'>
   }
@@ -34126,30 +34289,38 @@ export namespace Prisma {
     id: number | null
     purchaseReturnItem_id: number | null
     serial_id: number | null
+    returnedPrice: number | null
   }
 
   export type PurchaseReturnItemSerialsSumAggregateOutputType = {
     id: number | null
     purchaseReturnItem_id: number | null
     serial_id: number | null
+    returnedPrice: number | null
   }
 
   export type PurchaseReturnItemSerialsMinAggregateOutputType = {
     id: number | null
     purchaseReturnItem_id: number | null
     serial_id: number | null
+    returnedPrice: number | null
+    returnedAt: Date | null
   }
 
   export type PurchaseReturnItemSerialsMaxAggregateOutputType = {
     id: number | null
     purchaseReturnItem_id: number | null
     serial_id: number | null
+    returnedPrice: number | null
+    returnedAt: Date | null
   }
 
   export type PurchaseReturnItemSerialsCountAggregateOutputType = {
     id: number
     purchaseReturnItem_id: number
     serial_id: number
+    returnedPrice: number
+    returnedAt: number
     _all: number
   }
 
@@ -34158,30 +34329,38 @@ export namespace Prisma {
     id?: true
     purchaseReturnItem_id?: true
     serial_id?: true
+    returnedPrice?: true
   }
 
   export type PurchaseReturnItemSerialsSumAggregateInputType = {
     id?: true
     purchaseReturnItem_id?: true
     serial_id?: true
+    returnedPrice?: true
   }
 
   export type PurchaseReturnItemSerialsMinAggregateInputType = {
     id?: true
     purchaseReturnItem_id?: true
     serial_id?: true
+    returnedPrice?: true
+    returnedAt?: true
   }
 
   export type PurchaseReturnItemSerialsMaxAggregateInputType = {
     id?: true
     purchaseReturnItem_id?: true
     serial_id?: true
+    returnedPrice?: true
+    returnedAt?: true
   }
 
   export type PurchaseReturnItemSerialsCountAggregateInputType = {
     id?: true
     purchaseReturnItem_id?: true
     serial_id?: true
+    returnedPrice?: true
+    returnedAt?: true
     _all?: true
   }
 
@@ -34275,6 +34454,8 @@ export namespace Prisma {
     id: number
     purchaseReturnItem_id: number
     serial_id: number
+    returnedPrice: number
+    returnedAt: Date
     _count: PurchaseReturnItemSerialsCountAggregateOutputType | null
     _avg: PurchaseReturnItemSerialsAvgAggregateOutputType | null
     _sum: PurchaseReturnItemSerialsSumAggregateOutputType | null
@@ -34300,6 +34481,8 @@ export namespace Prisma {
     id?: boolean
     purchaseReturnItem_id?: boolean
     serial_id?: boolean
+    returnedPrice?: boolean
+    returnedAt?: boolean
     PurchasesReturnItems?: boolean | PurchasesReturnItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["purchaseReturnItemSerials"]>
@@ -34308,6 +34491,8 @@ export namespace Prisma {
     id?: boolean
     purchaseReturnItem_id?: boolean
     serial_id?: boolean
+    returnedPrice?: boolean
+    returnedAt?: boolean
     PurchasesReturnItems?: boolean | PurchasesReturnItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["purchaseReturnItemSerials"]>
@@ -34316,6 +34501,8 @@ export namespace Prisma {
     id?: boolean
     purchaseReturnItem_id?: boolean
     serial_id?: boolean
+    returnedPrice?: boolean
+    returnedAt?: boolean
     PurchasesReturnItems?: boolean | PurchasesReturnItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["purchaseReturnItemSerials"]>
@@ -34324,9 +34511,11 @@ export namespace Prisma {
     id?: boolean
     purchaseReturnItem_id?: boolean
     serial_id?: boolean
+    returnedPrice?: boolean
+    returnedAt?: boolean
   }
 
-  export type PurchaseReturnItemSerialsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "purchaseReturnItem_id" | "serial_id", ExtArgs["result"]["purchaseReturnItemSerials"]>
+  export type PurchaseReturnItemSerialsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "purchaseReturnItem_id" | "serial_id" | "returnedPrice" | "returnedAt", ExtArgs["result"]["purchaseReturnItemSerials"]>
   export type PurchaseReturnItemSerialsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     PurchasesReturnItems?: boolean | PurchasesReturnItemsDefaultArgs<ExtArgs>
     ProductSerials?: boolean | ProductSerialsDefaultArgs<ExtArgs>
@@ -34350,6 +34539,8 @@ export namespace Prisma {
       id: number
       purchaseReturnItem_id: number
       serial_id: number
+      returnedPrice: number
+      returnedAt: Date
     }, ExtArgs["result"]["purchaseReturnItemSerials"]>
     composites: {}
   }
@@ -34778,6 +34969,8 @@ export namespace Prisma {
     readonly id: FieldRef<"PurchaseReturnItemSerials", 'Int'>
     readonly purchaseReturnItem_id: FieldRef<"PurchaseReturnItemSerials", 'Int'>
     readonly serial_id: FieldRef<"PurchaseReturnItemSerials", 'Int'>
+    readonly returnedPrice: FieldRef<"PurchaseReturnItemSerials", 'Int'>
+    readonly returnedAt: FieldRef<"PurchaseReturnItemSerials", 'DateTime'>
   }
     
 
@@ -35206,14 +35399,14 @@ export namespace Prisma {
 
   export type ServicesAvgAggregateOutputType = {
     id: number | null
-    serviceCost: Decimal | null
+    serviceCost: number | null
     customer_id: number | null
     user_id: number | null
   }
 
   export type ServicesSumAggregateOutputType = {
     id: number | null
-    serviceCost: Decimal | null
+    serviceCost: number | null
     customer_id: number | null
     user_id: number | null
   }
@@ -35223,7 +35416,7 @@ export namespace Prisma {
     serviceNo: string | null
     serviceProductName: string | null
     serviceDescription: string | null
-    serviceCost: Decimal | null
+    serviceCost: number | null
     serviceStatus: string | null
     customer_id: number | null
     user_id: number | null
@@ -35236,7 +35429,7 @@ export namespace Prisma {
     serviceNo: string | null
     serviceProductName: string | null
     serviceDescription: string | null
-    serviceCost: Decimal | null
+    serviceCost: number | null
     serviceStatus: string | null
     customer_id: number | null
     user_id: number | null
@@ -35404,7 +35597,7 @@ export namespace Prisma {
     serviceNo: string
     serviceProductName: string
     serviceDescription: string
-    serviceCost: Decimal
+    serviceCost: number
     serviceStatus: string
     customer_id: number | null
     user_id: number | null
@@ -35514,7 +35707,7 @@ export namespace Prisma {
       serviceNo: string
       serviceProductName: string
       serviceDescription: string
-      serviceCost: Prisma.Decimal
+      serviceCost: number
       serviceStatus: string
       customer_id: number | null
       user_id: number | null
@@ -35949,7 +36142,7 @@ export namespace Prisma {
     readonly serviceNo: FieldRef<"Services", 'String'>
     readonly serviceProductName: FieldRef<"Services", 'String'>
     readonly serviceDescription: FieldRef<"Services", 'String'>
-    readonly serviceCost: FieldRef<"Services", 'Decimal'>
+    readonly serviceCost: FieldRef<"Services", 'Int'>
     readonly serviceStatus: FieldRef<"Services", 'String'>
     readonly customer_id: FieldRef<"Services", 'Int'>
     readonly user_id: FieldRef<"Services", 'Int'>
@@ -36518,14 +36711,10 @@ export namespace Prisma {
     specification: 'specification',
     description: 'description',
     quantity: 'quantity',
-    purchasePrice: 'purchasePrice',
-    wholesalePrice: 'wholesalePrice',
     retailPrice: 'retailPrice',
     useIndividualSerials: 'useIndividualSerials',
-    productType: 'productType',
     status: 'status',
     category_id: 'category_id',
-    supplier_id: 'supplier_id',
     created_by: 'created_by',
     updated_by: 'updated_by',
     createdAt: 'createdAt',
@@ -36541,6 +36730,11 @@ export namespace Prisma {
     product_id: 'product_id',
     status: 'status',
     warranty: 'warranty',
+    purchasePrice: 'purchasePrice',
+    wholesalePrice: 'wholesalePrice',
+    retailPrice: 'retailPrice',
+    productType: 'productType',
+    supplier_id: 'supplier_id',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -36571,6 +36765,8 @@ export namespace Prisma {
     totaldiscount: 'totaldiscount',
     dueDate: 'dueDate',
     status: 'status',
+    paymentMethod: 'paymentMethod',
+    note: 'note',
     customer_id: 'customer_id',
     user_id: 'user_id',
     createdAt: 'createdAt',
@@ -36595,7 +36791,9 @@ export namespace Prisma {
   export const SalesItemSerialsScalarFieldEnum: {
     id: 'id',
     salesItem_id: 'salesItem_id',
-    serial_id: 'serial_id'
+    serial_id: 'serial_id',
+    soldPrice: 'soldPrice',
+    soldAt: 'soldAt'
   };
 
   export type SalesItemSerialsScalarFieldEnum = (typeof SalesItemSerialsScalarFieldEnum)[keyof typeof SalesItemSerialsScalarFieldEnum]
@@ -36631,7 +36829,9 @@ export namespace Prisma {
   export const SalesReturnItemSerialsScalarFieldEnum: {
     id: 'id',
     salesReturnItem_id: 'salesReturnItem_id',
-    serial_id: 'serial_id'
+    serial_id: 'serial_id',
+    returnedPrice: 'returnedPrice',
+    returnedAt: 'returnedAt'
   };
 
   export type SalesReturnItemSerialsScalarFieldEnum = (typeof SalesReturnItemSerialsScalarFieldEnum)[keyof typeof SalesReturnItemSerialsScalarFieldEnum]
@@ -36672,7 +36872,9 @@ export namespace Prisma {
     id: 'id',
     exchangeItem_id: 'exchangeItem_id',
     serial_id_old: 'serial_id_old',
-    serial_id_new: 'serial_id_new'
+    serial_id_new: 'serial_id_new',
+    exchangePrice: 'exchangePrice',
+    exchangedAt: 'exchangedAt'
   };
 
   export type ExchangeItemSerialsScalarFieldEnum = (typeof ExchangeItemSerialsScalarFieldEnum)[keyof typeof ExchangeItemSerialsScalarFieldEnum]
@@ -36708,7 +36910,9 @@ export namespace Prisma {
   export const PurchaseItemSerialsScalarFieldEnum: {
     id: 'id',
     purchaseItem_id: 'purchaseItem_id',
-    serial_id: 'serial_id'
+    serial_id: 'serial_id',
+    purchasedPrice: 'purchasedPrice',
+    purchasedAt: 'purchasedAt'
   };
 
   export type PurchaseItemSerialsScalarFieldEnum = (typeof PurchaseItemSerialsScalarFieldEnum)[keyof typeof PurchaseItemSerialsScalarFieldEnum]
@@ -36743,7 +36947,9 @@ export namespace Prisma {
   export const PurchaseReturnItemSerialsScalarFieldEnum: {
     id: 'id',
     purchaseReturnItem_id: 'purchaseReturnItem_id',
-    serial_id: 'serial_id'
+    serial_id: 'serial_id',
+    returnedPrice: 'returnedPrice',
+    returnedAt: 'returnedAt'
   };
 
   export type PurchaseReturnItemSerialsScalarFieldEnum = (typeof PurchaseReturnItemSerialsScalarFieldEnum)[keyof typeof PurchaseReturnItemSerialsScalarFieldEnum]
@@ -36889,34 +37095,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Decimal'
-   */
-  export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
-    
-
-
-  /**
-   * Reference to a field of type 'Decimal[]'
-   */
-  export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'ProductType'
-   */
-  export type EnumProductTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProductType'>
-    
-
-
-  /**
-   * Reference to a field of type 'ProductType[]'
-   */
-  export type ListEnumProductTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProductType[]'>
-    
-
-
-  /**
    * Reference to a field of type 'ProductStatus'
    */
   export type EnumProductStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProductStatus'>
@@ -36955,6 +37133,20 @@ export namespace Prisma {
    * Reference to a field of type 'Warranty[]'
    */
   export type ListEnumWarrantyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Warranty[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ProductType'
+   */
+  export type EnumProductTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProductType'>
+    
+
+
+  /**
+   * Reference to a field of type 'ProductType[]'
+   */
+  export type ListEnumProductTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProductType[]'>
     
 
 
@@ -37395,7 +37587,7 @@ export namespace Prisma {
     address?: StringNullableFilter<"Suppliers"> | string | null
     Purchases?: PurchasesListRelationFilter
     PurchasesReturn?: PurchasesReturnListRelationFilter
-    products?: ProductsListRelationFilter
+    productSerials?: ProductSerialsListRelationFilter
   }
 
   export type SuppliersOrderByWithRelationInput = {
@@ -37407,7 +37599,7 @@ export namespace Prisma {
     address?: SortOrderInput | SortOrder
     Purchases?: PurchasesOrderByRelationAggregateInput
     PurchasesReturn?: PurchasesReturnOrderByRelationAggregateInput
-    products?: ProductsOrderByRelationAggregateInput
+    productSerials?: ProductSerialsOrderByRelationAggregateInput
   }
 
   export type SuppliersWhereUniqueInput = Prisma.AtLeast<{
@@ -37422,7 +37614,7 @@ export namespace Prisma {
     address?: StringNullableFilter<"Suppliers"> | string | null
     Purchases?: PurchasesListRelationFilter
     PurchasesReturn?: PurchasesReturnListRelationFilter
-    products?: ProductsListRelationFilter
+    productSerials?: ProductSerialsListRelationFilter
   }, "id" | "suppId" | "email">
 
   export type SuppliersOrderByWithAggregationInput = {
@@ -37503,20 +37695,15 @@ export namespace Prisma {
     specification?: StringNullableFilter<"Products"> | string | null
     description?: StringNullableFilter<"Products"> | string | null
     quantity?: IntFilter<"Products"> | number
-    purchasePrice?: DecimalFilter<"Products"> | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFilter<"Products"> | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFilter<"Products"> | Decimal | DecimalJsLike | number | string
+    retailPrice?: IntNullableFilter<"Products"> | number | null
     useIndividualSerials?: BoolFilter<"Products"> | boolean
-    productType?: EnumProductTypeFilter<"Products"> | $Enums.ProductType
     status?: EnumProductStatusFilter<"Products"> | $Enums.ProductStatus
     category_id?: IntFilter<"Products"> | number
-    supplier_id?: IntNullableFilter<"Products"> | number | null
     created_by?: IntNullableFilter<"Products"> | number | null
     updated_by?: IntNullableFilter<"Products"> | number | null
     createdAt?: DateTimeFilter<"Products"> | Date | string
     updatedAt?: DateTimeFilter<"Products"> | Date | string
     Categories?: XOR<CategoriesNullableScalarRelationFilter, CategoriesWhereInput> | null
-    supplier?: XOR<SuppliersNullableScalarRelationFilter, SuppliersWhereInput> | null
     creator?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
     updater?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
     SalesItems?: SalesItemsListRelationFilter
@@ -37535,20 +37722,15 @@ export namespace Prisma {
     specification?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
     quantity?: SortOrder
-    purchasePrice?: SortOrder
-    wholesalePrice?: SortOrder
-    retailPrice?: SortOrder
+    retailPrice?: SortOrderInput | SortOrder
     useIndividualSerials?: SortOrder
-    productType?: SortOrder
     status?: SortOrder
     category_id?: SortOrder
-    supplier_id?: SortOrderInput | SortOrder
     created_by?: SortOrderInput | SortOrder
     updated_by?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     Categories?: CategoriesOrderByWithRelationInput
-    supplier?: SuppliersOrderByWithRelationInput
     creator?: UsersOrderByWithRelationInput
     updater?: UsersOrderByWithRelationInput
     SalesItems?: SalesItemsOrderByRelationAggregateInput
@@ -37570,20 +37752,15 @@ export namespace Prisma {
     specification?: StringNullableFilter<"Products"> | string | null
     description?: StringNullableFilter<"Products"> | string | null
     quantity?: IntFilter<"Products"> | number
-    purchasePrice?: DecimalFilter<"Products"> | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFilter<"Products"> | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFilter<"Products"> | Decimal | DecimalJsLike | number | string
+    retailPrice?: IntNullableFilter<"Products"> | number | null
     useIndividualSerials?: BoolFilter<"Products"> | boolean
-    productType?: EnumProductTypeFilter<"Products"> | $Enums.ProductType
     status?: EnumProductStatusFilter<"Products"> | $Enums.ProductStatus
     category_id?: IntFilter<"Products"> | number
-    supplier_id?: IntNullableFilter<"Products"> | number | null
     created_by?: IntNullableFilter<"Products"> | number | null
     updated_by?: IntNullableFilter<"Products"> | number | null
     createdAt?: DateTimeFilter<"Products"> | Date | string
     updatedAt?: DateTimeFilter<"Products"> | Date | string
     Categories?: XOR<CategoriesNullableScalarRelationFilter, CategoriesWhereInput> | null
-    supplier?: XOR<SuppliersNullableScalarRelationFilter, SuppliersWhereInput> | null
     creator?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
     updater?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
     SalesItems?: SalesItemsListRelationFilter
@@ -37602,14 +37779,10 @@ export namespace Prisma {
     specification?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
     quantity?: SortOrder
-    purchasePrice?: SortOrder
-    wholesalePrice?: SortOrder
-    retailPrice?: SortOrder
+    retailPrice?: SortOrderInput | SortOrder
     useIndividualSerials?: SortOrder
-    productType?: SortOrder
     status?: SortOrder
     category_id?: SortOrder
-    supplier_id?: SortOrderInput | SortOrder
     created_by?: SortOrderInput | SortOrder
     updated_by?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -37631,14 +37804,10 @@ export namespace Prisma {
     specification?: StringNullableWithAggregatesFilter<"Products"> | string | null
     description?: StringNullableWithAggregatesFilter<"Products"> | string | null
     quantity?: IntWithAggregatesFilter<"Products"> | number
-    purchasePrice?: DecimalWithAggregatesFilter<"Products"> | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalWithAggregatesFilter<"Products"> | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalWithAggregatesFilter<"Products"> | Decimal | DecimalJsLike | number | string
+    retailPrice?: IntNullableWithAggregatesFilter<"Products"> | number | null
     useIndividualSerials?: BoolWithAggregatesFilter<"Products"> | boolean
-    productType?: EnumProductTypeWithAggregatesFilter<"Products"> | $Enums.ProductType
     status?: EnumProductStatusWithAggregatesFilter<"Products"> | $Enums.ProductStatus
     category_id?: IntWithAggregatesFilter<"Products"> | number
-    supplier_id?: IntNullableWithAggregatesFilter<"Products"> | number | null
     created_by?: IntNullableWithAggregatesFilter<"Products"> | number | null
     updated_by?: IntNullableWithAggregatesFilter<"Products"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"Products"> | Date | string
@@ -37654,9 +37823,15 @@ export namespace Prisma {
     product_id?: IntFilter<"ProductSerials"> | number
     status?: EnumSerialStatusFilter<"ProductSerials"> | $Enums.SerialStatus
     warranty?: EnumWarrantyFilter<"ProductSerials"> | $Enums.Warranty
+    purchasePrice?: IntFilter<"ProductSerials"> | number
+    wholesalePrice?: IntFilter<"ProductSerials"> | number
+    retailPrice?: IntFilter<"ProductSerials"> | number
+    productType?: EnumProductTypeFilter<"ProductSerials"> | $Enums.ProductType
+    supplier_id?: IntNullableFilter<"ProductSerials"> | number | null
     createdAt?: DateTimeFilter<"ProductSerials"> | Date | string
     updatedAt?: DateTimeFilter<"ProductSerials"> | Date | string
     Products?: XOR<ProductsNullableScalarRelationFilter, ProductsWhereInput> | null
+    supplier?: XOR<SuppliersNullableScalarRelationFilter, SuppliersWhereInput> | null
     SalesItemSerials?: SalesItemSerialsListRelationFilter
     salesReturnItemSerials?: SalesReturnItemSerialsListRelationFilter
     purchaseItemSerials?: PurchaseItemSerialsListRelationFilter
@@ -37672,9 +37847,15 @@ export namespace Prisma {
     product_id?: SortOrder
     status?: SortOrder
     warranty?: SortOrder
+    purchasePrice?: SortOrder
+    wholesalePrice?: SortOrder
+    retailPrice?: SortOrder
+    productType?: SortOrder
+    supplier_id?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     Products?: ProductsOrderByWithRelationInput
+    supplier?: SuppliersOrderByWithRelationInput
     SalesItemSerials?: SalesItemSerialsOrderByRelationAggregateInput
     salesReturnItemSerials?: SalesReturnItemSerialsOrderByRelationAggregateInput
     purchaseItemSerials?: PurchaseItemSerialsOrderByRelationAggregateInput
@@ -37693,9 +37874,15 @@ export namespace Prisma {
     product_id?: IntFilter<"ProductSerials"> | number
     status?: EnumSerialStatusFilter<"ProductSerials"> | $Enums.SerialStatus
     warranty?: EnumWarrantyFilter<"ProductSerials"> | $Enums.Warranty
+    purchasePrice?: IntFilter<"ProductSerials"> | number
+    wholesalePrice?: IntFilter<"ProductSerials"> | number
+    retailPrice?: IntFilter<"ProductSerials"> | number
+    productType?: EnumProductTypeFilter<"ProductSerials"> | $Enums.ProductType
+    supplier_id?: IntNullableFilter<"ProductSerials"> | number | null
     createdAt?: DateTimeFilter<"ProductSerials"> | Date | string
     updatedAt?: DateTimeFilter<"ProductSerials"> | Date | string
     Products?: XOR<ProductsNullableScalarRelationFilter, ProductsWhereInput> | null
+    supplier?: XOR<SuppliersNullableScalarRelationFilter, SuppliersWhereInput> | null
     SalesItemSerials?: SalesItemSerialsListRelationFilter
     salesReturnItemSerials?: SalesReturnItemSerialsListRelationFilter
     purchaseItemSerials?: PurchaseItemSerialsListRelationFilter
@@ -37711,6 +37898,11 @@ export namespace Prisma {
     product_id?: SortOrder
     status?: SortOrder
     warranty?: SortOrder
+    purchasePrice?: SortOrder
+    wholesalePrice?: SortOrder
+    retailPrice?: SortOrder
+    productType?: SortOrder
+    supplier_id?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ProductSerialsCountOrderByAggregateInput
@@ -37729,6 +37921,11 @@ export namespace Prisma {
     product_id?: IntWithAggregatesFilter<"ProductSerials"> | number
     status?: EnumSerialStatusWithAggregatesFilter<"ProductSerials"> | $Enums.SerialStatus
     warranty?: EnumWarrantyWithAggregatesFilter<"ProductSerials"> | $Enums.Warranty
+    purchasePrice?: IntWithAggregatesFilter<"ProductSerials"> | number
+    wholesalePrice?: IntWithAggregatesFilter<"ProductSerials"> | number
+    retailPrice?: IntWithAggregatesFilter<"ProductSerials"> | number
+    productType?: EnumProductTypeWithAggregatesFilter<"ProductSerials"> | $Enums.ProductType
+    supplier_id?: IntNullableWithAggregatesFilter<"ProductSerials"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"ProductSerials"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"ProductSerials"> | Date | string
   }
@@ -37740,7 +37937,7 @@ export namespace Prisma {
     id?: IntFilter<"Expenses"> | number
     expenseNo?: StringFilter<"Expenses"> | string
     title?: StringFilter<"Expenses"> | string
-    amount?: DecimalFilter<"Expenses"> | Decimal | DecimalJsLike | number | string
+    amount?: IntFilter<"Expenses"> | number
     date?: DateTimeFilter<"Expenses"> | Date | string
     description?: StringNullableFilter<"Expenses"> | string | null
     user_id?: IntFilter<"Expenses"> | number
@@ -37769,7 +37966,7 @@ export namespace Prisma {
     OR?: ExpensesWhereInput[]
     NOT?: ExpensesWhereInput | ExpensesWhereInput[]
     title?: StringFilter<"Expenses"> | string
-    amount?: DecimalFilter<"Expenses"> | Decimal | DecimalJsLike | number | string
+    amount?: IntFilter<"Expenses"> | number
     date?: DateTimeFilter<"Expenses"> | Date | string
     description?: StringNullableFilter<"Expenses"> | string | null
     user_id?: IntFilter<"Expenses"> | number
@@ -37802,7 +37999,7 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"Expenses"> | number
     expenseNo?: StringWithAggregatesFilter<"Expenses"> | string
     title?: StringWithAggregatesFilter<"Expenses"> | string
-    amount?: DecimalWithAggregatesFilter<"Expenses"> | Decimal | DecimalJsLike | number | string
+    amount?: IntWithAggregatesFilter<"Expenses"> | number
     date?: DateTimeWithAggregatesFilter<"Expenses"> | Date | string
     description?: StringNullableWithAggregatesFilter<"Expenses"> | string | null
     user_id?: IntWithAggregatesFilter<"Expenses"> | number
@@ -37816,11 +38013,13 @@ export namespace Prisma {
     NOT?: SalesWhereInput | SalesWhereInput[]
     id?: IntFilter<"Sales"> | number
     saleNo?: StringFilter<"Sales"> | string
-    totalAmount?: DecimalFilter<"Sales"> | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFilter<"Sales"> | Decimal | DecimalJsLike | number | string
-    totaldiscount?: DecimalNullableFilter<"Sales"> | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFilter<"Sales"> | number
+    totalPaid?: IntFilter<"Sales"> | number
+    totaldiscount?: IntNullableFilter<"Sales"> | number | null
     dueDate?: DateTimeNullableFilter<"Sales"> | Date | string | null
     status?: StringFilter<"Sales"> | string
+    paymentMethod?: StringNullableFilter<"Sales"> | string | null
+    note?: StringNullableFilter<"Sales"> | string | null
     customer_id?: IntNullableFilter<"Sales"> | number | null
     user_id?: IntFilter<"Sales"> | number
     createdAt?: DateTimeFilter<"Sales"> | Date | string
@@ -37840,6 +38039,8 @@ export namespace Prisma {
     totaldiscount?: SortOrderInput | SortOrder
     dueDate?: SortOrderInput | SortOrder
     status?: SortOrder
+    paymentMethod?: SortOrderInput | SortOrder
+    note?: SortOrderInput | SortOrder
     customer_id?: SortOrderInput | SortOrder
     user_id?: SortOrder
     createdAt?: SortOrder
@@ -37857,11 +38058,13 @@ export namespace Prisma {
     AND?: SalesWhereInput | SalesWhereInput[]
     OR?: SalesWhereInput[]
     NOT?: SalesWhereInput | SalesWhereInput[]
-    totalAmount?: DecimalFilter<"Sales"> | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFilter<"Sales"> | Decimal | DecimalJsLike | number | string
-    totaldiscount?: DecimalNullableFilter<"Sales"> | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFilter<"Sales"> | number
+    totalPaid?: IntFilter<"Sales"> | number
+    totaldiscount?: IntNullableFilter<"Sales"> | number | null
     dueDate?: DateTimeNullableFilter<"Sales"> | Date | string | null
     status?: StringFilter<"Sales"> | string
+    paymentMethod?: StringNullableFilter<"Sales"> | string | null
+    note?: StringNullableFilter<"Sales"> | string | null
     customer_id?: IntNullableFilter<"Sales"> | number | null
     user_id?: IntFilter<"Sales"> | number
     createdAt?: DateTimeFilter<"Sales"> | Date | string
@@ -37881,6 +38084,8 @@ export namespace Prisma {
     totaldiscount?: SortOrderInput | SortOrder
     dueDate?: SortOrderInput | SortOrder
     status?: SortOrder
+    paymentMethod?: SortOrderInput | SortOrder
+    note?: SortOrderInput | SortOrder
     customer_id?: SortOrderInput | SortOrder
     user_id?: SortOrder
     createdAt?: SortOrder
@@ -37898,11 +38103,13 @@ export namespace Prisma {
     NOT?: SalesScalarWhereWithAggregatesInput | SalesScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Sales"> | number
     saleNo?: StringWithAggregatesFilter<"Sales"> | string
-    totalAmount?: DecimalWithAggregatesFilter<"Sales"> | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalWithAggregatesFilter<"Sales"> | Decimal | DecimalJsLike | number | string
-    totaldiscount?: DecimalNullableWithAggregatesFilter<"Sales"> | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntWithAggregatesFilter<"Sales"> | number
+    totalPaid?: IntWithAggregatesFilter<"Sales"> | number
+    totaldiscount?: IntNullableWithAggregatesFilter<"Sales"> | number | null
     dueDate?: DateTimeNullableWithAggregatesFilter<"Sales"> | Date | string | null
     status?: StringWithAggregatesFilter<"Sales"> | string
+    paymentMethod?: StringNullableWithAggregatesFilter<"Sales"> | string | null
+    note?: StringNullableWithAggregatesFilter<"Sales"> | string | null
     customer_id?: IntNullableWithAggregatesFilter<"Sales"> | number | null
     user_id?: IntWithAggregatesFilter<"Sales"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Sales"> | Date | string
@@ -37915,8 +38122,8 @@ export namespace Prisma {
     NOT?: SalesItemsWhereInput | SalesItemsWhereInput[]
     id?: IntFilter<"SalesItems"> | number
     quantity?: IntFilter<"SalesItems"> | number
-    unitPrice?: DecimalFilter<"SalesItems"> | Decimal | DecimalJsLike | number | string
-    discount?: DecimalNullableFilter<"SalesItems"> | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntFilter<"SalesItems"> | number
+    discount?: IntNullableFilter<"SalesItems"> | number | null
     sales_id?: IntFilter<"SalesItems"> | number
     product_id?: IntFilter<"SalesItems"> | number
     Sales?: XOR<SalesNullableScalarRelationFilter, SalesWhereInput> | null
@@ -37942,8 +38149,8 @@ export namespace Prisma {
     OR?: SalesItemsWhereInput[]
     NOT?: SalesItemsWhereInput | SalesItemsWhereInput[]
     quantity?: IntFilter<"SalesItems"> | number
-    unitPrice?: DecimalFilter<"SalesItems"> | Decimal | DecimalJsLike | number | string
-    discount?: DecimalNullableFilter<"SalesItems"> | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntFilter<"SalesItems"> | number
+    discount?: IntNullableFilter<"SalesItems"> | number | null
     sales_id?: IntFilter<"SalesItems"> | number
     product_id?: IntFilter<"SalesItems"> | number
     Sales?: XOR<SalesNullableScalarRelationFilter, SalesWhereInput> | null
@@ -37971,8 +38178,8 @@ export namespace Prisma {
     NOT?: SalesItemsScalarWhereWithAggregatesInput | SalesItemsScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"SalesItems"> | number
     quantity?: IntWithAggregatesFilter<"SalesItems"> | number
-    unitPrice?: DecimalWithAggregatesFilter<"SalesItems"> | Decimal | DecimalJsLike | number | string
-    discount?: DecimalNullableWithAggregatesFilter<"SalesItems"> | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntWithAggregatesFilter<"SalesItems"> | number
+    discount?: IntNullableWithAggregatesFilter<"SalesItems"> | number | null
     sales_id?: IntWithAggregatesFilter<"SalesItems"> | number
     product_id?: IntWithAggregatesFilter<"SalesItems"> | number
   }
@@ -37984,6 +38191,8 @@ export namespace Prisma {
     id?: IntFilter<"SalesItemSerials"> | number
     salesItem_id?: IntFilter<"SalesItemSerials"> | number
     serial_id?: IntFilter<"SalesItemSerials"> | number
+    soldPrice?: IntFilter<"SalesItemSerials"> | number
+    soldAt?: DateTimeFilter<"SalesItemSerials"> | Date | string
     SalesItems?: XOR<SalesItemsScalarRelationFilter, SalesItemsWhereInput>
     ProductSerials?: XOR<ProductSerialsScalarRelationFilter, ProductSerialsWhereInput>
   }
@@ -37992,25 +38201,32 @@ export namespace Prisma {
     id?: SortOrder
     salesItem_id?: SortOrder
     serial_id?: SortOrder
+    soldPrice?: SortOrder
+    soldAt?: SortOrder
     SalesItems?: SalesItemsOrderByWithRelationInput
     ProductSerials?: ProductSerialsOrderByWithRelationInput
   }
 
   export type SalesItemSerialsWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    salesItem_id_serial_id?: SalesItemSerialsSalesItem_idSerial_idCompoundUniqueInput
     AND?: SalesItemSerialsWhereInput | SalesItemSerialsWhereInput[]
     OR?: SalesItemSerialsWhereInput[]
     NOT?: SalesItemSerialsWhereInput | SalesItemSerialsWhereInput[]
     salesItem_id?: IntFilter<"SalesItemSerials"> | number
     serial_id?: IntFilter<"SalesItemSerials"> | number
+    soldPrice?: IntFilter<"SalesItemSerials"> | number
+    soldAt?: DateTimeFilter<"SalesItemSerials"> | Date | string
     SalesItems?: XOR<SalesItemsScalarRelationFilter, SalesItemsWhereInput>
     ProductSerials?: XOR<ProductSerialsScalarRelationFilter, ProductSerialsWhereInput>
-  }, "id">
+  }, "id" | "salesItem_id_serial_id">
 
   export type SalesItemSerialsOrderByWithAggregationInput = {
     id?: SortOrder
     salesItem_id?: SortOrder
     serial_id?: SortOrder
+    soldPrice?: SortOrder
+    soldAt?: SortOrder
     _count?: SalesItemSerialsCountOrderByAggregateInput
     _avg?: SalesItemSerialsAvgOrderByAggregateInput
     _max?: SalesItemSerialsMaxOrderByAggregateInput
@@ -38025,6 +38241,8 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"SalesItemSerials"> | number
     salesItem_id?: IntWithAggregatesFilter<"SalesItemSerials"> | number
     serial_id?: IntWithAggregatesFilter<"SalesItemSerials"> | number
+    soldPrice?: IntWithAggregatesFilter<"SalesItemSerials"> | number
+    soldAt?: DateTimeWithAggregatesFilter<"SalesItemSerials"> | Date | string
   }
 
   export type SalesReturnWhereInput = {
@@ -38033,7 +38251,7 @@ export namespace Prisma {
     NOT?: SalesReturnWhereInput | SalesReturnWhereInput[]
     id?: IntFilter<"SalesReturn"> | number
     returnNo?: StringFilter<"SalesReturn"> | string
-    total_payback?: DecimalFilter<"SalesReturn"> | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFilter<"SalesReturn"> | number
     note?: StringFilter<"SalesReturn"> | string
     sales_id?: IntFilter<"SalesReturn"> | number
     user_id?: IntFilter<"SalesReturn"> | number
@@ -38068,7 +38286,7 @@ export namespace Prisma {
     AND?: SalesReturnWhereInput | SalesReturnWhereInput[]
     OR?: SalesReturnWhereInput[]
     NOT?: SalesReturnWhereInput | SalesReturnWhereInput[]
-    total_payback?: DecimalFilter<"SalesReturn"> | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFilter<"SalesReturn"> | number
     note?: StringFilter<"SalesReturn"> | string
     sales_id?: IntFilter<"SalesReturn"> | number
     user_id?: IntFilter<"SalesReturn"> | number
@@ -38104,7 +38322,7 @@ export namespace Prisma {
     NOT?: SalesReturnScalarWhereWithAggregatesInput | SalesReturnScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"SalesReturn"> | number
     returnNo?: StringWithAggregatesFilter<"SalesReturn"> | string
-    total_payback?: DecimalWithAggregatesFilter<"SalesReturn"> | Decimal | DecimalJsLike | number | string
+    total_payback?: IntWithAggregatesFilter<"SalesReturn"> | number
     note?: StringWithAggregatesFilter<"SalesReturn"> | string
     sales_id?: IntWithAggregatesFilter<"SalesReturn"> | number
     user_id?: IntWithAggregatesFilter<"SalesReturn"> | number
@@ -38119,7 +38337,7 @@ export namespace Prisma {
     NOT?: SalesReturnItemsWhereInput | SalesReturnItemsWhereInput[]
     id?: IntFilter<"SalesReturnItems"> | number
     quantity?: IntFilter<"SalesReturnItems"> | number
-    unitPrice?: DecimalFilter<"SalesReturnItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFilter<"SalesReturnItems"> | number
     product_id?: IntFilter<"SalesReturnItems"> | number
     salesReturn_id?: IntFilter<"SalesReturnItems"> | number
     productSerialsId?: IntNullableFilter<"SalesReturnItems"> | number | null
@@ -38148,7 +38366,7 @@ export namespace Prisma {
     OR?: SalesReturnItemsWhereInput[]
     NOT?: SalesReturnItemsWhereInput | SalesReturnItemsWhereInput[]
     quantity?: IntFilter<"SalesReturnItems"> | number
-    unitPrice?: DecimalFilter<"SalesReturnItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFilter<"SalesReturnItems"> | number
     product_id?: IntFilter<"SalesReturnItems"> | number
     salesReturn_id?: IntFilter<"SalesReturnItems"> | number
     productSerialsId?: IntNullableFilter<"SalesReturnItems"> | number | null
@@ -38178,7 +38396,7 @@ export namespace Prisma {
     NOT?: SalesReturnItemsScalarWhereWithAggregatesInput | SalesReturnItemsScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"SalesReturnItems"> | number
     quantity?: IntWithAggregatesFilter<"SalesReturnItems"> | number
-    unitPrice?: DecimalWithAggregatesFilter<"SalesReturnItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntWithAggregatesFilter<"SalesReturnItems"> | number
     product_id?: IntWithAggregatesFilter<"SalesReturnItems"> | number
     salesReturn_id?: IntWithAggregatesFilter<"SalesReturnItems"> | number
     productSerialsId?: IntNullableWithAggregatesFilter<"SalesReturnItems"> | number | null
@@ -38191,6 +38409,8 @@ export namespace Prisma {
     id?: IntFilter<"SalesReturnItemSerials"> | number
     salesReturnItem_id?: IntFilter<"SalesReturnItemSerials"> | number
     serial_id?: IntFilter<"SalesReturnItemSerials"> | number
+    returnedPrice?: IntFilter<"SalesReturnItemSerials"> | number
+    returnedAt?: DateTimeFilter<"SalesReturnItemSerials"> | Date | string
     SalesReturnItems?: XOR<SalesReturnItemsScalarRelationFilter, SalesReturnItemsWhereInput>
     ProductSerials?: XOR<ProductSerialsScalarRelationFilter, ProductSerialsWhereInput>
   }
@@ -38199,25 +38419,32 @@ export namespace Prisma {
     id?: SortOrder
     salesReturnItem_id?: SortOrder
     serial_id?: SortOrder
+    returnedPrice?: SortOrder
+    returnedAt?: SortOrder
     SalesReturnItems?: SalesReturnItemsOrderByWithRelationInput
     ProductSerials?: ProductSerialsOrderByWithRelationInput
   }
 
   export type SalesReturnItemSerialsWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    salesReturnItem_id_serial_id?: SalesReturnItemSerialsSalesReturnItem_idSerial_idCompoundUniqueInput
     AND?: SalesReturnItemSerialsWhereInput | SalesReturnItemSerialsWhereInput[]
     OR?: SalesReturnItemSerialsWhereInput[]
     NOT?: SalesReturnItemSerialsWhereInput | SalesReturnItemSerialsWhereInput[]
     salesReturnItem_id?: IntFilter<"SalesReturnItemSerials"> | number
     serial_id?: IntFilter<"SalesReturnItemSerials"> | number
+    returnedPrice?: IntFilter<"SalesReturnItemSerials"> | number
+    returnedAt?: DateTimeFilter<"SalesReturnItemSerials"> | Date | string
     SalesReturnItems?: XOR<SalesReturnItemsScalarRelationFilter, SalesReturnItemsWhereInput>
     ProductSerials?: XOR<ProductSerialsScalarRelationFilter, ProductSerialsWhereInput>
-  }, "id">
+  }, "id" | "salesReturnItem_id_serial_id">
 
   export type SalesReturnItemSerialsOrderByWithAggregationInput = {
     id?: SortOrder
     salesReturnItem_id?: SortOrder
     serial_id?: SortOrder
+    returnedPrice?: SortOrder
+    returnedAt?: SortOrder
     _count?: SalesReturnItemSerialsCountOrderByAggregateInput
     _avg?: SalesReturnItemSerialsAvgOrderByAggregateInput
     _max?: SalesReturnItemSerialsMaxOrderByAggregateInput
@@ -38232,6 +38459,8 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"SalesReturnItemSerials"> | number
     salesReturnItem_id?: IntWithAggregatesFilter<"SalesReturnItemSerials"> | number
     serial_id?: IntWithAggregatesFilter<"SalesReturnItemSerials"> | number
+    returnedPrice?: IntWithAggregatesFilter<"SalesReturnItemSerials"> | number
+    returnedAt?: DateTimeWithAggregatesFilter<"SalesReturnItemSerials"> | Date | string
   }
 
   export type ExchangesWhereInput = {
@@ -38240,8 +38469,8 @@ export namespace Prisma {
     NOT?: ExchangesWhereInput | ExchangesWhereInput[]
     id?: IntFilter<"Exchanges"> | number
     exchangeNo?: StringFilter<"Exchanges"> | string
-    totalPaid?: DecimalFilter<"Exchanges"> | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFilter<"Exchanges"> | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFilter<"Exchanges"> | number
+    totalPayback?: IntFilter<"Exchanges"> | number
     note?: StringFilter<"Exchanges"> | string
     sales_id?: IntFilter<"Exchanges"> | number
     user_id?: IntFilter<"Exchanges"> | number
@@ -38277,8 +38506,8 @@ export namespace Prisma {
     AND?: ExchangesWhereInput | ExchangesWhereInput[]
     OR?: ExchangesWhereInput[]
     NOT?: ExchangesWhereInput | ExchangesWhereInput[]
-    totalPaid?: DecimalFilter<"Exchanges"> | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFilter<"Exchanges"> | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFilter<"Exchanges"> | number
+    totalPayback?: IntFilter<"Exchanges"> | number
     note?: StringFilter<"Exchanges"> | string
     sales_id?: IntFilter<"Exchanges"> | number
     user_id?: IntFilter<"Exchanges"> | number
@@ -38315,8 +38544,8 @@ export namespace Prisma {
     NOT?: ExchangesScalarWhereWithAggregatesInput | ExchangesScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Exchanges"> | number
     exchangeNo?: StringWithAggregatesFilter<"Exchanges"> | string
-    totalPaid?: DecimalWithAggregatesFilter<"Exchanges"> | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalWithAggregatesFilter<"Exchanges"> | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntWithAggregatesFilter<"Exchanges"> | number
+    totalPayback?: IntWithAggregatesFilter<"Exchanges"> | number
     note?: StringWithAggregatesFilter<"Exchanges"> | string
     sales_id?: IntWithAggregatesFilter<"Exchanges"> | number
     user_id?: IntWithAggregatesFilter<"Exchanges"> | number
@@ -38331,7 +38560,7 @@ export namespace Prisma {
     NOT?: ExchangesItemsWhereInput | ExchangesItemsWhereInput[]
     id?: IntFilter<"ExchangesItems"> | number
     quantity?: IntFilter<"ExchangesItems"> | number
-    unitPrice?: DecimalFilter<"ExchangesItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFilter<"ExchangesItems"> | number
     note?: StringFilter<"ExchangesItems"> | string
     oldProduct_id?: IntFilter<"ExchangesItems"> | number
     newProduct_id?: IntFilter<"ExchangesItems"> | number
@@ -38366,7 +38595,7 @@ export namespace Prisma {
     OR?: ExchangesItemsWhereInput[]
     NOT?: ExchangesItemsWhereInput | ExchangesItemsWhereInput[]
     quantity?: IntFilter<"ExchangesItems"> | number
-    unitPrice?: DecimalFilter<"ExchangesItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFilter<"ExchangesItems"> | number
     note?: StringFilter<"ExchangesItems"> | string
     oldProduct_id?: IntFilter<"ExchangesItems"> | number
     newProduct_id?: IntFilter<"ExchangesItems"> | number
@@ -38402,7 +38631,7 @@ export namespace Prisma {
     NOT?: ExchangesItemsScalarWhereWithAggregatesInput | ExchangesItemsScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"ExchangesItems"> | number
     quantity?: IntWithAggregatesFilter<"ExchangesItems"> | number
-    unitPrice?: DecimalWithAggregatesFilter<"ExchangesItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntWithAggregatesFilter<"ExchangesItems"> | number
     note?: StringWithAggregatesFilter<"ExchangesItems"> | string
     oldProduct_id?: IntWithAggregatesFilter<"ExchangesItems"> | number
     newProduct_id?: IntWithAggregatesFilter<"ExchangesItems"> | number
@@ -38419,6 +38648,8 @@ export namespace Prisma {
     exchangeItem_id?: IntFilter<"ExchangeItemSerials"> | number
     serial_id_old?: IntFilter<"ExchangeItemSerials"> | number
     serial_id_new?: IntFilter<"ExchangeItemSerials"> | number
+    exchangePrice?: IntFilter<"ExchangeItemSerials"> | number
+    exchangedAt?: DateTimeFilter<"ExchangeItemSerials"> | Date | string
     ExchangesItems?: XOR<ExchangesItemsScalarRelationFilter, ExchangesItemsWhereInput>
     OldProductSerials?: XOR<ProductSerialsScalarRelationFilter, ProductSerialsWhereInput>
     NewProductSerials?: XOR<ProductSerialsScalarRelationFilter, ProductSerialsWhereInput>
@@ -38429,6 +38660,8 @@ export namespace Prisma {
     exchangeItem_id?: SortOrder
     serial_id_old?: SortOrder
     serial_id_new?: SortOrder
+    exchangePrice?: SortOrder
+    exchangedAt?: SortOrder
     ExchangesItems?: ExchangesItemsOrderByWithRelationInput
     OldProductSerials?: ProductSerialsOrderByWithRelationInput
     NewProductSerials?: ProductSerialsOrderByWithRelationInput
@@ -38436,22 +38669,27 @@ export namespace Prisma {
 
   export type ExchangeItemSerialsWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    exchangeItem_id_serial_id_old_serial_id_new?: ExchangeItemSerialsExchangeItem_idSerial_id_oldSerial_id_newCompoundUniqueInput
     AND?: ExchangeItemSerialsWhereInput | ExchangeItemSerialsWhereInput[]
     OR?: ExchangeItemSerialsWhereInput[]
     NOT?: ExchangeItemSerialsWhereInput | ExchangeItemSerialsWhereInput[]
     exchangeItem_id?: IntFilter<"ExchangeItemSerials"> | number
     serial_id_old?: IntFilter<"ExchangeItemSerials"> | number
     serial_id_new?: IntFilter<"ExchangeItemSerials"> | number
+    exchangePrice?: IntFilter<"ExchangeItemSerials"> | number
+    exchangedAt?: DateTimeFilter<"ExchangeItemSerials"> | Date | string
     ExchangesItems?: XOR<ExchangesItemsScalarRelationFilter, ExchangesItemsWhereInput>
     OldProductSerials?: XOR<ProductSerialsScalarRelationFilter, ProductSerialsWhereInput>
     NewProductSerials?: XOR<ProductSerialsScalarRelationFilter, ProductSerialsWhereInput>
-  }, "id">
+  }, "id" | "exchangeItem_id_serial_id_old_serial_id_new">
 
   export type ExchangeItemSerialsOrderByWithAggregationInput = {
     id?: SortOrder
     exchangeItem_id?: SortOrder
     serial_id_old?: SortOrder
     serial_id_new?: SortOrder
+    exchangePrice?: SortOrder
+    exchangedAt?: SortOrder
     _count?: ExchangeItemSerialsCountOrderByAggregateInput
     _avg?: ExchangeItemSerialsAvgOrderByAggregateInput
     _max?: ExchangeItemSerialsMaxOrderByAggregateInput
@@ -38467,6 +38705,8 @@ export namespace Prisma {
     exchangeItem_id?: IntWithAggregatesFilter<"ExchangeItemSerials"> | number
     serial_id_old?: IntWithAggregatesFilter<"ExchangeItemSerials"> | number
     serial_id_new?: IntWithAggregatesFilter<"ExchangeItemSerials"> | number
+    exchangePrice?: IntWithAggregatesFilter<"ExchangeItemSerials"> | number
+    exchangedAt?: DateTimeWithAggregatesFilter<"ExchangeItemSerials"> | Date | string
   }
 
   export type PurchasesWhereInput = {
@@ -38475,8 +38715,8 @@ export namespace Prisma {
     NOT?: PurchasesWhereInput | PurchasesWhereInput[]
     id?: IntFilter<"Purchases"> | number
     purchaseNo?: StringFilter<"Purchases"> | string
-    totalAmount?: DecimalFilter<"Purchases"> | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFilter<"Purchases"> | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFilter<"Purchases"> | number
+    totalPaid?: IntFilter<"Purchases"> | number
     dueDate?: DateTimeFilter<"Purchases"> | Date | string
     note?: StringNullableFilter<"Purchases"> | string | null
     supplier_id?: IntFilter<"Purchases"> | number
@@ -38512,8 +38752,8 @@ export namespace Prisma {
     AND?: PurchasesWhereInput | PurchasesWhereInput[]
     OR?: PurchasesWhereInput[]
     NOT?: PurchasesWhereInput | PurchasesWhereInput[]
-    totalAmount?: DecimalFilter<"Purchases"> | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFilter<"Purchases"> | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFilter<"Purchases"> | number
+    totalPaid?: IntFilter<"Purchases"> | number
     dueDate?: DateTimeFilter<"Purchases"> | Date | string
     note?: StringNullableFilter<"Purchases"> | string | null
     supplier_id?: IntFilter<"Purchases"> | number
@@ -38550,8 +38790,8 @@ export namespace Prisma {
     NOT?: PurchasesScalarWhereWithAggregatesInput | PurchasesScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Purchases"> | number
     purchaseNo?: StringWithAggregatesFilter<"Purchases"> | string
-    totalAmount?: DecimalWithAggregatesFilter<"Purchases"> | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalWithAggregatesFilter<"Purchases"> | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntWithAggregatesFilter<"Purchases"> | number
+    totalPaid?: IntWithAggregatesFilter<"Purchases"> | number
     dueDate?: DateTimeWithAggregatesFilter<"Purchases"> | Date | string
     note?: StringNullableWithAggregatesFilter<"Purchases"> | string | null
     supplier_id?: IntWithAggregatesFilter<"Purchases"> | number
@@ -38566,7 +38806,7 @@ export namespace Prisma {
     NOT?: PurchasesItemsWhereInput | PurchasesItemsWhereInput[]
     id?: IntFilter<"PurchasesItems"> | number
     quantity?: IntFilter<"PurchasesItems"> | number
-    unitPrice?: DecimalFilter<"PurchasesItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFilter<"PurchasesItems"> | number
     purchase_id?: IntFilter<"PurchasesItems"> | number
     product_id?: IntFilter<"PurchasesItems"> | number
     Purchases?: XOR<PurchasesScalarRelationFilter, PurchasesWhereInput>
@@ -38591,7 +38831,7 @@ export namespace Prisma {
     OR?: PurchasesItemsWhereInput[]
     NOT?: PurchasesItemsWhereInput | PurchasesItemsWhereInput[]
     quantity?: IntFilter<"PurchasesItems"> | number
-    unitPrice?: DecimalFilter<"PurchasesItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFilter<"PurchasesItems"> | number
     purchase_id?: IntFilter<"PurchasesItems"> | number
     product_id?: IntFilter<"PurchasesItems"> | number
     Purchases?: XOR<PurchasesScalarRelationFilter, PurchasesWhereInput>
@@ -38618,7 +38858,7 @@ export namespace Prisma {
     NOT?: PurchasesItemsScalarWhereWithAggregatesInput | PurchasesItemsScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"PurchasesItems"> | number
     quantity?: IntWithAggregatesFilter<"PurchasesItems"> | number
-    unitPrice?: DecimalWithAggregatesFilter<"PurchasesItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntWithAggregatesFilter<"PurchasesItems"> | number
     purchase_id?: IntWithAggregatesFilter<"PurchasesItems"> | number
     product_id?: IntWithAggregatesFilter<"PurchasesItems"> | number
   }
@@ -38630,6 +38870,8 @@ export namespace Prisma {
     id?: IntFilter<"PurchaseItemSerials"> | number
     purchaseItem_id?: IntFilter<"PurchaseItemSerials"> | number
     serial_id?: IntFilter<"PurchaseItemSerials"> | number
+    purchasedPrice?: IntFilter<"PurchaseItemSerials"> | number
+    purchasedAt?: DateTimeFilter<"PurchaseItemSerials"> | Date | string
     PurchasesItems?: XOR<PurchasesItemsScalarRelationFilter, PurchasesItemsWhereInput>
     ProductSerials?: XOR<ProductSerialsScalarRelationFilter, ProductSerialsWhereInput>
   }
@@ -38638,25 +38880,32 @@ export namespace Prisma {
     id?: SortOrder
     purchaseItem_id?: SortOrder
     serial_id?: SortOrder
+    purchasedPrice?: SortOrder
+    purchasedAt?: SortOrder
     PurchasesItems?: PurchasesItemsOrderByWithRelationInput
     ProductSerials?: ProductSerialsOrderByWithRelationInput
   }
 
   export type PurchaseItemSerialsWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    purchaseItem_id_serial_id?: PurchaseItemSerialsPurchaseItem_idSerial_idCompoundUniqueInput
     AND?: PurchaseItemSerialsWhereInput | PurchaseItemSerialsWhereInput[]
     OR?: PurchaseItemSerialsWhereInput[]
     NOT?: PurchaseItemSerialsWhereInput | PurchaseItemSerialsWhereInput[]
     purchaseItem_id?: IntFilter<"PurchaseItemSerials"> | number
     serial_id?: IntFilter<"PurchaseItemSerials"> | number
+    purchasedPrice?: IntFilter<"PurchaseItemSerials"> | number
+    purchasedAt?: DateTimeFilter<"PurchaseItemSerials"> | Date | string
     PurchasesItems?: XOR<PurchasesItemsScalarRelationFilter, PurchasesItemsWhereInput>
     ProductSerials?: XOR<ProductSerialsScalarRelationFilter, ProductSerialsWhereInput>
-  }, "id">
+  }, "id" | "purchaseItem_id_serial_id">
 
   export type PurchaseItemSerialsOrderByWithAggregationInput = {
     id?: SortOrder
     purchaseItem_id?: SortOrder
     serial_id?: SortOrder
+    purchasedPrice?: SortOrder
+    purchasedAt?: SortOrder
     _count?: PurchaseItemSerialsCountOrderByAggregateInput
     _avg?: PurchaseItemSerialsAvgOrderByAggregateInput
     _max?: PurchaseItemSerialsMaxOrderByAggregateInput
@@ -38671,6 +38920,8 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"PurchaseItemSerials"> | number
     purchaseItem_id?: IntWithAggregatesFilter<"PurchaseItemSerials"> | number
     serial_id?: IntWithAggregatesFilter<"PurchaseItemSerials"> | number
+    purchasedPrice?: IntWithAggregatesFilter<"PurchaseItemSerials"> | number
+    purchasedAt?: DateTimeWithAggregatesFilter<"PurchaseItemSerials"> | Date | string
   }
 
   export type PurchasesReturnWhereInput = {
@@ -38679,7 +38930,7 @@ export namespace Prisma {
     NOT?: PurchasesReturnWhereInput | PurchasesReturnWhereInput[]
     id?: IntFilter<"PurchasesReturn"> | number
     returnNo?: StringFilter<"PurchasesReturn"> | string
-    totalPaid?: DecimalFilter<"PurchasesReturn"> | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFilter<"PurchasesReturn"> | number
     note?: StringFilter<"PurchasesReturn"> | string
     purchase_id?: IntFilter<"PurchasesReturn"> | number
     user_id?: IntFilter<"PurchasesReturn"> | number
@@ -38714,7 +38965,7 @@ export namespace Prisma {
     AND?: PurchasesReturnWhereInput | PurchasesReturnWhereInput[]
     OR?: PurchasesReturnWhereInput[]
     NOT?: PurchasesReturnWhereInput | PurchasesReturnWhereInput[]
-    totalPaid?: DecimalFilter<"PurchasesReturn"> | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFilter<"PurchasesReturn"> | number
     note?: StringFilter<"PurchasesReturn"> | string
     purchase_id?: IntFilter<"PurchasesReturn"> | number
     user_id?: IntFilter<"PurchasesReturn"> | number
@@ -38750,7 +39001,7 @@ export namespace Prisma {
     NOT?: PurchasesReturnScalarWhereWithAggregatesInput | PurchasesReturnScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"PurchasesReturn"> | number
     returnNo?: StringWithAggregatesFilter<"PurchasesReturn"> | string
-    totalPaid?: DecimalWithAggregatesFilter<"PurchasesReturn"> | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntWithAggregatesFilter<"PurchasesReturn"> | number
     note?: StringWithAggregatesFilter<"PurchasesReturn"> | string
     purchase_id?: IntWithAggregatesFilter<"PurchasesReturn"> | number
     user_id?: IntWithAggregatesFilter<"PurchasesReturn"> | number
@@ -38765,7 +39016,7 @@ export namespace Prisma {
     NOT?: PurchasesReturnItemsWhereInput | PurchasesReturnItemsWhereInput[]
     id?: IntFilter<"PurchasesReturnItems"> | number
     quantity?: IntFilter<"PurchasesReturnItems"> | number
-    unitPrice?: DecimalFilter<"PurchasesReturnItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFilter<"PurchasesReturnItems"> | number
     products_id?: IntFilter<"PurchasesReturnItems"> | number
     purchaseReturn_id?: IntFilter<"PurchasesReturnItems"> | number
     Products?: XOR<ProductsScalarRelationFilter, ProductsWhereInput>
@@ -38790,7 +39041,7 @@ export namespace Prisma {
     OR?: PurchasesReturnItemsWhereInput[]
     NOT?: PurchasesReturnItemsWhereInput | PurchasesReturnItemsWhereInput[]
     quantity?: IntFilter<"PurchasesReturnItems"> | number
-    unitPrice?: DecimalFilter<"PurchasesReturnItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFilter<"PurchasesReturnItems"> | number
     products_id?: IntFilter<"PurchasesReturnItems"> | number
     purchaseReturn_id?: IntFilter<"PurchasesReturnItems"> | number
     Products?: XOR<ProductsScalarRelationFilter, ProductsWhereInput>
@@ -38817,7 +39068,7 @@ export namespace Prisma {
     NOT?: PurchasesReturnItemsScalarWhereWithAggregatesInput | PurchasesReturnItemsScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"PurchasesReturnItems"> | number
     quantity?: IntWithAggregatesFilter<"PurchasesReturnItems"> | number
-    unitPrice?: DecimalWithAggregatesFilter<"PurchasesReturnItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntWithAggregatesFilter<"PurchasesReturnItems"> | number
     products_id?: IntWithAggregatesFilter<"PurchasesReturnItems"> | number
     purchaseReturn_id?: IntWithAggregatesFilter<"PurchasesReturnItems"> | number
   }
@@ -38829,6 +39080,8 @@ export namespace Prisma {
     id?: IntFilter<"PurchaseReturnItemSerials"> | number
     purchaseReturnItem_id?: IntFilter<"PurchaseReturnItemSerials"> | number
     serial_id?: IntFilter<"PurchaseReturnItemSerials"> | number
+    returnedPrice?: IntFilter<"PurchaseReturnItemSerials"> | number
+    returnedAt?: DateTimeFilter<"PurchaseReturnItemSerials"> | Date | string
     PurchasesReturnItems?: XOR<PurchasesReturnItemsScalarRelationFilter, PurchasesReturnItemsWhereInput>
     ProductSerials?: XOR<ProductSerialsScalarRelationFilter, ProductSerialsWhereInput>
   }
@@ -38837,25 +39090,32 @@ export namespace Prisma {
     id?: SortOrder
     purchaseReturnItem_id?: SortOrder
     serial_id?: SortOrder
+    returnedPrice?: SortOrder
+    returnedAt?: SortOrder
     PurchasesReturnItems?: PurchasesReturnItemsOrderByWithRelationInput
     ProductSerials?: ProductSerialsOrderByWithRelationInput
   }
 
   export type PurchaseReturnItemSerialsWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    purchaseReturnItem_id_serial_id?: PurchaseReturnItemSerialsPurchaseReturnItem_idSerial_idCompoundUniqueInput
     AND?: PurchaseReturnItemSerialsWhereInput | PurchaseReturnItemSerialsWhereInput[]
     OR?: PurchaseReturnItemSerialsWhereInput[]
     NOT?: PurchaseReturnItemSerialsWhereInput | PurchaseReturnItemSerialsWhereInput[]
     purchaseReturnItem_id?: IntFilter<"PurchaseReturnItemSerials"> | number
     serial_id?: IntFilter<"PurchaseReturnItemSerials"> | number
+    returnedPrice?: IntFilter<"PurchaseReturnItemSerials"> | number
+    returnedAt?: DateTimeFilter<"PurchaseReturnItemSerials"> | Date | string
     PurchasesReturnItems?: XOR<PurchasesReturnItemsScalarRelationFilter, PurchasesReturnItemsWhereInput>
     ProductSerials?: XOR<ProductSerialsScalarRelationFilter, ProductSerialsWhereInput>
-  }, "id">
+  }, "id" | "purchaseReturnItem_id_serial_id">
 
   export type PurchaseReturnItemSerialsOrderByWithAggregationInput = {
     id?: SortOrder
     purchaseReturnItem_id?: SortOrder
     serial_id?: SortOrder
+    returnedPrice?: SortOrder
+    returnedAt?: SortOrder
     _count?: PurchaseReturnItemSerialsCountOrderByAggregateInput
     _avg?: PurchaseReturnItemSerialsAvgOrderByAggregateInput
     _max?: PurchaseReturnItemSerialsMaxOrderByAggregateInput
@@ -38870,6 +39130,8 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"PurchaseReturnItemSerials"> | number
     purchaseReturnItem_id?: IntWithAggregatesFilter<"PurchaseReturnItemSerials"> | number
     serial_id?: IntWithAggregatesFilter<"PurchaseReturnItemSerials"> | number
+    returnedPrice?: IntWithAggregatesFilter<"PurchaseReturnItemSerials"> | number
+    returnedAt?: DateTimeWithAggregatesFilter<"PurchaseReturnItemSerials"> | Date | string
   }
 
   export type ServicesWhereInput = {
@@ -38880,7 +39142,7 @@ export namespace Prisma {
     serviceNo?: StringFilter<"Services"> | string
     serviceProductName?: StringFilter<"Services"> | string
     serviceDescription?: StringFilter<"Services"> | string
-    serviceCost?: DecimalFilter<"Services"> | Decimal | DecimalJsLike | number | string
+    serviceCost?: IntFilter<"Services"> | number
     serviceStatus?: StringFilter<"Services"> | string
     customer_id?: IntNullableFilter<"Services"> | number | null
     user_id?: IntNullableFilter<"Services"> | number | null
@@ -38913,7 +39175,7 @@ export namespace Prisma {
     NOT?: ServicesWhereInput | ServicesWhereInput[]
     serviceProductName?: StringFilter<"Services"> | string
     serviceDescription?: StringFilter<"Services"> | string
-    serviceCost?: DecimalFilter<"Services"> | Decimal | DecimalJsLike | number | string
+    serviceCost?: IntFilter<"Services"> | number
     serviceStatus?: StringFilter<"Services"> | string
     customer_id?: IntNullableFilter<"Services"> | number | null
     user_id?: IntNullableFilter<"Services"> | number | null
@@ -38949,7 +39211,7 @@ export namespace Prisma {
     serviceNo?: StringWithAggregatesFilter<"Services"> | string
     serviceProductName?: StringWithAggregatesFilter<"Services"> | string
     serviceDescription?: StringWithAggregatesFilter<"Services"> | string
-    serviceCost?: DecimalWithAggregatesFilter<"Services"> | Decimal | DecimalJsLike | number | string
+    serviceCost?: IntWithAggregatesFilter<"Services"> | number
     serviceStatus?: StringWithAggregatesFilter<"Services"> | string
     customer_id?: IntNullableWithAggregatesFilter<"Services"> | number | null
     user_id?: IntNullableWithAggregatesFilter<"Services"> | number | null
@@ -39375,7 +39637,7 @@ export namespace Prisma {
     address?: string | null
     Purchases?: PurchasesCreateNestedManyWithoutSuppliersInput
     PurchasesReturn?: PurchasesReturnCreateNestedManyWithoutSuppliersInput
-    products?: ProductsCreateNestedManyWithoutSupplierInput
+    productSerials?: ProductSerialsCreateNestedManyWithoutSupplierInput
   }
 
   export type SuppliersUncheckedCreateInput = {
@@ -39387,7 +39649,7 @@ export namespace Prisma {
     address?: string | null
     Purchases?: PurchasesUncheckedCreateNestedManyWithoutSuppliersInput
     PurchasesReturn?: PurchasesReturnUncheckedCreateNestedManyWithoutSuppliersInput
-    products?: ProductsUncheckedCreateNestedManyWithoutSupplierInput
+    productSerials?: ProductSerialsUncheckedCreateNestedManyWithoutSupplierInput
   }
 
   export type SuppliersUpdateInput = {
@@ -39398,7 +39660,7 @@ export namespace Prisma {
     address?: NullableStringFieldUpdateOperationsInput | string | null
     Purchases?: PurchasesUpdateManyWithoutSuppliersNestedInput
     PurchasesReturn?: PurchasesReturnUpdateManyWithoutSuppliersNestedInput
-    products?: ProductsUpdateManyWithoutSupplierNestedInput
+    productSerials?: ProductSerialsUpdateManyWithoutSupplierNestedInput
   }
 
   export type SuppliersUncheckedUpdateInput = {
@@ -39410,7 +39672,7 @@ export namespace Prisma {
     address?: NullableStringFieldUpdateOperationsInput | string | null
     Purchases?: PurchasesUncheckedUpdateManyWithoutSuppliersNestedInput
     PurchasesReturn?: PurchasesReturnUncheckedUpdateManyWithoutSuppliersNestedInput
-    products?: ProductsUncheckedUpdateManyWithoutSupplierNestedInput
+    productSerials?: ProductSerialsUncheckedUpdateManyWithoutSupplierNestedInput
   }
 
   export type SuppliersCreateManyInput = {
@@ -39481,16 +39743,12 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     Categories?: CategoriesCreateNestedOneWithoutProductsInput
-    supplier?: SuppliersCreateNestedOneWithoutProductsInput
     creator?: UsersCreateNestedOneWithoutCreatedProductsInput
     updater?: UsersCreateNestedOneWithoutUpdatedProductsInput
     SalesItems?: SalesItemsCreateNestedManyWithoutProductsInput
@@ -39509,14 +39767,10 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     category_id: number
-    supplier_id?: number | null
     created_by?: number | null
     updated_by?: number | null
     createdAt?: Date | string
@@ -39536,16 +39790,12 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Categories?: CategoriesUpdateOneWithoutProductsNestedInput
-    supplier?: SuppliersUpdateOneWithoutProductsNestedInput
     creator?: UsersUpdateOneWithoutCreatedProductsNestedInput
     updater?: UsersUpdateOneWithoutUpdatedProductsNestedInput
     SalesItems?: SalesItemsUpdateManyWithoutProductsNestedInput
@@ -39564,14 +39814,10 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     category_id?: IntFieldUpdateOperationsInput | number
-    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -39592,14 +39838,10 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     category_id: number
-    supplier_id?: number | null
     created_by?: number | null
     updated_by?: number | null
     createdAt?: Date | string
@@ -39612,11 +39854,8 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -39629,14 +39868,10 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     category_id?: IntFieldUpdateOperationsInput | number
-    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -39647,9 +39882,14 @@ export namespace Prisma {
     serial: string
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
     createdAt?: Date | string
     updatedAt?: Date | string
     Products?: ProductsCreateNestedOneWithoutProductSerialsInput
+    supplier?: SuppliersCreateNestedOneWithoutProductSerialsInput
     SalesItemSerials?: SalesItemSerialsCreateNestedManyWithoutProductSerialsInput
     salesReturnItemSerials?: SalesReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
     purchaseItemSerials?: PurchaseItemSerialsCreateNestedManyWithoutProductSerialsInput
@@ -39665,6 +39905,11 @@ export namespace Prisma {
     product_id: number
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
+    supplier_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
@@ -39680,9 +39925,14 @@ export namespace Prisma {
     serial?: StringFieldUpdateOperationsInput | string
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Products?: ProductsUpdateOneWithoutProductSerialsNestedInput
+    supplier?: SuppliersUpdateOneWithoutProductSerialsNestedInput
     SalesItemSerials?: SalesItemSerialsUpdateManyWithoutProductSerialsNestedInput
     salesReturnItemSerials?: SalesReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
     purchaseItemSerials?: PurchaseItemSerialsUpdateManyWithoutProductSerialsNestedInput
@@ -39698,6 +39948,11 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
@@ -39715,6 +39970,11 @@ export namespace Prisma {
     product_id: number
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
+    supplier_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -39723,6 +39983,10 @@ export namespace Prisma {
     serial?: StringFieldUpdateOperationsInput | string
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -39733,6 +39997,11 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -39740,7 +40009,7 @@ export namespace Prisma {
   export type ExpensesCreateInput = {
     expenseNo: string
     title: string
-    amount: Decimal | DecimalJsLike | number | string
+    amount: number
     date?: Date | string
     description?: string | null
     createdAt?: Date | string
@@ -39752,7 +40021,7 @@ export namespace Prisma {
     id?: number
     expenseNo: string
     title: string
-    amount: Decimal | DecimalJsLike | number | string
+    amount: number
     date?: Date | string
     description?: string | null
     user_id: number
@@ -39763,7 +40032,7 @@ export namespace Prisma {
   export type ExpensesUpdateInput = {
     expenseNo?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: IntFieldUpdateOperationsInput | number
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -39775,7 +40044,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     expenseNo?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: IntFieldUpdateOperationsInput | number
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     user_id?: IntFieldUpdateOperationsInput | number
@@ -39787,7 +40056,7 @@ export namespace Prisma {
     id?: number
     expenseNo: string
     title: string
-    amount: Decimal | DecimalJsLike | number | string
+    amount: number
     date?: Date | string
     description?: string | null
     user_id: number
@@ -39798,7 +40067,7 @@ export namespace Prisma {
   export type ExpensesUpdateManyMutationInput = {
     expenseNo?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: IntFieldUpdateOperationsInput | number
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -39809,7 +40078,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     expenseNo?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: IntFieldUpdateOperationsInput | number
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     user_id?: IntFieldUpdateOperationsInput | number
@@ -39819,11 +40088,13 @@ export namespace Prisma {
 
   export type SalesCreateInput = {
     saleNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totaldiscount?: Decimal | DecimalJsLike | number | string | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount?: number | null
     dueDate?: Date | string | null
     status: string
+    paymentMethod?: string | null
+    note?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Customers?: CustomersCreateNestedOneWithoutSalesInput
@@ -39836,11 +40107,13 @@ export namespace Prisma {
   export type SalesUncheckedCreateInput = {
     id?: number
     saleNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totaldiscount?: Decimal | DecimalJsLike | number | string | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount?: number | null
     dueDate?: Date | string | null
     status: string
+    paymentMethod?: string | null
+    note?: string | null
     customer_id?: number | null
     user_id: number
     createdAt?: Date | string
@@ -39852,11 +40125,13 @@ export namespace Prisma {
 
   export type SalesUpdateInput = {
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Customers?: CustomersUpdateOneWithoutSalesNestedInput
@@ -39869,11 +40144,13 @@ export namespace Prisma {
   export type SalesUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     user_id?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -39886,11 +40163,13 @@ export namespace Prisma {
   export type SalesCreateManyInput = {
     id?: number
     saleNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totaldiscount?: Decimal | DecimalJsLike | number | string | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount?: number | null
     dueDate?: Date | string | null
     status: string
+    paymentMethod?: string | null
+    note?: string | null
     customer_id?: number | null
     user_id: number
     createdAt?: Date | string
@@ -39899,11 +40178,13 @@ export namespace Prisma {
 
   export type SalesUpdateManyMutationInput = {
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -39911,11 +40192,13 @@ export namespace Prisma {
   export type SalesUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     user_id?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -39924,8 +40207,8 @@ export namespace Prisma {
 
   export type SalesItemsCreateInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    discount?: Decimal | DecimalJsLike | number | string | null
+    unitPrice: number
+    discount?: number | null
     Sales?: SalesCreateNestedOneWithoutSalesItemsInput
     Products?: ProductsCreateNestedOneWithoutSalesItemsInput
     salesItemSerials?: SalesItemSerialsCreateNestedManyWithoutSalesItemsInput
@@ -39934,8 +40217,8 @@ export namespace Prisma {
   export type SalesItemsUncheckedCreateInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    discount?: Decimal | DecimalJsLike | number | string | null
+    unitPrice: number
+    discount?: number | null
     sales_id: number
     product_id: number
     salesItemSerials?: SalesItemSerialsUncheckedCreateNestedManyWithoutSalesItemsInput
@@ -39943,8 +40226,8 @@ export namespace Prisma {
 
   export type SalesItemsUpdateInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    discount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    discount?: NullableIntFieldUpdateOperationsInput | number | null
     Sales?: SalesUpdateOneWithoutSalesItemsNestedInput
     Products?: ProductsUpdateOneWithoutSalesItemsNestedInput
     salesItemSerials?: SalesItemSerialsUpdateManyWithoutSalesItemsNestedInput
@@ -39953,8 +40236,8 @@ export namespace Prisma {
   export type SalesItemsUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    discount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    discount?: NullableIntFieldUpdateOperationsInput | number | null
     sales_id?: IntFieldUpdateOperationsInput | number
     product_id?: IntFieldUpdateOperationsInput | number
     salesItemSerials?: SalesItemSerialsUncheckedUpdateManyWithoutSalesItemsNestedInput
@@ -39963,28 +40246,30 @@ export namespace Prisma {
   export type SalesItemsCreateManyInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    discount?: Decimal | DecimalJsLike | number | string | null
+    unitPrice: number
+    discount?: number | null
     sales_id: number
     product_id: number
   }
 
   export type SalesItemsUpdateManyMutationInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    discount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    discount?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type SalesItemsUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    discount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    discount?: NullableIntFieldUpdateOperationsInput | number | null
     sales_id?: IntFieldUpdateOperationsInput | number
     product_id?: IntFieldUpdateOperationsInput | number
   }
 
   export type SalesItemSerialsCreateInput = {
+    soldPrice: number
+    soldAt?: Date | string
     SalesItems: SalesItemsCreateNestedOneWithoutSalesItemSerialsInput
     ProductSerials: ProductSerialsCreateNestedOneWithoutSalesItemSerialsInput
   }
@@ -39993,9 +40278,13 @@ export namespace Prisma {
     id?: number
     salesItem_id: number
     serial_id: number
+    soldPrice: number
+    soldAt?: Date | string
   }
 
   export type SalesItemSerialsUpdateInput = {
+    soldPrice?: IntFieldUpdateOperationsInput | number
+    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesItems?: SalesItemsUpdateOneRequiredWithoutSalesItemSerialsNestedInput
     ProductSerials?: ProductSerialsUpdateOneRequiredWithoutSalesItemSerialsNestedInput
   }
@@ -40004,27 +40293,34 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     salesItem_id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    soldPrice?: IntFieldUpdateOperationsInput | number
+    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SalesItemSerialsCreateManyInput = {
     id?: number
     salesItem_id: number
     serial_id: number
+    soldPrice: number
+    soldAt?: Date | string
   }
 
   export type SalesItemSerialsUpdateManyMutationInput = {
-
+    soldPrice?: IntFieldUpdateOperationsInput | number
+    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SalesItemSerialsUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     salesItem_id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    soldPrice?: IntFieldUpdateOperationsInput | number
+    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SalesReturnCreateInput = {
     returnNo: string
-    total_payback: Decimal | DecimalJsLike | number | string
+    total_payback: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -40037,7 +40333,7 @@ export namespace Prisma {
   export type SalesReturnUncheckedCreateInput = {
     id?: number
     returnNo: string
-    total_payback: Decimal | DecimalJsLike | number | string
+    total_payback: number
     note: string
     sales_id: number
     user_id: number
@@ -40049,7 +40345,7 @@ export namespace Prisma {
 
   export type SalesReturnUpdateInput = {
     returnNo?: StringFieldUpdateOperationsInput | string
-    total_payback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -40062,7 +40358,7 @@ export namespace Prisma {
   export type SalesReturnUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    total_payback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
@@ -40075,7 +40371,7 @@ export namespace Prisma {
   export type SalesReturnCreateManyInput = {
     id?: number
     returnNo: string
-    total_payback: Decimal | DecimalJsLike | number | string
+    total_payback: number
     note: string
     sales_id: number
     user_id: number
@@ -40086,7 +40382,7 @@ export namespace Prisma {
 
   export type SalesReturnUpdateManyMutationInput = {
     returnNo?: StringFieldUpdateOperationsInput | string
-    total_payback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -40095,7 +40391,7 @@ export namespace Prisma {
   export type SalesReturnUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    total_payback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
@@ -40106,7 +40402,7 @@ export namespace Prisma {
 
   export type SalesReturnItemsCreateInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     Products?: ProductsCreateNestedOneWithoutSalesReturnItemsInput
     SalesReturn?: SalesReturnCreateNestedOneWithoutSalesReturnItemsInput
     productSerials?: ProductSerialsCreateNestedOneWithoutSalesReturnItemsInput
@@ -40116,7 +40412,7 @@ export namespace Prisma {
   export type SalesReturnItemsUncheckedCreateInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     product_id: number
     salesReturn_id: number
     productSerialsId?: number | null
@@ -40125,7 +40421,7 @@ export namespace Prisma {
 
   export type SalesReturnItemsUpdateInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     Products?: ProductsUpdateOneWithoutSalesReturnItemsNestedInput
     SalesReturn?: SalesReturnUpdateOneWithoutSalesReturnItemsNestedInput
     productSerials?: ProductSerialsUpdateOneWithoutSalesReturnItemsNestedInput
@@ -40135,7 +40431,7 @@ export namespace Prisma {
   export type SalesReturnItemsUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     product_id?: IntFieldUpdateOperationsInput | number
     salesReturn_id?: IntFieldUpdateOperationsInput | number
     productSerialsId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -40145,7 +40441,7 @@ export namespace Prisma {
   export type SalesReturnItemsCreateManyInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     product_id: number
     salesReturn_id: number
     productSerialsId?: number | null
@@ -40153,19 +40449,21 @@ export namespace Prisma {
 
   export type SalesReturnItemsUpdateManyMutationInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
   }
 
   export type SalesReturnItemsUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     product_id?: IntFieldUpdateOperationsInput | number
     salesReturn_id?: IntFieldUpdateOperationsInput | number
     productSerialsId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type SalesReturnItemSerialsCreateInput = {
+    returnedPrice: number
+    returnedAt?: Date | string
     SalesReturnItems: SalesReturnItemsCreateNestedOneWithoutSalesReturnItemSerialsInput
     ProductSerials: ProductSerialsCreateNestedOneWithoutSalesReturnItemSerialsInput
   }
@@ -40174,9 +40472,13 @@ export namespace Prisma {
     id?: number
     salesReturnItem_id: number
     serial_id: number
+    returnedPrice: number
+    returnedAt?: Date | string
   }
 
   export type SalesReturnItemSerialsUpdateInput = {
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesReturnItems?: SalesReturnItemsUpdateOneRequiredWithoutSalesReturnItemSerialsNestedInput
     ProductSerials?: ProductSerialsUpdateOneRequiredWithoutSalesReturnItemSerialsNestedInput
   }
@@ -40185,28 +40487,35 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     salesReturnItem_id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SalesReturnItemSerialsCreateManyInput = {
     id?: number
     salesReturnItem_id: number
     serial_id: number
+    returnedPrice: number
+    returnedAt?: Date | string
   }
 
   export type SalesReturnItemSerialsUpdateManyMutationInput = {
-
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SalesReturnItemSerialsUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     salesReturnItem_id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ExchangesCreateInput = {
     exchangeNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totalPayback: Decimal | DecimalJsLike | number | string
+    totalPaid: number
+    totalPayback: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -40219,8 +40528,8 @@ export namespace Prisma {
   export type ExchangesUncheckedCreateInput = {
     id?: number
     exchangeNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totalPayback: Decimal | DecimalJsLike | number | string
+    totalPaid: number
+    totalPayback: number
     note: string
     sales_id: number
     user_id: number
@@ -40232,8 +40541,8 @@ export namespace Prisma {
 
   export type ExchangesUpdateInput = {
     exchangeNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -40246,8 +40555,8 @@ export namespace Prisma {
   export type ExchangesUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     exchangeNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
@@ -40260,8 +40569,8 @@ export namespace Prisma {
   export type ExchangesCreateManyInput = {
     id?: number
     exchangeNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totalPayback: Decimal | DecimalJsLike | number | string
+    totalPaid: number
+    totalPayback: number
     note: string
     sales_id: number
     user_id: number
@@ -40272,8 +40581,8 @@ export namespace Prisma {
 
   export type ExchangesUpdateManyMutationInput = {
     exchangeNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -40282,8 +40591,8 @@ export namespace Prisma {
   export type ExchangesUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     exchangeNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
@@ -40294,7 +40603,7 @@ export namespace Prisma {
 
   export type ExchangesItemsCreateInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -40307,7 +40616,7 @@ export namespace Prisma {
   export type ExchangesItemsUncheckedCreateInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     note: string
     oldProduct_id: number
     newProduct_id: number
@@ -40319,7 +40628,7 @@ export namespace Prisma {
 
   export type ExchangesItemsUpdateInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -40332,7 +40641,7 @@ export namespace Prisma {
   export type ExchangesItemsUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     oldProduct_id?: IntFieldUpdateOperationsInput | number
     newProduct_id?: IntFieldUpdateOperationsInput | number
@@ -40345,7 +40654,7 @@ export namespace Prisma {
   export type ExchangesItemsCreateManyInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     note: string
     oldProduct_id: number
     newProduct_id: number
@@ -40356,7 +40665,7 @@ export namespace Prisma {
 
   export type ExchangesItemsUpdateManyMutationInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -40365,7 +40674,7 @@ export namespace Prisma {
   export type ExchangesItemsUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     oldProduct_id?: IntFieldUpdateOperationsInput | number
     newProduct_id?: IntFieldUpdateOperationsInput | number
@@ -40375,6 +40684,8 @@ export namespace Prisma {
   }
 
   export type ExchangeItemSerialsCreateInput = {
+    exchangePrice: number
+    exchangedAt?: Date | string
     ExchangesItems: ExchangesItemsCreateNestedOneWithoutExchangeItemSerialsInput
     OldProductSerials: ProductSerialsCreateNestedOneWithoutExchangeItemSerialsOldInput
     NewProductSerials: ProductSerialsCreateNestedOneWithoutExchangeItemSerialsNewInput
@@ -40385,9 +40696,13 @@ export namespace Prisma {
     exchangeItem_id: number
     serial_id_old: number
     serial_id_new: number
+    exchangePrice: number
+    exchangedAt?: Date | string
   }
 
   export type ExchangeItemSerialsUpdateInput = {
+    exchangePrice?: IntFieldUpdateOperationsInput | number
+    exchangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ExchangesItems?: ExchangesItemsUpdateOneRequiredWithoutExchangeItemSerialsNestedInput
     OldProductSerials?: ProductSerialsUpdateOneRequiredWithoutExchangeItemSerialsOldNestedInput
     NewProductSerials?: ProductSerialsUpdateOneRequiredWithoutExchangeItemSerialsNewNestedInput
@@ -40398,6 +40713,8 @@ export namespace Prisma {
     exchangeItem_id?: IntFieldUpdateOperationsInput | number
     serial_id_old?: IntFieldUpdateOperationsInput | number
     serial_id_new?: IntFieldUpdateOperationsInput | number
+    exchangePrice?: IntFieldUpdateOperationsInput | number
+    exchangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ExchangeItemSerialsCreateManyInput = {
@@ -40405,10 +40722,13 @@ export namespace Prisma {
     exchangeItem_id: number
     serial_id_old: number
     serial_id_new: number
+    exchangePrice: number
+    exchangedAt?: Date | string
   }
 
   export type ExchangeItemSerialsUpdateManyMutationInput = {
-
+    exchangePrice?: IntFieldUpdateOperationsInput | number
+    exchangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ExchangeItemSerialsUncheckedUpdateManyInput = {
@@ -40416,12 +40736,14 @@ export namespace Prisma {
     exchangeItem_id?: IntFieldUpdateOperationsInput | number
     serial_id_old?: IntFieldUpdateOperationsInput | number
     serial_id_new?: IntFieldUpdateOperationsInput | number
+    exchangePrice?: IntFieldUpdateOperationsInput | number
+    exchangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PurchasesCreateInput = {
     purchaseNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalAmount: number
+    totalPaid: number
     dueDate: Date | string
     note?: string | null
     createdAt?: Date | string
@@ -40435,8 +40757,8 @@ export namespace Prisma {
   export type PurchasesUncheckedCreateInput = {
     id?: number
     purchaseNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalAmount: number
+    totalPaid: number
     dueDate: Date | string
     note?: string | null
     supplier_id: number
@@ -40449,8 +40771,8 @@ export namespace Prisma {
 
   export type PurchasesUpdateInput = {
     purchaseNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -40464,8 +40786,8 @@ export namespace Prisma {
   export type PurchasesUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     purchaseNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     supplier_id?: IntFieldUpdateOperationsInput | number
@@ -40479,8 +40801,8 @@ export namespace Prisma {
   export type PurchasesCreateManyInput = {
     id?: number
     purchaseNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalAmount: number
+    totalPaid: number
     dueDate: Date | string
     note?: string | null
     supplier_id: number
@@ -40491,8 +40813,8 @@ export namespace Prisma {
 
   export type PurchasesUpdateManyMutationInput = {
     purchaseNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -40502,8 +40824,8 @@ export namespace Prisma {
   export type PurchasesUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     purchaseNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     supplier_id?: IntFieldUpdateOperationsInput | number
@@ -40514,7 +40836,7 @@ export namespace Prisma {
 
   export type PurchasesItemsCreateInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     Purchases: PurchasesCreateNestedOneWithoutPurchasesItemsInput
     Products: ProductsCreateNestedOneWithoutPurchasesItemsInput
     purchaseItemSerials?: PurchaseItemSerialsCreateNestedManyWithoutPurchasesItemsInput
@@ -40523,7 +40845,7 @@ export namespace Prisma {
   export type PurchasesItemsUncheckedCreateInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     purchase_id: number
     product_id: number
     purchaseItemSerials?: PurchaseItemSerialsUncheckedCreateNestedManyWithoutPurchasesItemsInput
@@ -40531,7 +40853,7 @@ export namespace Prisma {
 
   export type PurchasesItemsUpdateInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     Purchases?: PurchasesUpdateOneRequiredWithoutPurchasesItemsNestedInput
     Products?: ProductsUpdateOneRequiredWithoutPurchasesItemsNestedInput
     purchaseItemSerials?: PurchaseItemSerialsUpdateManyWithoutPurchasesItemsNestedInput
@@ -40540,7 +40862,7 @@ export namespace Prisma {
   export type PurchasesItemsUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     purchase_id?: IntFieldUpdateOperationsInput | number
     product_id?: IntFieldUpdateOperationsInput | number
     purchaseItemSerials?: PurchaseItemSerialsUncheckedUpdateManyWithoutPurchasesItemsNestedInput
@@ -40549,25 +40871,27 @@ export namespace Prisma {
   export type PurchasesItemsCreateManyInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     purchase_id: number
     product_id: number
   }
 
   export type PurchasesItemsUpdateManyMutationInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
   }
 
   export type PurchasesItemsUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     purchase_id?: IntFieldUpdateOperationsInput | number
     product_id?: IntFieldUpdateOperationsInput | number
   }
 
   export type PurchaseItemSerialsCreateInput = {
+    purchasedPrice: number
+    purchasedAt?: Date | string
     PurchasesItems: PurchasesItemsCreateNestedOneWithoutPurchaseItemSerialsInput
     ProductSerials: ProductSerialsCreateNestedOneWithoutPurchaseItemSerialsInput
   }
@@ -40576,9 +40900,13 @@ export namespace Prisma {
     id?: number
     purchaseItem_id: number
     serial_id: number
+    purchasedPrice: number
+    purchasedAt?: Date | string
   }
 
   export type PurchaseItemSerialsUpdateInput = {
+    purchasedPrice?: IntFieldUpdateOperationsInput | number
+    purchasedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     PurchasesItems?: PurchasesItemsUpdateOneRequiredWithoutPurchaseItemSerialsNestedInput
     ProductSerials?: ProductSerialsUpdateOneRequiredWithoutPurchaseItemSerialsNestedInput
   }
@@ -40587,27 +40915,34 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     purchaseItem_id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    purchasedPrice?: IntFieldUpdateOperationsInput | number
+    purchasedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PurchaseItemSerialsCreateManyInput = {
     id?: number
     purchaseItem_id: number
     serial_id: number
+    purchasedPrice: number
+    purchasedAt?: Date | string
   }
 
   export type PurchaseItemSerialsUpdateManyMutationInput = {
-
+    purchasedPrice?: IntFieldUpdateOperationsInput | number
+    purchasedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PurchaseItemSerialsUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     purchaseItem_id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    purchasedPrice?: IntFieldUpdateOperationsInput | number
+    purchasedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PurchasesReturnCreateInput = {
     returnNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalPaid: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -40620,7 +40955,7 @@ export namespace Prisma {
   export type PurchasesReturnUncheckedCreateInput = {
     id?: number
     returnNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalPaid: number
     note: string
     purchase_id: number
     user_id: number
@@ -40632,7 +40967,7 @@ export namespace Prisma {
 
   export type PurchasesReturnUpdateInput = {
     returnNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -40645,7 +40980,7 @@ export namespace Prisma {
   export type PurchasesReturnUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     purchase_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
@@ -40658,7 +40993,7 @@ export namespace Prisma {
   export type PurchasesReturnCreateManyInput = {
     id?: number
     returnNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalPaid: number
     note: string
     purchase_id: number
     user_id: number
@@ -40669,7 +41004,7 @@ export namespace Prisma {
 
   export type PurchasesReturnUpdateManyMutationInput = {
     returnNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -40678,7 +41013,7 @@ export namespace Prisma {
   export type PurchasesReturnUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     purchase_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
@@ -40689,7 +41024,7 @@ export namespace Prisma {
 
   export type PurchasesReturnItemsCreateInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     Products: ProductsCreateNestedOneWithoutPurchasesReturnItemsInput
     PurchasesReturn: PurchasesReturnCreateNestedOneWithoutPurchasesReturnItemsInput
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsCreateNestedManyWithoutPurchasesReturnItemsInput
@@ -40698,7 +41033,7 @@ export namespace Prisma {
   export type PurchasesReturnItemsUncheckedCreateInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     products_id: number
     purchaseReturn_id: number
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedCreateNestedManyWithoutPurchasesReturnItemsInput
@@ -40706,7 +41041,7 @@ export namespace Prisma {
 
   export type PurchasesReturnItemsUpdateInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     Products?: ProductsUpdateOneRequiredWithoutPurchasesReturnItemsNestedInput
     PurchasesReturn?: PurchasesReturnUpdateOneRequiredWithoutPurchasesReturnItemsNestedInput
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUpdateManyWithoutPurchasesReturnItemsNestedInput
@@ -40715,7 +41050,7 @@ export namespace Prisma {
   export type PurchasesReturnItemsUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     products_id?: IntFieldUpdateOperationsInput | number
     purchaseReturn_id?: IntFieldUpdateOperationsInput | number
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedUpdateManyWithoutPurchasesReturnItemsNestedInput
@@ -40724,25 +41059,27 @@ export namespace Prisma {
   export type PurchasesReturnItemsCreateManyInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     products_id: number
     purchaseReturn_id: number
   }
 
   export type PurchasesReturnItemsUpdateManyMutationInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
   }
 
   export type PurchasesReturnItemsUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     products_id?: IntFieldUpdateOperationsInput | number
     purchaseReturn_id?: IntFieldUpdateOperationsInput | number
   }
 
   export type PurchaseReturnItemSerialsCreateInput = {
+    returnedPrice: number
+    returnedAt?: Date | string
     PurchasesReturnItems: PurchasesReturnItemsCreateNestedOneWithoutPurchaseReturnItemSerialsInput
     ProductSerials: ProductSerialsCreateNestedOneWithoutPurchaseReturnItemSerialsInput
   }
@@ -40751,9 +41088,13 @@ export namespace Prisma {
     id?: number
     purchaseReturnItem_id: number
     serial_id: number
+    returnedPrice: number
+    returnedAt?: Date | string
   }
 
   export type PurchaseReturnItemSerialsUpdateInput = {
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     PurchasesReturnItems?: PurchasesReturnItemsUpdateOneRequiredWithoutPurchaseReturnItemSerialsNestedInput
     ProductSerials?: ProductSerialsUpdateOneRequiredWithoutPurchaseReturnItemSerialsNestedInput
   }
@@ -40762,29 +41103,36 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     purchaseReturnItem_id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PurchaseReturnItemSerialsCreateManyInput = {
     id?: number
     purchaseReturnItem_id: number
     serial_id: number
+    returnedPrice: number
+    returnedAt?: Date | string
   }
 
   export type PurchaseReturnItemSerialsUpdateManyMutationInput = {
-
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PurchaseReturnItemSerialsUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     purchaseReturnItem_id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ServicesCreateInput = {
     serviceNo: string
     serviceProductName: string
     serviceDescription: string
-    serviceCost: Decimal | DecimalJsLike | number | string
+    serviceCost: number
     serviceStatus: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -40797,7 +41145,7 @@ export namespace Prisma {
     serviceNo: string
     serviceProductName: string
     serviceDescription: string
-    serviceCost: Decimal | DecimalJsLike | number | string
+    serviceCost: number
     serviceStatus: string
     customer_id?: number | null
     user_id?: number | null
@@ -40809,7 +41157,7 @@ export namespace Prisma {
     serviceNo?: StringFieldUpdateOperationsInput | string
     serviceProductName?: StringFieldUpdateOperationsInput | string
     serviceDescription?: StringFieldUpdateOperationsInput | string
-    serviceCost?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCost?: IntFieldUpdateOperationsInput | number
     serviceStatus?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -40822,7 +41170,7 @@ export namespace Prisma {
     serviceNo?: StringFieldUpdateOperationsInput | string
     serviceProductName?: StringFieldUpdateOperationsInput | string
     serviceDescription?: StringFieldUpdateOperationsInput | string
-    serviceCost?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCost?: IntFieldUpdateOperationsInput | number
     serviceStatus?: StringFieldUpdateOperationsInput | string
     customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     user_id?: NullableIntFieldUpdateOperationsInput | number | null
@@ -40835,7 +41183,7 @@ export namespace Prisma {
     serviceNo: string
     serviceProductName: string
     serviceDescription: string
-    serviceCost: Decimal | DecimalJsLike | number | string
+    serviceCost: number
     serviceStatus: string
     customer_id?: number | null
     user_id?: number | null
@@ -40847,7 +41195,7 @@ export namespace Prisma {
     serviceNo?: StringFieldUpdateOperationsInput | string
     serviceProductName?: StringFieldUpdateOperationsInput | string
     serviceDescription?: StringFieldUpdateOperationsInput | string
-    serviceCost?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCost?: IntFieldUpdateOperationsInput | number
     serviceStatus?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -40858,7 +41206,7 @@ export namespace Prisma {
     serviceNo?: StringFieldUpdateOperationsInput | string
     serviceProductName?: StringFieldUpdateOperationsInput | string
     serviceDescription?: StringFieldUpdateOperationsInput | string
-    serviceCost?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCost?: IntFieldUpdateOperationsInput | number
     serviceStatus?: StringFieldUpdateOperationsInput | string
     customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     user_id?: NullableIntFieldUpdateOperationsInput | number | null
@@ -41413,6 +41761,16 @@ export namespace Prisma {
     id?: SortOrder
   }
 
+  export type ProductSerialsListRelationFilter = {
+    every?: ProductSerialsWhereInput
+    some?: ProductSerialsWhereInput
+    none?: ProductSerialsWhereInput
+  }
+
+  export type ProductSerialsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type SuppliersCountOrderByAggregateInput = {
     id?: SortOrder
     suppId?: SortOrder
@@ -41471,31 +41829,6 @@ export namespace Prisma {
     id?: SortOrder
   }
 
-  export type DecimalFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
-  }
-
-  export type EnumProductTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.ProductType | EnumProductTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumProductTypeFilter<$PrismaModel> | $Enums.ProductType
-  }
-
-  export type EnumProductStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.ProductStatus | EnumProductStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumProductStatusFilter<$PrismaModel> | $Enums.ProductStatus
-  }
-
   export type IntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -41507,14 +41840,16 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type EnumProductStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductStatus | EnumProductStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductStatusFilter<$PrismaModel> | $Enums.ProductStatus
+  }
+
   export type CategoriesNullableScalarRelationFilter = {
     is?: CategoriesWhereInput | null
     isNot?: CategoriesWhereInput | null
-  }
-
-  export type SuppliersNullableScalarRelationFilter = {
-    is?: SuppliersWhereInput | null
-    isNot?: SuppliersWhereInput | null
   }
 
   export type UsersNullableScalarRelationFilter = {
@@ -41552,12 +41887,6 @@ export namespace Prisma {
     none?: PurchasesReturnItemsWhereInput
   }
 
-  export type ProductSerialsListRelationFilter = {
-    every?: ProductSerialsWhereInput
-    some?: ProductSerialsWhereInput
-    none?: ProductSerialsWhereInput
-  }
-
   export type SalesItemsOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -41578,10 +41907,6 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type ProductSerialsOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
   export type ProductsCountOrderByAggregateInput = {
     id?: SortOrder
     productCode?: SortOrder
@@ -41589,14 +41914,10 @@ export namespace Prisma {
     specification?: SortOrder
     description?: SortOrder
     quantity?: SortOrder
-    purchasePrice?: SortOrder
-    wholesalePrice?: SortOrder
     retailPrice?: SortOrder
     useIndividualSerials?: SortOrder
-    productType?: SortOrder
     status?: SortOrder
     category_id?: SortOrder
-    supplier_id?: SortOrder
     created_by?: SortOrder
     updated_by?: SortOrder
     createdAt?: SortOrder
@@ -41606,11 +41927,8 @@ export namespace Prisma {
   export type ProductsAvgOrderByAggregateInput = {
     id?: SortOrder
     quantity?: SortOrder
-    purchasePrice?: SortOrder
-    wholesalePrice?: SortOrder
     retailPrice?: SortOrder
     category_id?: SortOrder
-    supplier_id?: SortOrder
     created_by?: SortOrder
     updated_by?: SortOrder
   }
@@ -41622,14 +41940,10 @@ export namespace Prisma {
     specification?: SortOrder
     description?: SortOrder
     quantity?: SortOrder
-    purchasePrice?: SortOrder
-    wholesalePrice?: SortOrder
     retailPrice?: SortOrder
     useIndividualSerials?: SortOrder
-    productType?: SortOrder
     status?: SortOrder
     category_id?: SortOrder
-    supplier_id?: SortOrder
     created_by?: SortOrder
     updated_by?: SortOrder
     createdAt?: SortOrder
@@ -41643,14 +41957,10 @@ export namespace Prisma {
     specification?: SortOrder
     description?: SortOrder
     quantity?: SortOrder
-    purchasePrice?: SortOrder
-    wholesalePrice?: SortOrder
     retailPrice?: SortOrder
     useIndividualSerials?: SortOrder
-    productType?: SortOrder
     status?: SortOrder
     category_id?: SortOrder
-    supplier_id?: SortOrder
     created_by?: SortOrder
     updated_by?: SortOrder
     createdAt?: SortOrder
@@ -41660,49 +41970,10 @@ export namespace Prisma {
   export type ProductsSumOrderByAggregateInput = {
     id?: SortOrder
     quantity?: SortOrder
-    purchasePrice?: SortOrder
-    wholesalePrice?: SortOrder
     retailPrice?: SortOrder
     category_id?: SortOrder
-    supplier_id?: SortOrder
     created_by?: SortOrder
     updated_by?: SortOrder
-  }
-
-  export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedDecimalFilter<$PrismaModel>
-    _sum?: NestedDecimalFilter<$PrismaModel>
-    _min?: NestedDecimalFilter<$PrismaModel>
-    _max?: NestedDecimalFilter<$PrismaModel>
-  }
-
-  export type EnumProductTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.ProductType | EnumProductTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumProductTypeWithAggregatesFilter<$PrismaModel> | $Enums.ProductType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumProductTypeFilter<$PrismaModel>
-    _max?: NestedEnumProductTypeFilter<$PrismaModel>
-  }
-
-  export type EnumProductStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.ProductStatus | EnumProductStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumProductStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProductStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumProductStatusFilter<$PrismaModel>
-    _max?: NestedEnumProductStatusFilter<$PrismaModel>
   }
 
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -41721,6 +41992,16 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
+  export type EnumProductStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductStatus | EnumProductStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProductStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProductStatusFilter<$PrismaModel>
+    _max?: NestedEnumProductStatusFilter<$PrismaModel>
+  }
+
   export type EnumSerialStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.SerialStatus | EnumSerialStatusFieldRefInput<$PrismaModel>
     in?: $Enums.SerialStatus[] | ListEnumSerialStatusFieldRefInput<$PrismaModel>
@@ -41735,9 +42016,21 @@ export namespace Prisma {
     not?: NestedEnumWarrantyFilter<$PrismaModel> | $Enums.Warranty
   }
 
+  export type EnumProductTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductType | EnumProductTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductTypeFilter<$PrismaModel> | $Enums.ProductType
+  }
+
   export type ProductsNullableScalarRelationFilter = {
     is?: ProductsWhereInput | null
     isNot?: ProductsWhereInput | null
+  }
+
+  export type SuppliersNullableScalarRelationFilter = {
+    is?: SuppliersWhereInput | null
+    isNot?: SuppliersWhereInput | null
   }
 
   export type SalesItemSerialsListRelationFilter = {
@@ -41796,6 +42089,11 @@ export namespace Prisma {
     product_id?: SortOrder
     status?: SortOrder
     warranty?: SortOrder
+    purchasePrice?: SortOrder
+    wholesalePrice?: SortOrder
+    retailPrice?: SortOrder
+    productType?: SortOrder
+    supplier_id?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -41803,6 +42101,10 @@ export namespace Prisma {
   export type ProductSerialsAvgOrderByAggregateInput = {
     id?: SortOrder
     product_id?: SortOrder
+    purchasePrice?: SortOrder
+    wholesalePrice?: SortOrder
+    retailPrice?: SortOrder
+    supplier_id?: SortOrder
   }
 
   export type ProductSerialsMaxOrderByAggregateInput = {
@@ -41811,6 +42113,11 @@ export namespace Prisma {
     product_id?: SortOrder
     status?: SortOrder
     warranty?: SortOrder
+    purchasePrice?: SortOrder
+    wholesalePrice?: SortOrder
+    retailPrice?: SortOrder
+    productType?: SortOrder
+    supplier_id?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -41821,6 +42128,11 @@ export namespace Prisma {
     product_id?: SortOrder
     status?: SortOrder
     warranty?: SortOrder
+    purchasePrice?: SortOrder
+    wholesalePrice?: SortOrder
+    retailPrice?: SortOrder
+    productType?: SortOrder
+    supplier_id?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -41828,6 +42140,10 @@ export namespace Prisma {
   export type ProductSerialsSumOrderByAggregateInput = {
     id?: SortOrder
     product_id?: SortOrder
+    purchasePrice?: SortOrder
+    wholesalePrice?: SortOrder
+    retailPrice?: SortOrder
+    supplier_id?: SortOrder
   }
 
   export type EnumSerialStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -41848,6 +42164,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumWarrantyFilter<$PrismaModel>
     _max?: NestedEnumWarrantyFilter<$PrismaModel>
+  }
+
+  export type EnumProductTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductType | EnumProductTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductTypeWithAggregatesFilter<$PrismaModel> | $Enums.ProductType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProductTypeFilter<$PrismaModel>
+    _max?: NestedEnumProductTypeFilter<$PrismaModel>
   }
 
   export type ExpensesCountOrderByAggregateInput = {
@@ -41898,17 +42224,6 @@ export namespace Prisma {
     user_id?: SortOrder
   }
 
-  export type DecimalNullableFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-  }
-
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -41933,6 +42248,8 @@ export namespace Prisma {
     totaldiscount?: SortOrder
     dueDate?: SortOrder
     status?: SortOrder
+    paymentMethod?: SortOrder
+    note?: SortOrder
     customer_id?: SortOrder
     user_id?: SortOrder
     createdAt?: SortOrder
@@ -41956,6 +42273,8 @@ export namespace Prisma {
     totaldiscount?: SortOrder
     dueDate?: SortOrder
     status?: SortOrder
+    paymentMethod?: SortOrder
+    note?: SortOrder
     customer_id?: SortOrder
     user_id?: SortOrder
     createdAt?: SortOrder
@@ -41970,6 +42289,8 @@ export namespace Prisma {
     totaldiscount?: SortOrder
     dueDate?: SortOrder
     status?: SortOrder
+    paymentMethod?: SortOrder
+    note?: SortOrder
     customer_id?: SortOrder
     user_id?: SortOrder
     createdAt?: SortOrder
@@ -41983,22 +42304,6 @@ export namespace Prisma {
     totaldiscount?: SortOrder
     customer_id?: SortOrder
     user_id?: SortOrder
-  }
-
-  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedDecimalNullableFilter<$PrismaModel>
-    _sum?: NestedDecimalNullableFilter<$PrismaModel>
-    _min?: NestedDecimalNullableFilter<$PrismaModel>
-    _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -42075,34 +42380,47 @@ export namespace Prisma {
     isNot?: ProductSerialsWhereInput
   }
 
+  export type SalesItemSerialsSalesItem_idSerial_idCompoundUniqueInput = {
+    salesItem_id: number
+    serial_id: number
+  }
+
   export type SalesItemSerialsCountOrderByAggregateInput = {
     id?: SortOrder
     salesItem_id?: SortOrder
     serial_id?: SortOrder
+    soldPrice?: SortOrder
+    soldAt?: SortOrder
   }
 
   export type SalesItemSerialsAvgOrderByAggregateInput = {
     id?: SortOrder
     salesItem_id?: SortOrder
     serial_id?: SortOrder
+    soldPrice?: SortOrder
   }
 
   export type SalesItemSerialsMaxOrderByAggregateInput = {
     id?: SortOrder
     salesItem_id?: SortOrder
     serial_id?: SortOrder
+    soldPrice?: SortOrder
+    soldAt?: SortOrder
   }
 
   export type SalesItemSerialsMinOrderByAggregateInput = {
     id?: SortOrder
     salesItem_id?: SortOrder
     serial_id?: SortOrder
+    soldPrice?: SortOrder
+    soldAt?: SortOrder
   }
 
   export type SalesItemSerialsSumOrderByAggregateInput = {
     id?: SortOrder
     salesItem_id?: SortOrder
     serial_id?: SortOrder
+    soldPrice?: SortOrder
   }
 
   export type SalesScalarRelationFilter = {
@@ -42227,34 +42545,47 @@ export namespace Prisma {
     isNot?: SalesReturnItemsWhereInput
   }
 
+  export type SalesReturnItemSerialsSalesReturnItem_idSerial_idCompoundUniqueInput = {
+    salesReturnItem_id: number
+    serial_id: number
+  }
+
   export type SalesReturnItemSerialsCountOrderByAggregateInput = {
     id?: SortOrder
     salesReturnItem_id?: SortOrder
     serial_id?: SortOrder
+    returnedPrice?: SortOrder
+    returnedAt?: SortOrder
   }
 
   export type SalesReturnItemSerialsAvgOrderByAggregateInput = {
     id?: SortOrder
     salesReturnItem_id?: SortOrder
     serial_id?: SortOrder
+    returnedPrice?: SortOrder
   }
 
   export type SalesReturnItemSerialsMaxOrderByAggregateInput = {
     id?: SortOrder
     salesReturnItem_id?: SortOrder
     serial_id?: SortOrder
+    returnedPrice?: SortOrder
+    returnedAt?: SortOrder
   }
 
   export type SalesReturnItemSerialsMinOrderByAggregateInput = {
     id?: SortOrder
     salesReturnItem_id?: SortOrder
     serial_id?: SortOrder
+    returnedPrice?: SortOrder
+    returnedAt?: SortOrder
   }
 
   export type SalesReturnItemSerialsSumOrderByAggregateInput = {
     id?: SortOrder
     salesReturnItem_id?: SortOrder
     serial_id?: SortOrder
+    returnedPrice?: SortOrder
   }
 
   export type ExchangesCountOrderByAggregateInput = {
@@ -42378,11 +42709,19 @@ export namespace Prisma {
     isNot?: ExchangesItemsWhereInput
   }
 
+  export type ExchangeItemSerialsExchangeItem_idSerial_id_oldSerial_id_newCompoundUniqueInput = {
+    exchangeItem_id: number
+    serial_id_old: number
+    serial_id_new: number
+  }
+
   export type ExchangeItemSerialsCountOrderByAggregateInput = {
     id?: SortOrder
     exchangeItem_id?: SortOrder
     serial_id_old?: SortOrder
     serial_id_new?: SortOrder
+    exchangePrice?: SortOrder
+    exchangedAt?: SortOrder
   }
 
   export type ExchangeItemSerialsAvgOrderByAggregateInput = {
@@ -42390,6 +42729,7 @@ export namespace Prisma {
     exchangeItem_id?: SortOrder
     serial_id_old?: SortOrder
     serial_id_new?: SortOrder
+    exchangePrice?: SortOrder
   }
 
   export type ExchangeItemSerialsMaxOrderByAggregateInput = {
@@ -42397,6 +42737,8 @@ export namespace Prisma {
     exchangeItem_id?: SortOrder
     serial_id_old?: SortOrder
     serial_id_new?: SortOrder
+    exchangePrice?: SortOrder
+    exchangedAt?: SortOrder
   }
 
   export type ExchangeItemSerialsMinOrderByAggregateInput = {
@@ -42404,6 +42746,8 @@ export namespace Prisma {
     exchangeItem_id?: SortOrder
     serial_id_old?: SortOrder
     serial_id_new?: SortOrder
+    exchangePrice?: SortOrder
+    exchangedAt?: SortOrder
   }
 
   export type ExchangeItemSerialsSumOrderByAggregateInput = {
@@ -42411,6 +42755,7 @@ export namespace Prisma {
     exchangeItem_id?: SortOrder
     serial_id_old?: SortOrder
     serial_id_new?: SortOrder
+    exchangePrice?: SortOrder
   }
 
   export type SuppliersScalarRelationFilter = {
@@ -42528,34 +42873,47 @@ export namespace Prisma {
     isNot?: PurchasesItemsWhereInput
   }
 
+  export type PurchaseItemSerialsPurchaseItem_idSerial_idCompoundUniqueInput = {
+    purchaseItem_id: number
+    serial_id: number
+  }
+
   export type PurchaseItemSerialsCountOrderByAggregateInput = {
     id?: SortOrder
     purchaseItem_id?: SortOrder
     serial_id?: SortOrder
+    purchasedPrice?: SortOrder
+    purchasedAt?: SortOrder
   }
 
   export type PurchaseItemSerialsAvgOrderByAggregateInput = {
     id?: SortOrder
     purchaseItem_id?: SortOrder
     serial_id?: SortOrder
+    purchasedPrice?: SortOrder
   }
 
   export type PurchaseItemSerialsMaxOrderByAggregateInput = {
     id?: SortOrder
     purchaseItem_id?: SortOrder
     serial_id?: SortOrder
+    purchasedPrice?: SortOrder
+    purchasedAt?: SortOrder
   }
 
   export type PurchaseItemSerialsMinOrderByAggregateInput = {
     id?: SortOrder
     purchaseItem_id?: SortOrder
     serial_id?: SortOrder
+    purchasedPrice?: SortOrder
+    purchasedAt?: SortOrder
   }
 
   export type PurchaseItemSerialsSumOrderByAggregateInput = {
     id?: SortOrder
     purchaseItem_id?: SortOrder
     serial_id?: SortOrder
+    purchasedPrice?: SortOrder
   }
 
   export type PurchasesReturnCountOrderByAggregateInput = {
@@ -42660,34 +43018,47 @@ export namespace Prisma {
     isNot?: PurchasesReturnItemsWhereInput
   }
 
+  export type PurchaseReturnItemSerialsPurchaseReturnItem_idSerial_idCompoundUniqueInput = {
+    purchaseReturnItem_id: number
+    serial_id: number
+  }
+
   export type PurchaseReturnItemSerialsCountOrderByAggregateInput = {
     id?: SortOrder
     purchaseReturnItem_id?: SortOrder
     serial_id?: SortOrder
+    returnedPrice?: SortOrder
+    returnedAt?: SortOrder
   }
 
   export type PurchaseReturnItemSerialsAvgOrderByAggregateInput = {
     id?: SortOrder
     purchaseReturnItem_id?: SortOrder
     serial_id?: SortOrder
+    returnedPrice?: SortOrder
   }
 
   export type PurchaseReturnItemSerialsMaxOrderByAggregateInput = {
     id?: SortOrder
     purchaseReturnItem_id?: SortOrder
     serial_id?: SortOrder
+    returnedPrice?: SortOrder
+    returnedAt?: SortOrder
   }
 
   export type PurchaseReturnItemSerialsMinOrderByAggregateInput = {
     id?: SortOrder
     purchaseReturnItem_id?: SortOrder
     serial_id?: SortOrder
+    returnedPrice?: SortOrder
+    returnedAt?: SortOrder
   }
 
   export type PurchaseReturnItemSerialsSumOrderByAggregateInput = {
     id?: SortOrder
     purchaseReturnItem_id?: SortOrder
     serial_id?: SortOrder
+    returnedPrice?: SortOrder
   }
 
   export type ServicesCountOrderByAggregateInput = {
@@ -43557,11 +43928,11 @@ export namespace Prisma {
     connect?: PurchasesReturnWhereUniqueInput | PurchasesReturnWhereUniqueInput[]
   }
 
-  export type ProductsCreateNestedManyWithoutSupplierInput = {
-    create?: XOR<ProductsCreateWithoutSupplierInput, ProductsUncheckedCreateWithoutSupplierInput> | ProductsCreateWithoutSupplierInput[] | ProductsUncheckedCreateWithoutSupplierInput[]
-    connectOrCreate?: ProductsCreateOrConnectWithoutSupplierInput | ProductsCreateOrConnectWithoutSupplierInput[]
-    createMany?: ProductsCreateManySupplierInputEnvelope
-    connect?: ProductsWhereUniqueInput | ProductsWhereUniqueInput[]
+  export type ProductSerialsCreateNestedManyWithoutSupplierInput = {
+    create?: XOR<ProductSerialsCreateWithoutSupplierInput, ProductSerialsUncheckedCreateWithoutSupplierInput> | ProductSerialsCreateWithoutSupplierInput[] | ProductSerialsUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: ProductSerialsCreateOrConnectWithoutSupplierInput | ProductSerialsCreateOrConnectWithoutSupplierInput[]
+    createMany?: ProductSerialsCreateManySupplierInputEnvelope
+    connect?: ProductSerialsWhereUniqueInput | ProductSerialsWhereUniqueInput[]
   }
 
   export type PurchasesUncheckedCreateNestedManyWithoutSuppliersInput = {
@@ -43578,11 +43949,11 @@ export namespace Prisma {
     connect?: PurchasesReturnWhereUniqueInput | PurchasesReturnWhereUniqueInput[]
   }
 
-  export type ProductsUncheckedCreateNestedManyWithoutSupplierInput = {
-    create?: XOR<ProductsCreateWithoutSupplierInput, ProductsUncheckedCreateWithoutSupplierInput> | ProductsCreateWithoutSupplierInput[] | ProductsUncheckedCreateWithoutSupplierInput[]
-    connectOrCreate?: ProductsCreateOrConnectWithoutSupplierInput | ProductsCreateOrConnectWithoutSupplierInput[]
-    createMany?: ProductsCreateManySupplierInputEnvelope
-    connect?: ProductsWhereUniqueInput | ProductsWhereUniqueInput[]
+  export type ProductSerialsUncheckedCreateNestedManyWithoutSupplierInput = {
+    create?: XOR<ProductSerialsCreateWithoutSupplierInput, ProductSerialsUncheckedCreateWithoutSupplierInput> | ProductSerialsCreateWithoutSupplierInput[] | ProductSerialsUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: ProductSerialsCreateOrConnectWithoutSupplierInput | ProductSerialsCreateOrConnectWithoutSupplierInput[]
+    createMany?: ProductSerialsCreateManySupplierInputEnvelope
+    connect?: ProductSerialsWhereUniqueInput | ProductSerialsWhereUniqueInput[]
   }
 
   export type PurchasesUpdateManyWithoutSuppliersNestedInput = {
@@ -43613,18 +43984,18 @@ export namespace Prisma {
     deleteMany?: PurchasesReturnScalarWhereInput | PurchasesReturnScalarWhereInput[]
   }
 
-  export type ProductsUpdateManyWithoutSupplierNestedInput = {
-    create?: XOR<ProductsCreateWithoutSupplierInput, ProductsUncheckedCreateWithoutSupplierInput> | ProductsCreateWithoutSupplierInput[] | ProductsUncheckedCreateWithoutSupplierInput[]
-    connectOrCreate?: ProductsCreateOrConnectWithoutSupplierInput | ProductsCreateOrConnectWithoutSupplierInput[]
-    upsert?: ProductsUpsertWithWhereUniqueWithoutSupplierInput | ProductsUpsertWithWhereUniqueWithoutSupplierInput[]
-    createMany?: ProductsCreateManySupplierInputEnvelope
-    set?: ProductsWhereUniqueInput | ProductsWhereUniqueInput[]
-    disconnect?: ProductsWhereUniqueInput | ProductsWhereUniqueInput[]
-    delete?: ProductsWhereUniqueInput | ProductsWhereUniqueInput[]
-    connect?: ProductsWhereUniqueInput | ProductsWhereUniqueInput[]
-    update?: ProductsUpdateWithWhereUniqueWithoutSupplierInput | ProductsUpdateWithWhereUniqueWithoutSupplierInput[]
-    updateMany?: ProductsUpdateManyWithWhereWithoutSupplierInput | ProductsUpdateManyWithWhereWithoutSupplierInput[]
-    deleteMany?: ProductsScalarWhereInput | ProductsScalarWhereInput[]
+  export type ProductSerialsUpdateManyWithoutSupplierNestedInput = {
+    create?: XOR<ProductSerialsCreateWithoutSupplierInput, ProductSerialsUncheckedCreateWithoutSupplierInput> | ProductSerialsCreateWithoutSupplierInput[] | ProductSerialsUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: ProductSerialsCreateOrConnectWithoutSupplierInput | ProductSerialsCreateOrConnectWithoutSupplierInput[]
+    upsert?: ProductSerialsUpsertWithWhereUniqueWithoutSupplierInput | ProductSerialsUpsertWithWhereUniqueWithoutSupplierInput[]
+    createMany?: ProductSerialsCreateManySupplierInputEnvelope
+    set?: ProductSerialsWhereUniqueInput | ProductSerialsWhereUniqueInput[]
+    disconnect?: ProductSerialsWhereUniqueInput | ProductSerialsWhereUniqueInput[]
+    delete?: ProductSerialsWhereUniqueInput | ProductSerialsWhereUniqueInput[]
+    connect?: ProductSerialsWhereUniqueInput | ProductSerialsWhereUniqueInput[]
+    update?: ProductSerialsUpdateWithWhereUniqueWithoutSupplierInput | ProductSerialsUpdateWithWhereUniqueWithoutSupplierInput[]
+    updateMany?: ProductSerialsUpdateManyWithWhereWithoutSupplierInput | ProductSerialsUpdateManyWithWhereWithoutSupplierInput[]
+    deleteMany?: ProductSerialsScalarWhereInput | ProductSerialsScalarWhereInput[]
   }
 
   export type PurchasesUncheckedUpdateManyWithoutSuppliersNestedInput = {
@@ -43655,18 +44026,18 @@ export namespace Prisma {
     deleteMany?: PurchasesReturnScalarWhereInput | PurchasesReturnScalarWhereInput[]
   }
 
-  export type ProductsUncheckedUpdateManyWithoutSupplierNestedInput = {
-    create?: XOR<ProductsCreateWithoutSupplierInput, ProductsUncheckedCreateWithoutSupplierInput> | ProductsCreateWithoutSupplierInput[] | ProductsUncheckedCreateWithoutSupplierInput[]
-    connectOrCreate?: ProductsCreateOrConnectWithoutSupplierInput | ProductsCreateOrConnectWithoutSupplierInput[]
-    upsert?: ProductsUpsertWithWhereUniqueWithoutSupplierInput | ProductsUpsertWithWhereUniqueWithoutSupplierInput[]
-    createMany?: ProductsCreateManySupplierInputEnvelope
-    set?: ProductsWhereUniqueInput | ProductsWhereUniqueInput[]
-    disconnect?: ProductsWhereUniqueInput | ProductsWhereUniqueInput[]
-    delete?: ProductsWhereUniqueInput | ProductsWhereUniqueInput[]
-    connect?: ProductsWhereUniqueInput | ProductsWhereUniqueInput[]
-    update?: ProductsUpdateWithWhereUniqueWithoutSupplierInput | ProductsUpdateWithWhereUniqueWithoutSupplierInput[]
-    updateMany?: ProductsUpdateManyWithWhereWithoutSupplierInput | ProductsUpdateManyWithWhereWithoutSupplierInput[]
-    deleteMany?: ProductsScalarWhereInput | ProductsScalarWhereInput[]
+  export type ProductSerialsUncheckedUpdateManyWithoutSupplierNestedInput = {
+    create?: XOR<ProductSerialsCreateWithoutSupplierInput, ProductSerialsUncheckedCreateWithoutSupplierInput> | ProductSerialsCreateWithoutSupplierInput[] | ProductSerialsUncheckedCreateWithoutSupplierInput[]
+    connectOrCreate?: ProductSerialsCreateOrConnectWithoutSupplierInput | ProductSerialsCreateOrConnectWithoutSupplierInput[]
+    upsert?: ProductSerialsUpsertWithWhereUniqueWithoutSupplierInput | ProductSerialsUpsertWithWhereUniqueWithoutSupplierInput[]
+    createMany?: ProductSerialsCreateManySupplierInputEnvelope
+    set?: ProductSerialsWhereUniqueInput | ProductSerialsWhereUniqueInput[]
+    disconnect?: ProductSerialsWhereUniqueInput | ProductSerialsWhereUniqueInput[]
+    delete?: ProductSerialsWhereUniqueInput | ProductSerialsWhereUniqueInput[]
+    connect?: ProductSerialsWhereUniqueInput | ProductSerialsWhereUniqueInput[]
+    update?: ProductSerialsUpdateWithWhereUniqueWithoutSupplierInput | ProductSerialsUpdateWithWhereUniqueWithoutSupplierInput[]
+    updateMany?: ProductSerialsUpdateManyWithWhereWithoutSupplierInput | ProductSerialsUpdateManyWithWhereWithoutSupplierInput[]
+    deleteMany?: ProductSerialsScalarWhereInput | ProductSerialsScalarWhereInput[]
   }
 
   export type ProductsCreateNestedManyWithoutCategoriesInput = {
@@ -43715,12 +44086,6 @@ export namespace Prisma {
     create?: XOR<CategoriesCreateWithoutProductsInput, CategoriesUncheckedCreateWithoutProductsInput>
     connectOrCreate?: CategoriesCreateOrConnectWithoutProductsInput
     connect?: CategoriesWhereUniqueInput
-  }
-
-  export type SuppliersCreateNestedOneWithoutProductsInput = {
-    create?: XOR<SuppliersCreateWithoutProductsInput, SuppliersUncheckedCreateWithoutProductsInput>
-    connectOrCreate?: SuppliersCreateOrConnectWithoutProductsInput
-    connect?: SuppliersWhereUniqueInput
   }
 
   export type UsersCreateNestedOneWithoutCreatedProductsInput = {
@@ -43833,16 +44198,12 @@ export namespace Prisma {
     connect?: ProductSerialsWhereUniqueInput | ProductSerialsWhereUniqueInput[]
   }
 
-  export type DecimalFieldUpdateOperationsInput = {
-    set?: Decimal | DecimalJsLike | number | string
-    increment?: Decimal | DecimalJsLike | number | string
-    decrement?: Decimal | DecimalJsLike | number | string
-    multiply?: Decimal | DecimalJsLike | number | string
-    divide?: Decimal | DecimalJsLike | number | string
-  }
-
-  export type EnumProductTypeFieldUpdateOperationsInput = {
-    set?: $Enums.ProductType
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type EnumProductStatusFieldUpdateOperationsInput = {
@@ -43857,16 +44218,6 @@ export namespace Prisma {
     delete?: CategoriesWhereInput | boolean
     connect?: CategoriesWhereUniqueInput
     update?: XOR<XOR<CategoriesUpdateToOneWithWhereWithoutProductsInput, CategoriesUpdateWithoutProductsInput>, CategoriesUncheckedUpdateWithoutProductsInput>
-  }
-
-  export type SuppliersUpdateOneWithoutProductsNestedInput = {
-    create?: XOR<SuppliersCreateWithoutProductsInput, SuppliersUncheckedCreateWithoutProductsInput>
-    connectOrCreate?: SuppliersCreateOrConnectWithoutProductsInput
-    upsert?: SuppliersUpsertWithoutProductsInput
-    disconnect?: SuppliersWhereInput | boolean
-    delete?: SuppliersWhereInput | boolean
-    connect?: SuppliersWhereUniqueInput
-    update?: XOR<XOR<SuppliersUpdateToOneWithWhereWithoutProductsInput, SuppliersUpdateWithoutProductsInput>, SuppliersUncheckedUpdateWithoutProductsInput>
   }
 
   export type UsersUpdateOneWithoutCreatedProductsNestedInput = {
@@ -43987,14 +44338,6 @@ export namespace Prisma {
     deleteMany?: ProductSerialsScalarWhereInput | ProductSerialsScalarWhereInput[]
   }
 
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
   export type SalesItemsUncheckedUpdateManyWithoutProductsNestedInput = {
     create?: XOR<SalesItemsCreateWithoutProductsInput, SalesItemsUncheckedCreateWithoutProductsInput> | SalesItemsCreateWithoutProductsInput[] | SalesItemsUncheckedCreateWithoutProductsInput[]
     connectOrCreate?: SalesItemsCreateOrConnectWithoutProductsInput | SalesItemsCreateOrConnectWithoutProductsInput[]
@@ -44097,6 +44440,12 @@ export namespace Prisma {
     create?: XOR<ProductsCreateWithoutProductSerialsInput, ProductsUncheckedCreateWithoutProductSerialsInput>
     connectOrCreate?: ProductsCreateOrConnectWithoutProductSerialsInput
     connect?: ProductsWhereUniqueInput
+  }
+
+  export type SuppliersCreateNestedOneWithoutProductSerialsInput = {
+    create?: XOR<SuppliersCreateWithoutProductSerialsInput, SuppliersUncheckedCreateWithoutProductSerialsInput>
+    connectOrCreate?: SuppliersCreateOrConnectWithoutProductSerialsInput
+    connect?: SuppliersWhereUniqueInput
   }
 
   export type SalesItemSerialsCreateNestedManyWithoutProductSerialsInput = {
@@ -44205,6 +44554,10 @@ export namespace Prisma {
     set?: $Enums.Warranty
   }
 
+  export type EnumProductTypeFieldUpdateOperationsInput = {
+    set?: $Enums.ProductType
+  }
+
   export type ProductsUpdateOneWithoutProductSerialsNestedInput = {
     create?: XOR<ProductsCreateWithoutProductSerialsInput, ProductsUncheckedCreateWithoutProductSerialsInput>
     connectOrCreate?: ProductsCreateOrConnectWithoutProductSerialsInput
@@ -44213,6 +44566,16 @@ export namespace Prisma {
     delete?: ProductsWhereInput | boolean
     connect?: ProductsWhereUniqueInput
     update?: XOR<XOR<ProductsUpdateToOneWithWhereWithoutProductSerialsInput, ProductsUpdateWithoutProductSerialsInput>, ProductsUncheckedUpdateWithoutProductSerialsInput>
+  }
+
+  export type SuppliersUpdateOneWithoutProductSerialsNestedInput = {
+    create?: XOR<SuppliersCreateWithoutProductSerialsInput, SuppliersUncheckedCreateWithoutProductSerialsInput>
+    connectOrCreate?: SuppliersCreateOrConnectWithoutProductSerialsInput
+    upsert?: SuppliersUpsertWithoutProductSerialsInput
+    disconnect?: SuppliersWhereInput | boolean
+    delete?: SuppliersWhereInput | boolean
+    connect?: SuppliersWhereUniqueInput
+    update?: XOR<XOR<SuppliersUpdateToOneWithWhereWithoutProductSerialsInput, SuppliersUpdateWithoutProductSerialsInput>, SuppliersUncheckedUpdateWithoutProductSerialsInput>
   }
 
   export type SalesItemSerialsUpdateManyWithoutProductSerialsNestedInput = {
@@ -44477,14 +44840,6 @@ export namespace Prisma {
     connectOrCreate?: ExchangesCreateOrConnectWithoutSalesInput | ExchangesCreateOrConnectWithoutSalesInput[]
     createMany?: ExchangesCreateManySalesInputEnvelope
     connect?: ExchangesWhereUniqueInput | ExchangesWhereUniqueInput[]
-  }
-
-  export type NullableDecimalFieldUpdateOperationsInput = {
-    set?: Decimal | DecimalJsLike | number | string | null
-    increment?: Decimal | DecimalJsLike | number | string
-    decrement?: Decimal | DecimalJsLike | number | string
-    multiply?: Decimal | DecimalJsLike | number | string
-    divide?: Decimal | DecimalJsLike | number | string
   }
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
@@ -45734,65 +46089,11 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
-  export type NestedDecimalFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
-  }
-
-  export type NestedEnumProductTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.ProductType | EnumProductTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumProductTypeFilter<$PrismaModel> | $Enums.ProductType
-  }
-
   export type NestedEnumProductStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.ProductStatus | EnumProductStatusFieldRefInput<$PrismaModel>
     in?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumProductStatusFilter<$PrismaModel> | $Enums.ProductStatus
-  }
-
-  export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedDecimalFilter<$PrismaModel>
-    _sum?: NestedDecimalFilter<$PrismaModel>
-    _min?: NestedDecimalFilter<$PrismaModel>
-    _max?: NestedDecimalFilter<$PrismaModel>
-  }
-
-  export type NestedEnumProductTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.ProductType | EnumProductTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumProductTypeWithAggregatesFilter<$PrismaModel> | $Enums.ProductType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumProductTypeFilter<$PrismaModel>
-    _max?: NestedEnumProductTypeFilter<$PrismaModel>
-  }
-
-  export type NestedEnumProductStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.ProductStatus | EnumProductStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumProductStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProductStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumProductStatusFilter<$PrismaModel>
-    _max?: NestedEnumProductStatusFilter<$PrismaModel>
   }
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -45822,6 +46123,16 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedEnumProductStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductStatus | EnumProductStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductStatus[] | ListEnumProductStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProductStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProductStatusFilter<$PrismaModel>
+    _max?: NestedEnumProductStatusFilter<$PrismaModel>
+  }
+
   export type NestedEnumSerialStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.SerialStatus | EnumSerialStatusFieldRefInput<$PrismaModel>
     in?: $Enums.SerialStatus[] | ListEnumSerialStatusFieldRefInput<$PrismaModel>
@@ -45834,6 +46145,13 @@ export namespace Prisma {
     in?: $Enums.Warranty[] | ListEnumWarrantyFieldRefInput<$PrismaModel>
     notIn?: $Enums.Warranty[] | ListEnumWarrantyFieldRefInput<$PrismaModel>
     not?: NestedEnumWarrantyFilter<$PrismaModel> | $Enums.Warranty
+  }
+
+  export type NestedEnumProductTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductType | EnumProductTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductTypeFilter<$PrismaModel> | $Enums.ProductType
   }
 
   export type NestedEnumSerialStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -45856,15 +46174,14 @@ export namespace Prisma {
     _max?: NestedEnumWarrantyFilter<$PrismaModel>
   }
 
-  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  export type NestedEnumProductTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProductType | EnumProductTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProductType[] | ListEnumProductTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumProductTypeWithAggregatesFilter<$PrismaModel> | $Enums.ProductType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProductTypeFilter<$PrismaModel>
+    _max?: NestedEnumProductTypeFilter<$PrismaModel>
   }
 
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
@@ -45876,22 +46193,6 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedDecimalNullableFilter<$PrismaModel>
-    _sum?: NestedDecimalNullableFilter<$PrismaModel>
-    _min?: NestedDecimalNullableFilter<$PrismaModel>
-    _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -46323,11 +46624,13 @@ export namespace Prisma {
 
   export type SalesCreateWithoutUsersInput = {
     saleNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totaldiscount?: Decimal | DecimalJsLike | number | string | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount?: number | null
     dueDate?: Date | string | null
     status: string
+    paymentMethod?: string | null
+    note?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Customers?: CustomersCreateNestedOneWithoutSalesInput
@@ -46339,11 +46642,13 @@ export namespace Prisma {
   export type SalesUncheckedCreateWithoutUsersInput = {
     id?: number
     saleNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totaldiscount?: Decimal | DecimalJsLike | number | string | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount?: number | null
     dueDate?: Date | string | null
     status: string
+    paymentMethod?: string | null
+    note?: string | null
     customer_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -46364,7 +46669,7 @@ export namespace Prisma {
 
   export type SalesReturnCreateWithoutUsersInput = {
     returnNo: string
-    total_payback: Decimal | DecimalJsLike | number | string
+    total_payback: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -46376,7 +46681,7 @@ export namespace Prisma {
   export type SalesReturnUncheckedCreateWithoutUsersInput = {
     id?: number
     returnNo: string
-    total_payback: Decimal | DecimalJsLike | number | string
+    total_payback: number
     note: string
     sales_id: number
     customer_id: number
@@ -46397,8 +46702,8 @@ export namespace Prisma {
 
   export type ExchangesCreateWithoutUsersInput = {
     exchangeNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totalPayback: Decimal | DecimalJsLike | number | string
+    totalPaid: number
+    totalPayback: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -46410,8 +46715,8 @@ export namespace Prisma {
   export type ExchangesUncheckedCreateWithoutUsersInput = {
     id?: number
     exchangeNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totalPayback: Decimal | DecimalJsLike | number | string
+    totalPaid: number
+    totalPayback: number
     note: string
     sales_id: number
     customer_id: number
@@ -46432,8 +46737,8 @@ export namespace Prisma {
 
   export type PurchasesCreateWithoutUsersInput = {
     purchaseNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalAmount: number
+    totalPaid: number
     dueDate: Date | string
     note?: string | null
     createdAt?: Date | string
@@ -46446,8 +46751,8 @@ export namespace Prisma {
   export type PurchasesUncheckedCreateWithoutUsersInput = {
     id?: number
     purchaseNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalAmount: number
+    totalPaid: number
     dueDate: Date | string
     note?: string | null
     supplier_id: number
@@ -46469,7 +46774,7 @@ export namespace Prisma {
 
   export type PurchasesReturnCreateWithoutUsersInput = {
     returnNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalPaid: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -46481,7 +46786,7 @@ export namespace Prisma {
   export type PurchasesReturnUncheckedCreateWithoutUsersInput = {
     id?: number
     returnNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalPaid: number
     note: string
     purchase_id: number
     supplier_id: number
@@ -46504,7 +46809,7 @@ export namespace Prisma {
     serviceNo: string
     serviceProductName: string
     serviceDescription: string
-    serviceCost: Decimal | DecimalJsLike | number | string
+    serviceCost: number
     serviceStatus: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -46516,7 +46821,7 @@ export namespace Prisma {
     serviceNo: string
     serviceProductName: string
     serviceDescription: string
-    serviceCost: Decimal | DecimalJsLike | number | string
+    serviceCost: number
     serviceStatus: string
     customer_id?: number | null
     createdAt?: Date | string
@@ -46539,16 +46844,12 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     Categories?: CategoriesCreateNestedOneWithoutProductsInput
-    supplier?: SuppliersCreateNestedOneWithoutProductsInput
     updater?: UsersCreateNestedOneWithoutUpdatedProductsInput
     SalesItems?: SalesItemsCreateNestedManyWithoutProductsInput
     SalesReturnItems?: SalesReturnItemsCreateNestedManyWithoutProductsInput
@@ -46566,14 +46867,10 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     category_id: number
-    supplier_id?: number | null
     updated_by?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -46602,16 +46899,12 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     Categories?: CategoriesCreateNestedOneWithoutProductsInput
-    supplier?: SuppliersCreateNestedOneWithoutProductsInput
     creator?: UsersCreateNestedOneWithoutCreatedProductsInput
     SalesItems?: SalesItemsCreateNestedManyWithoutProductsInput
     SalesReturnItems?: SalesReturnItemsCreateNestedManyWithoutProductsInput
@@ -46629,14 +46922,10 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     category_id: number
-    supplier_id?: number | null
     created_by?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -46662,7 +46951,7 @@ export namespace Prisma {
   export type ExpensesCreateWithoutUsersInput = {
     expenseNo: string
     title: string
-    amount: Decimal | DecimalJsLike | number | string
+    amount: number
     date?: Date | string
     description?: string | null
     createdAt?: Date | string
@@ -46673,7 +46962,7 @@ export namespace Prisma {
     id?: number
     expenseNo: string
     title: string
-    amount: Decimal | DecimalJsLike | number | string
+    amount: number
     date?: Date | string
     description?: string | null
     createdAt?: Date | string
@@ -46760,11 +47049,13 @@ export namespace Prisma {
     NOT?: SalesScalarWhereInput | SalesScalarWhereInput[]
     id?: IntFilter<"Sales"> | number
     saleNo?: StringFilter<"Sales"> | string
-    totalAmount?: DecimalFilter<"Sales"> | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFilter<"Sales"> | Decimal | DecimalJsLike | number | string
-    totaldiscount?: DecimalNullableFilter<"Sales"> | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFilter<"Sales"> | number
+    totalPaid?: IntFilter<"Sales"> | number
+    totaldiscount?: IntNullableFilter<"Sales"> | number | null
     dueDate?: DateTimeNullableFilter<"Sales"> | Date | string | null
     status?: StringFilter<"Sales"> | string
+    paymentMethod?: StringNullableFilter<"Sales"> | string | null
+    note?: StringNullableFilter<"Sales"> | string | null
     customer_id?: IntNullableFilter<"Sales"> | number | null
     user_id?: IntFilter<"Sales"> | number
     createdAt?: DateTimeFilter<"Sales"> | Date | string
@@ -46793,7 +47084,7 @@ export namespace Prisma {
     NOT?: SalesReturnScalarWhereInput | SalesReturnScalarWhereInput[]
     id?: IntFilter<"SalesReturn"> | number
     returnNo?: StringFilter<"SalesReturn"> | string
-    total_payback?: DecimalFilter<"SalesReturn"> | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFilter<"SalesReturn"> | number
     note?: StringFilter<"SalesReturn"> | string
     sales_id?: IntFilter<"SalesReturn"> | number
     user_id?: IntFilter<"SalesReturn"> | number
@@ -46824,8 +47115,8 @@ export namespace Prisma {
     NOT?: ExchangesScalarWhereInput | ExchangesScalarWhereInput[]
     id?: IntFilter<"Exchanges"> | number
     exchangeNo?: StringFilter<"Exchanges"> | string
-    totalPaid?: DecimalFilter<"Exchanges"> | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFilter<"Exchanges"> | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFilter<"Exchanges"> | number
+    totalPayback?: IntFilter<"Exchanges"> | number
     note?: StringFilter<"Exchanges"> | string
     sales_id?: IntFilter<"Exchanges"> | number
     user_id?: IntFilter<"Exchanges"> | number
@@ -46856,8 +47147,8 @@ export namespace Prisma {
     NOT?: PurchasesScalarWhereInput | PurchasesScalarWhereInput[]
     id?: IntFilter<"Purchases"> | number
     purchaseNo?: StringFilter<"Purchases"> | string
-    totalAmount?: DecimalFilter<"Purchases"> | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFilter<"Purchases"> | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFilter<"Purchases"> | number
+    totalPaid?: IntFilter<"Purchases"> | number
     dueDate?: DateTimeFilter<"Purchases"> | Date | string
     note?: StringNullableFilter<"Purchases"> | string | null
     supplier_id?: IntFilter<"Purchases"> | number
@@ -46888,7 +47179,7 @@ export namespace Prisma {
     NOT?: PurchasesReturnScalarWhereInput | PurchasesReturnScalarWhereInput[]
     id?: IntFilter<"PurchasesReturn"> | number
     returnNo?: StringFilter<"PurchasesReturn"> | string
-    totalPaid?: DecimalFilter<"PurchasesReturn"> | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFilter<"PurchasesReturn"> | number
     note?: StringFilter<"PurchasesReturn"> | string
     purchase_id?: IntFilter<"PurchasesReturn"> | number
     user_id?: IntFilter<"PurchasesReturn"> | number
@@ -46921,7 +47212,7 @@ export namespace Prisma {
     serviceNo?: StringFilter<"Services"> | string
     serviceProductName?: StringFilter<"Services"> | string
     serviceDescription?: StringFilter<"Services"> | string
-    serviceCost?: DecimalFilter<"Services"> | Decimal | DecimalJsLike | number | string
+    serviceCost?: IntFilter<"Services"> | number
     serviceStatus?: StringFilter<"Services"> | string
     customer_id?: IntNullableFilter<"Services"> | number | null
     user_id?: IntNullableFilter<"Services"> | number | null
@@ -46955,14 +47246,10 @@ export namespace Prisma {
     specification?: StringNullableFilter<"Products"> | string | null
     description?: StringNullableFilter<"Products"> | string | null
     quantity?: IntFilter<"Products"> | number
-    purchasePrice?: DecimalFilter<"Products"> | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFilter<"Products"> | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFilter<"Products"> | Decimal | DecimalJsLike | number | string
+    retailPrice?: IntNullableFilter<"Products"> | number | null
     useIndividualSerials?: BoolFilter<"Products"> | boolean
-    productType?: EnumProductTypeFilter<"Products"> | $Enums.ProductType
     status?: EnumProductStatusFilter<"Products"> | $Enums.ProductStatus
     category_id?: IntFilter<"Products"> | number
-    supplier_id?: IntNullableFilter<"Products"> | number | null
     created_by?: IntNullableFilter<"Products"> | number | null
     updated_by?: IntNullableFilter<"Products"> | number | null
     createdAt?: DateTimeFilter<"Products"> | Date | string
@@ -47008,7 +47295,7 @@ export namespace Prisma {
     id?: IntFilter<"Expenses"> | number
     expenseNo?: StringFilter<"Expenses"> | string
     title?: StringFilter<"Expenses"> | string
-    amount?: DecimalFilter<"Expenses"> | Decimal | DecimalJsLike | number | string
+    amount?: IntFilter<"Expenses"> | number
     date?: DateTimeFilter<"Expenses"> | Date | string
     description?: StringNullableFilter<"Expenses"> | string | null
     user_id?: IntFilter<"Expenses"> | number
@@ -47018,11 +47305,13 @@ export namespace Prisma {
 
   export type SalesCreateWithoutCustomersInput = {
     saleNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totaldiscount?: Decimal | DecimalJsLike | number | string | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount?: number | null
     dueDate?: Date | string | null
     status: string
+    paymentMethod?: string | null
+    note?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Users?: UsersCreateNestedOneWithoutSalesInput
@@ -47034,11 +47323,13 @@ export namespace Prisma {
   export type SalesUncheckedCreateWithoutCustomersInput = {
     id?: number
     saleNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totaldiscount?: Decimal | DecimalJsLike | number | string | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount?: number | null
     dueDate?: Date | string | null
     status: string
+    paymentMethod?: string | null
+    note?: string | null
     user_id: number
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -47059,7 +47350,7 @@ export namespace Prisma {
 
   export type SalesReturnCreateWithoutCustomersInput = {
     returnNo: string
-    total_payback: Decimal | DecimalJsLike | number | string
+    total_payback: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -47071,7 +47362,7 @@ export namespace Prisma {
   export type SalesReturnUncheckedCreateWithoutCustomersInput = {
     id?: number
     returnNo: string
-    total_payback: Decimal | DecimalJsLike | number | string
+    total_payback: number
     note: string
     sales_id: number
     user_id: number
@@ -47092,8 +47383,8 @@ export namespace Prisma {
 
   export type ExchangesCreateWithoutCustomersInput = {
     exchangeNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totalPayback: Decimal | DecimalJsLike | number | string
+    totalPaid: number
+    totalPayback: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -47105,8 +47396,8 @@ export namespace Prisma {
   export type ExchangesUncheckedCreateWithoutCustomersInput = {
     id?: number
     exchangeNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totalPayback: Decimal | DecimalJsLike | number | string
+    totalPaid: number
+    totalPayback: number
     note: string
     sales_id: number
     user_id: number
@@ -47129,7 +47420,7 @@ export namespace Prisma {
     serviceNo: string
     serviceProductName: string
     serviceDescription: string
-    serviceCost: Decimal | DecimalJsLike | number | string
+    serviceCost: number
     serviceStatus: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -47141,7 +47432,7 @@ export namespace Prisma {
     serviceNo: string
     serviceProductName: string
     serviceDescription: string
-    serviceCost: Decimal | DecimalJsLike | number | string
+    serviceCost: number
     serviceStatus: string
     user_id?: number | null
     createdAt?: Date | string
@@ -47224,8 +47515,8 @@ export namespace Prisma {
 
   export type PurchasesCreateWithoutSuppliersInput = {
     purchaseNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalAmount: number
+    totalPaid: number
     dueDate: Date | string
     note?: string | null
     createdAt?: Date | string
@@ -47238,8 +47529,8 @@ export namespace Prisma {
   export type PurchasesUncheckedCreateWithoutSuppliersInput = {
     id?: number
     purchaseNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalAmount: number
+    totalPaid: number
     dueDate: Date | string
     note?: string | null
     user_id: number
@@ -47261,7 +47552,7 @@ export namespace Prisma {
 
   export type PurchasesReturnCreateWithoutSuppliersInput = {
     returnNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalPaid: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -47273,7 +47564,7 @@ export namespace Prisma {
   export type PurchasesReturnUncheckedCreateWithoutSuppliersInput = {
     id?: number
     returnNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalPaid: number
     note: string
     purchase_id: number
     user_id: number
@@ -47292,66 +47583,54 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type ProductsCreateWithoutSupplierInput = {
-    productCode: string
-    name: string
-    specification?: string | null
-    description?: string | null
-    quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
-    useIndividualSerials?: boolean
+  export type ProductSerialsCreateWithoutSupplierInput = {
+    serial: string
+    status?: $Enums.SerialStatus
+    warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
     productType?: $Enums.ProductType
-    status?: $Enums.ProductStatus
     createdAt?: Date | string
     updatedAt?: Date | string
-    Categories?: CategoriesCreateNestedOneWithoutProductsInput
-    creator?: UsersCreateNestedOneWithoutCreatedProductsInput
-    updater?: UsersCreateNestedOneWithoutUpdatedProductsInput
-    SalesItems?: SalesItemsCreateNestedManyWithoutProductsInput
-    SalesReturnItems?: SalesReturnItemsCreateNestedManyWithoutProductsInput
-    exchangeItemsOld?: ExchangesItemsCreateNestedManyWithoutOldProductInput
-    exchangeItemsNew?: ExchangesItemsCreateNestedManyWithoutNewProductInput
-    PurchasesItems?: PurchasesItemsCreateNestedManyWithoutProductsInput
-    PurchasesReturnItems?: PurchasesReturnItemsCreateNestedManyWithoutProductsInput
-    productSerials?: ProductSerialsCreateNestedManyWithoutProductsInput
+    Products?: ProductsCreateNestedOneWithoutProductSerialsInput
+    SalesItemSerials?: SalesItemSerialsCreateNestedManyWithoutProductSerialsInput
+    salesReturnItemSerials?: SalesReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
+    purchaseItemSerials?: PurchaseItemSerialsCreateNestedManyWithoutProductSerialsInput
+    purchaseReturnItemSerials?: PurchaseReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
+    salesReturnItems?: SalesReturnItemsCreateNestedManyWithoutProductSerialsInput
+    exchangeItemSerialsOld?: ExchangeItemSerialsCreateNestedManyWithoutOldProductSerialsInput
+    exchangeItemSerialsNew?: ExchangeItemSerialsCreateNestedManyWithoutNewProductSerialsInput
   }
 
-  export type ProductsUncheckedCreateWithoutSupplierInput = {
+  export type ProductSerialsUncheckedCreateWithoutSupplierInput = {
     id?: number
-    productCode: string
-    name: string
-    specification?: string | null
-    description?: string | null
-    quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
-    useIndividualSerials?: boolean
+    serial: string
+    product_id: number
+    status?: $Enums.SerialStatus
+    warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
     productType?: $Enums.ProductType
-    status?: $Enums.ProductStatus
-    category_id: number
-    created_by?: number | null
-    updated_by?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    SalesItems?: SalesItemsUncheckedCreateNestedManyWithoutProductsInput
-    SalesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutProductsInput
-    exchangeItemsOld?: ExchangesItemsUncheckedCreateNestedManyWithoutOldProductInput
-    exchangeItemsNew?: ExchangesItemsUncheckedCreateNestedManyWithoutNewProductInput
-    PurchasesItems?: PurchasesItemsUncheckedCreateNestedManyWithoutProductsInput
-    PurchasesReturnItems?: PurchasesReturnItemsUncheckedCreateNestedManyWithoutProductsInput
-    productSerials?: ProductSerialsUncheckedCreateNestedManyWithoutProductsInput
+    SalesItemSerials?: SalesItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
+    salesReturnItemSerials?: SalesReturnItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
+    purchaseItemSerials?: PurchaseItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
+    purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
+    salesReturnItems?: SalesReturnItemsUncheckedCreateNestedManyWithoutProductSerialsInput
+    exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutOldProductSerialsInput
+    exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedCreateNestedManyWithoutNewProductSerialsInput
   }
 
-  export type ProductsCreateOrConnectWithoutSupplierInput = {
-    where: ProductsWhereUniqueInput
-    create: XOR<ProductsCreateWithoutSupplierInput, ProductsUncheckedCreateWithoutSupplierInput>
+  export type ProductSerialsCreateOrConnectWithoutSupplierInput = {
+    where: ProductSerialsWhereUniqueInput
+    create: XOR<ProductSerialsCreateWithoutSupplierInput, ProductSerialsUncheckedCreateWithoutSupplierInput>
   }
 
-  export type ProductsCreateManySupplierInputEnvelope = {
-    data: ProductsCreateManySupplierInput | ProductsCreateManySupplierInput[]
+  export type ProductSerialsCreateManySupplierInputEnvelope = {
+    data: ProductSerialsCreateManySupplierInput | ProductSerialsCreateManySupplierInput[]
     skipDuplicates?: boolean
   }
 
@@ -47387,20 +47666,38 @@ export namespace Prisma {
     data: XOR<PurchasesReturnUpdateManyMutationInput, PurchasesReturnUncheckedUpdateManyWithoutSuppliersInput>
   }
 
-  export type ProductsUpsertWithWhereUniqueWithoutSupplierInput = {
-    where: ProductsWhereUniqueInput
-    update: XOR<ProductsUpdateWithoutSupplierInput, ProductsUncheckedUpdateWithoutSupplierInput>
-    create: XOR<ProductsCreateWithoutSupplierInput, ProductsUncheckedCreateWithoutSupplierInput>
+  export type ProductSerialsUpsertWithWhereUniqueWithoutSupplierInput = {
+    where: ProductSerialsWhereUniqueInput
+    update: XOR<ProductSerialsUpdateWithoutSupplierInput, ProductSerialsUncheckedUpdateWithoutSupplierInput>
+    create: XOR<ProductSerialsCreateWithoutSupplierInput, ProductSerialsUncheckedCreateWithoutSupplierInput>
   }
 
-  export type ProductsUpdateWithWhereUniqueWithoutSupplierInput = {
-    where: ProductsWhereUniqueInput
-    data: XOR<ProductsUpdateWithoutSupplierInput, ProductsUncheckedUpdateWithoutSupplierInput>
+  export type ProductSerialsUpdateWithWhereUniqueWithoutSupplierInput = {
+    where: ProductSerialsWhereUniqueInput
+    data: XOR<ProductSerialsUpdateWithoutSupplierInput, ProductSerialsUncheckedUpdateWithoutSupplierInput>
   }
 
-  export type ProductsUpdateManyWithWhereWithoutSupplierInput = {
-    where: ProductsScalarWhereInput
-    data: XOR<ProductsUpdateManyMutationInput, ProductsUncheckedUpdateManyWithoutSupplierInput>
+  export type ProductSerialsUpdateManyWithWhereWithoutSupplierInput = {
+    where: ProductSerialsScalarWhereInput
+    data: XOR<ProductSerialsUpdateManyMutationInput, ProductSerialsUncheckedUpdateManyWithoutSupplierInput>
+  }
+
+  export type ProductSerialsScalarWhereInput = {
+    AND?: ProductSerialsScalarWhereInput | ProductSerialsScalarWhereInput[]
+    OR?: ProductSerialsScalarWhereInput[]
+    NOT?: ProductSerialsScalarWhereInput | ProductSerialsScalarWhereInput[]
+    id?: IntFilter<"ProductSerials"> | number
+    serial?: StringFilter<"ProductSerials"> | string
+    product_id?: IntFilter<"ProductSerials"> | number
+    status?: EnumSerialStatusFilter<"ProductSerials"> | $Enums.SerialStatus
+    warranty?: EnumWarrantyFilter<"ProductSerials"> | $Enums.Warranty
+    purchasePrice?: IntFilter<"ProductSerials"> | number
+    wholesalePrice?: IntFilter<"ProductSerials"> | number
+    retailPrice?: IntFilter<"ProductSerials"> | number
+    productType?: EnumProductTypeFilter<"ProductSerials"> | $Enums.ProductType
+    supplier_id?: IntNullableFilter<"ProductSerials"> | number | null
+    createdAt?: DateTimeFilter<"ProductSerials"> | Date | string
+    updatedAt?: DateTimeFilter<"ProductSerials"> | Date | string
   }
 
   export type ProductsCreateWithoutCategoriesInput = {
@@ -47409,15 +47706,11 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     createdAt?: Date | string
     updatedAt?: Date | string
-    supplier?: SuppliersCreateNestedOneWithoutProductsInput
     creator?: UsersCreateNestedOneWithoutCreatedProductsInput
     updater?: UsersCreateNestedOneWithoutUpdatedProductsInput
     SalesItems?: SalesItemsCreateNestedManyWithoutProductsInput
@@ -47436,13 +47729,9 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
-    supplier_id?: number | null
     created_by?: number | null
     updated_by?: number | null
     createdAt?: Date | string
@@ -47494,32 +47783,6 @@ export namespace Prisma {
   export type CategoriesCreateOrConnectWithoutProductsInput = {
     where: CategoriesWhereUniqueInput
     create: XOR<CategoriesCreateWithoutProductsInput, CategoriesUncheckedCreateWithoutProductsInput>
-  }
-
-  export type SuppliersCreateWithoutProductsInput = {
-    suppId: string
-    name: string
-    email?: string | null
-    phone: string
-    address?: string | null
-    Purchases?: PurchasesCreateNestedManyWithoutSuppliersInput
-    PurchasesReturn?: PurchasesReturnCreateNestedManyWithoutSuppliersInput
-  }
-
-  export type SuppliersUncheckedCreateWithoutProductsInput = {
-    id?: number
-    suppId: string
-    name: string
-    email?: string | null
-    phone: string
-    address?: string | null
-    Purchases?: PurchasesUncheckedCreateNestedManyWithoutSuppliersInput
-    PurchasesReturn?: PurchasesReturnUncheckedCreateNestedManyWithoutSuppliersInput
-  }
-
-  export type SuppliersCreateOrConnectWithoutProductsInput = {
-    where: SuppliersWhereUniqueInput
-    create: XOR<SuppliersCreateWithoutProductsInput, SuppliersUncheckedCreateWithoutProductsInput>
   }
 
   export type UsersCreateWithoutCreatedProductsInput = {
@@ -47628,8 +47891,8 @@ export namespace Prisma {
 
   export type SalesItemsCreateWithoutProductsInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    discount?: Decimal | DecimalJsLike | number | string | null
+    unitPrice: number
+    discount?: number | null
     Sales?: SalesCreateNestedOneWithoutSalesItemsInput
     salesItemSerials?: SalesItemSerialsCreateNestedManyWithoutSalesItemsInput
   }
@@ -47637,8 +47900,8 @@ export namespace Prisma {
   export type SalesItemsUncheckedCreateWithoutProductsInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    discount?: Decimal | DecimalJsLike | number | string | null
+    unitPrice: number
+    discount?: number | null
     sales_id: number
     salesItemSerials?: SalesItemSerialsUncheckedCreateNestedManyWithoutSalesItemsInput
   }
@@ -47655,7 +47918,7 @@ export namespace Prisma {
 
   export type SalesReturnItemsCreateWithoutProductsInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     SalesReturn?: SalesReturnCreateNestedOneWithoutSalesReturnItemsInput
     productSerials?: ProductSerialsCreateNestedOneWithoutSalesReturnItemsInput
     salesReturnItemSerials?: SalesReturnItemSerialsCreateNestedManyWithoutSalesReturnItemsInput
@@ -47664,7 +47927,7 @@ export namespace Prisma {
   export type SalesReturnItemsUncheckedCreateWithoutProductsInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     salesReturn_id: number
     productSerialsId?: number | null
     salesReturnItemSerials?: SalesReturnItemSerialsUncheckedCreateNestedManyWithoutSalesReturnItemsInput
@@ -47682,7 +47945,7 @@ export namespace Prisma {
 
   export type ExchangesItemsCreateWithoutOldProductInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -47694,7 +47957,7 @@ export namespace Prisma {
   export type ExchangesItemsUncheckedCreateWithoutOldProductInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     note: string
     newProduct_id: number
     exchangeId?: number | null
@@ -47715,7 +47978,7 @@ export namespace Prisma {
 
   export type ExchangesItemsCreateWithoutNewProductInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -47727,7 +47990,7 @@ export namespace Prisma {
   export type ExchangesItemsUncheckedCreateWithoutNewProductInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     note: string
     oldProduct_id: number
     exchangeId?: number | null
@@ -47748,7 +48011,7 @@ export namespace Prisma {
 
   export type PurchasesItemsCreateWithoutProductsInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     Purchases: PurchasesCreateNestedOneWithoutPurchasesItemsInput
     purchaseItemSerials?: PurchaseItemSerialsCreateNestedManyWithoutPurchasesItemsInput
   }
@@ -47756,7 +48019,7 @@ export namespace Prisma {
   export type PurchasesItemsUncheckedCreateWithoutProductsInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     purchase_id: number
     purchaseItemSerials?: PurchaseItemSerialsUncheckedCreateNestedManyWithoutPurchasesItemsInput
   }
@@ -47773,7 +48036,7 @@ export namespace Prisma {
 
   export type PurchasesReturnItemsCreateWithoutProductsInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     PurchasesReturn: PurchasesReturnCreateNestedOneWithoutPurchasesReturnItemsInput
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsCreateNestedManyWithoutPurchasesReturnItemsInput
   }
@@ -47781,7 +48044,7 @@ export namespace Prisma {
   export type PurchasesReturnItemsUncheckedCreateWithoutProductsInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     purchaseReturn_id: number
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedCreateNestedManyWithoutPurchasesReturnItemsInput
   }
@@ -47800,8 +48063,13 @@ export namespace Prisma {
     serial: string
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
     createdAt?: Date | string
     updatedAt?: Date | string
+    supplier?: SuppliersCreateNestedOneWithoutProductSerialsInput
     SalesItemSerials?: SalesItemSerialsCreateNestedManyWithoutProductSerialsInput
     salesReturnItemSerials?: SalesReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
     purchaseItemSerials?: PurchaseItemSerialsCreateNestedManyWithoutProductSerialsInput
@@ -47816,6 +48084,11 @@ export namespace Prisma {
     serial: string
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
+    supplier_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
@@ -47855,38 +48128,6 @@ export namespace Prisma {
   export type CategoriesUncheckedUpdateWithoutProductsInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type SuppliersUpsertWithoutProductsInput = {
-    update: XOR<SuppliersUpdateWithoutProductsInput, SuppliersUncheckedUpdateWithoutProductsInput>
-    create: XOR<SuppliersCreateWithoutProductsInput, SuppliersUncheckedCreateWithoutProductsInput>
-    where?: SuppliersWhereInput
-  }
-
-  export type SuppliersUpdateToOneWithWhereWithoutProductsInput = {
-    where?: SuppliersWhereInput
-    data: XOR<SuppliersUpdateWithoutProductsInput, SuppliersUncheckedUpdateWithoutProductsInput>
-  }
-
-  export type SuppliersUpdateWithoutProductsInput = {
-    suppId?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    email?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: StringFieldUpdateOperationsInput | string
-    address?: NullableStringFieldUpdateOperationsInput | string | null
-    Purchases?: PurchasesUpdateManyWithoutSuppliersNestedInput
-    PurchasesReturn?: PurchasesReturnUpdateManyWithoutSuppliersNestedInput
-  }
-
-  export type SuppliersUncheckedUpdateWithoutProductsInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    suppId?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    email?: NullableStringFieldUpdateOperationsInput | string | null
-    phone?: StringFieldUpdateOperationsInput | string
-    address?: NullableStringFieldUpdateOperationsInput | string | null
-    Purchases?: PurchasesUncheckedUpdateManyWithoutSuppliersNestedInput
-    PurchasesReturn?: PurchasesReturnUncheckedUpdateManyWithoutSuppliersNestedInput
   }
 
   export type UsersUpsertWithoutCreatedProductsInput = {
@@ -48027,8 +48268,8 @@ export namespace Prisma {
     NOT?: SalesItemsScalarWhereInput | SalesItemsScalarWhereInput[]
     id?: IntFilter<"SalesItems"> | number
     quantity?: IntFilter<"SalesItems"> | number
-    unitPrice?: DecimalFilter<"SalesItems"> | Decimal | DecimalJsLike | number | string
-    discount?: DecimalNullableFilter<"SalesItems"> | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntFilter<"SalesItems"> | number
+    discount?: IntNullableFilter<"SalesItems"> | number | null
     sales_id?: IntFilter<"SalesItems"> | number
     product_id?: IntFilter<"SalesItems"> | number
   }
@@ -48055,7 +48296,7 @@ export namespace Prisma {
     NOT?: SalesReturnItemsScalarWhereInput | SalesReturnItemsScalarWhereInput[]
     id?: IntFilter<"SalesReturnItems"> | number
     quantity?: IntFilter<"SalesReturnItems"> | number
-    unitPrice?: DecimalFilter<"SalesReturnItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFilter<"SalesReturnItems"> | number
     product_id?: IntFilter<"SalesReturnItems"> | number
     salesReturn_id?: IntFilter<"SalesReturnItems"> | number
     productSerialsId?: IntNullableFilter<"SalesReturnItems"> | number | null
@@ -48083,7 +48324,7 @@ export namespace Prisma {
     NOT?: ExchangesItemsScalarWhereInput | ExchangesItemsScalarWhereInput[]
     id?: IntFilter<"ExchangesItems"> | number
     quantity?: IntFilter<"ExchangesItems"> | number
-    unitPrice?: DecimalFilter<"ExchangesItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFilter<"ExchangesItems"> | number
     note?: StringFilter<"ExchangesItems"> | string
     oldProduct_id?: IntFilter<"ExchangesItems"> | number
     newProduct_id?: IntFilter<"ExchangesItems"> | number
@@ -48130,7 +48371,7 @@ export namespace Prisma {
     NOT?: PurchasesItemsScalarWhereInput | PurchasesItemsScalarWhereInput[]
     id?: IntFilter<"PurchasesItems"> | number
     quantity?: IntFilter<"PurchasesItems"> | number
-    unitPrice?: DecimalFilter<"PurchasesItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFilter<"PurchasesItems"> | number
     purchase_id?: IntFilter<"PurchasesItems"> | number
     product_id?: IntFilter<"PurchasesItems"> | number
   }
@@ -48157,7 +48398,7 @@ export namespace Prisma {
     NOT?: PurchasesReturnItemsScalarWhereInput | PurchasesReturnItemsScalarWhereInput[]
     id?: IntFilter<"PurchasesReturnItems"> | number
     quantity?: IntFilter<"PurchasesReturnItems"> | number
-    unitPrice?: DecimalFilter<"PurchasesReturnItems"> | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFilter<"PurchasesReturnItems"> | number
     products_id?: IntFilter<"PurchasesReturnItems"> | number
     purchaseReturn_id?: IntFilter<"PurchasesReturnItems"> | number
   }
@@ -48178,35 +48419,18 @@ export namespace Prisma {
     data: XOR<ProductSerialsUpdateManyMutationInput, ProductSerialsUncheckedUpdateManyWithoutProductsInput>
   }
 
-  export type ProductSerialsScalarWhereInput = {
-    AND?: ProductSerialsScalarWhereInput | ProductSerialsScalarWhereInput[]
-    OR?: ProductSerialsScalarWhereInput[]
-    NOT?: ProductSerialsScalarWhereInput | ProductSerialsScalarWhereInput[]
-    id?: IntFilter<"ProductSerials"> | number
-    serial?: StringFilter<"ProductSerials"> | string
-    product_id?: IntFilter<"ProductSerials"> | number
-    status?: EnumSerialStatusFilter<"ProductSerials"> | $Enums.SerialStatus
-    warranty?: EnumWarrantyFilter<"ProductSerials"> | $Enums.Warranty
-    createdAt?: DateTimeFilter<"ProductSerials"> | Date | string
-    updatedAt?: DateTimeFilter<"ProductSerials"> | Date | string
-  }
-
   export type ProductsCreateWithoutProductSerialsInput = {
     productCode: string
     name: string
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     Categories?: CategoriesCreateNestedOneWithoutProductsInput
-    supplier?: SuppliersCreateNestedOneWithoutProductsInput
     creator?: UsersCreateNestedOneWithoutCreatedProductsInput
     updater?: UsersCreateNestedOneWithoutUpdatedProductsInput
     SalesItems?: SalesItemsCreateNestedManyWithoutProductsInput
@@ -48224,14 +48448,10 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     category_id: number
-    supplier_id?: number | null
     created_by?: number | null
     updated_by?: number | null
     createdAt?: Date | string
@@ -48249,13 +48469,43 @@ export namespace Prisma {
     create: XOR<ProductsCreateWithoutProductSerialsInput, ProductsUncheckedCreateWithoutProductSerialsInput>
   }
 
+  export type SuppliersCreateWithoutProductSerialsInput = {
+    suppId: string
+    name: string
+    email?: string | null
+    phone: string
+    address?: string | null
+    Purchases?: PurchasesCreateNestedManyWithoutSuppliersInput
+    PurchasesReturn?: PurchasesReturnCreateNestedManyWithoutSuppliersInput
+  }
+
+  export type SuppliersUncheckedCreateWithoutProductSerialsInput = {
+    id?: number
+    suppId: string
+    name: string
+    email?: string | null
+    phone: string
+    address?: string | null
+    Purchases?: PurchasesUncheckedCreateNestedManyWithoutSuppliersInput
+    PurchasesReturn?: PurchasesReturnUncheckedCreateNestedManyWithoutSuppliersInput
+  }
+
+  export type SuppliersCreateOrConnectWithoutProductSerialsInput = {
+    where: SuppliersWhereUniqueInput
+    create: XOR<SuppliersCreateWithoutProductSerialsInput, SuppliersUncheckedCreateWithoutProductSerialsInput>
+  }
+
   export type SalesItemSerialsCreateWithoutProductSerialsInput = {
+    soldPrice: number
+    soldAt?: Date | string
     SalesItems: SalesItemsCreateNestedOneWithoutSalesItemSerialsInput
   }
 
   export type SalesItemSerialsUncheckedCreateWithoutProductSerialsInput = {
     id?: number
     salesItem_id: number
+    soldPrice: number
+    soldAt?: Date | string
   }
 
   export type SalesItemSerialsCreateOrConnectWithoutProductSerialsInput = {
@@ -48269,12 +48519,16 @@ export namespace Prisma {
   }
 
   export type SalesReturnItemSerialsCreateWithoutProductSerialsInput = {
+    returnedPrice: number
+    returnedAt?: Date | string
     SalesReturnItems: SalesReturnItemsCreateNestedOneWithoutSalesReturnItemSerialsInput
   }
 
   export type SalesReturnItemSerialsUncheckedCreateWithoutProductSerialsInput = {
     id?: number
     salesReturnItem_id: number
+    returnedPrice: number
+    returnedAt?: Date | string
   }
 
   export type SalesReturnItemSerialsCreateOrConnectWithoutProductSerialsInput = {
@@ -48288,12 +48542,16 @@ export namespace Prisma {
   }
 
   export type PurchaseItemSerialsCreateWithoutProductSerialsInput = {
+    purchasedPrice: number
+    purchasedAt?: Date | string
     PurchasesItems: PurchasesItemsCreateNestedOneWithoutPurchaseItemSerialsInput
   }
 
   export type PurchaseItemSerialsUncheckedCreateWithoutProductSerialsInput = {
     id?: number
     purchaseItem_id: number
+    purchasedPrice: number
+    purchasedAt?: Date | string
   }
 
   export type PurchaseItemSerialsCreateOrConnectWithoutProductSerialsInput = {
@@ -48307,12 +48565,16 @@ export namespace Prisma {
   }
 
   export type PurchaseReturnItemSerialsCreateWithoutProductSerialsInput = {
+    returnedPrice: number
+    returnedAt?: Date | string
     PurchasesReturnItems: PurchasesReturnItemsCreateNestedOneWithoutPurchaseReturnItemSerialsInput
   }
 
   export type PurchaseReturnItemSerialsUncheckedCreateWithoutProductSerialsInput = {
     id?: number
     purchaseReturnItem_id: number
+    returnedPrice: number
+    returnedAt?: Date | string
   }
 
   export type PurchaseReturnItemSerialsCreateOrConnectWithoutProductSerialsInput = {
@@ -48327,7 +48589,7 @@ export namespace Prisma {
 
   export type SalesReturnItemsCreateWithoutProductSerialsInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     Products?: ProductsCreateNestedOneWithoutSalesReturnItemsInput
     SalesReturn?: SalesReturnCreateNestedOneWithoutSalesReturnItemsInput
     salesReturnItemSerials?: SalesReturnItemSerialsCreateNestedManyWithoutSalesReturnItemsInput
@@ -48336,7 +48598,7 @@ export namespace Prisma {
   export type SalesReturnItemsUncheckedCreateWithoutProductSerialsInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     product_id: number
     salesReturn_id: number
     salesReturnItemSerials?: SalesReturnItemSerialsUncheckedCreateNestedManyWithoutSalesReturnItemsInput
@@ -48353,6 +48615,8 @@ export namespace Prisma {
   }
 
   export type ExchangeItemSerialsCreateWithoutOldProductSerialsInput = {
+    exchangePrice: number
+    exchangedAt?: Date | string
     ExchangesItems: ExchangesItemsCreateNestedOneWithoutExchangeItemSerialsInput
     NewProductSerials: ProductSerialsCreateNestedOneWithoutExchangeItemSerialsNewInput
   }
@@ -48361,6 +48625,8 @@ export namespace Prisma {
     id?: number
     exchangeItem_id: number
     serial_id_new: number
+    exchangePrice: number
+    exchangedAt?: Date | string
   }
 
   export type ExchangeItemSerialsCreateOrConnectWithoutOldProductSerialsInput = {
@@ -48374,6 +48640,8 @@ export namespace Prisma {
   }
 
   export type ExchangeItemSerialsCreateWithoutNewProductSerialsInput = {
+    exchangePrice: number
+    exchangedAt?: Date | string
     ExchangesItems: ExchangesItemsCreateNestedOneWithoutExchangeItemSerialsInput
     OldProductSerials: ProductSerialsCreateNestedOneWithoutExchangeItemSerialsOldInput
   }
@@ -48382,6 +48650,8 @@ export namespace Prisma {
     id?: number
     exchangeItem_id: number
     serial_id_old: number
+    exchangePrice: number
+    exchangedAt?: Date | string
   }
 
   export type ExchangeItemSerialsCreateOrConnectWithoutNewProductSerialsInput = {
@@ -48411,16 +48681,12 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Categories?: CategoriesUpdateOneWithoutProductsNestedInput
-    supplier?: SuppliersUpdateOneWithoutProductsNestedInput
     creator?: UsersUpdateOneWithoutCreatedProductsNestedInput
     updater?: UsersUpdateOneWithoutUpdatedProductsNestedInput
     SalesItems?: SalesItemsUpdateManyWithoutProductsNestedInput
@@ -48438,14 +48704,10 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     category_id?: IntFieldUpdateOperationsInput | number
-    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -48456,6 +48718,38 @@ export namespace Prisma {
     exchangeItemsNew?: ExchangesItemsUncheckedUpdateManyWithoutNewProductNestedInput
     PurchasesItems?: PurchasesItemsUncheckedUpdateManyWithoutProductsNestedInput
     PurchasesReturnItems?: PurchasesReturnItemsUncheckedUpdateManyWithoutProductsNestedInput
+  }
+
+  export type SuppliersUpsertWithoutProductSerialsInput = {
+    update: XOR<SuppliersUpdateWithoutProductSerialsInput, SuppliersUncheckedUpdateWithoutProductSerialsInput>
+    create: XOR<SuppliersCreateWithoutProductSerialsInput, SuppliersUncheckedCreateWithoutProductSerialsInput>
+    where?: SuppliersWhereInput
+  }
+
+  export type SuppliersUpdateToOneWithWhereWithoutProductSerialsInput = {
+    where?: SuppliersWhereInput
+    data: XOR<SuppliersUpdateWithoutProductSerialsInput, SuppliersUncheckedUpdateWithoutProductSerialsInput>
+  }
+
+  export type SuppliersUpdateWithoutProductSerialsInput = {
+    suppId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    Purchases?: PurchasesUpdateManyWithoutSuppliersNestedInput
+    PurchasesReturn?: PurchasesReturnUpdateManyWithoutSuppliersNestedInput
+  }
+
+  export type SuppliersUncheckedUpdateWithoutProductSerialsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    suppId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    Purchases?: PurchasesUncheckedUpdateManyWithoutSuppliersNestedInput
+    PurchasesReturn?: PurchasesReturnUncheckedUpdateManyWithoutSuppliersNestedInput
   }
 
   export type SalesItemSerialsUpsertWithWhereUniqueWithoutProductSerialsInput = {
@@ -48481,6 +48775,8 @@ export namespace Prisma {
     id?: IntFilter<"SalesItemSerials"> | number
     salesItem_id?: IntFilter<"SalesItemSerials"> | number
     serial_id?: IntFilter<"SalesItemSerials"> | number
+    soldPrice?: IntFilter<"SalesItemSerials"> | number
+    soldAt?: DateTimeFilter<"SalesItemSerials"> | Date | string
   }
 
   export type SalesReturnItemSerialsUpsertWithWhereUniqueWithoutProductSerialsInput = {
@@ -48506,6 +48802,8 @@ export namespace Prisma {
     id?: IntFilter<"SalesReturnItemSerials"> | number
     salesReturnItem_id?: IntFilter<"SalesReturnItemSerials"> | number
     serial_id?: IntFilter<"SalesReturnItemSerials"> | number
+    returnedPrice?: IntFilter<"SalesReturnItemSerials"> | number
+    returnedAt?: DateTimeFilter<"SalesReturnItemSerials"> | Date | string
   }
 
   export type PurchaseItemSerialsUpsertWithWhereUniqueWithoutProductSerialsInput = {
@@ -48531,6 +48829,8 @@ export namespace Prisma {
     id?: IntFilter<"PurchaseItemSerials"> | number
     purchaseItem_id?: IntFilter<"PurchaseItemSerials"> | number
     serial_id?: IntFilter<"PurchaseItemSerials"> | number
+    purchasedPrice?: IntFilter<"PurchaseItemSerials"> | number
+    purchasedAt?: DateTimeFilter<"PurchaseItemSerials"> | Date | string
   }
 
   export type PurchaseReturnItemSerialsUpsertWithWhereUniqueWithoutProductSerialsInput = {
@@ -48556,6 +48856,8 @@ export namespace Prisma {
     id?: IntFilter<"PurchaseReturnItemSerials"> | number
     purchaseReturnItem_id?: IntFilter<"PurchaseReturnItemSerials"> | number
     serial_id?: IntFilter<"PurchaseReturnItemSerials"> | number
+    returnedPrice?: IntFilter<"PurchaseReturnItemSerials"> | number
+    returnedAt?: DateTimeFilter<"PurchaseReturnItemSerials"> | Date | string
   }
 
   export type SalesReturnItemsUpsertWithWhereUniqueWithoutProductSerialsInput = {
@@ -48598,6 +48900,8 @@ export namespace Prisma {
     exchangeItem_id?: IntFilter<"ExchangeItemSerials"> | number
     serial_id_old?: IntFilter<"ExchangeItemSerials"> | number
     serial_id_new?: IntFilter<"ExchangeItemSerials"> | number
+    exchangePrice?: IntFilter<"ExchangeItemSerials"> | number
+    exchangedAt?: DateTimeFilter<"ExchangeItemSerials"> | Date | string
   }
 
   export type ExchangeItemSerialsUpsertWithWhereUniqueWithoutNewProductSerialsInput = {
@@ -48808,8 +49112,8 @@ export namespace Prisma {
 
   export type SalesItemsCreateWithoutSalesInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    discount?: Decimal | DecimalJsLike | number | string | null
+    unitPrice: number
+    discount?: number | null
     Products?: ProductsCreateNestedOneWithoutSalesItemsInput
     salesItemSerials?: SalesItemSerialsCreateNestedManyWithoutSalesItemsInput
   }
@@ -48817,8 +49121,8 @@ export namespace Prisma {
   export type SalesItemsUncheckedCreateWithoutSalesInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    discount?: Decimal | DecimalJsLike | number | string | null
+    unitPrice: number
+    discount?: number | null
     product_id: number
     salesItemSerials?: SalesItemSerialsUncheckedCreateNestedManyWithoutSalesItemsInput
   }
@@ -48835,7 +49139,7 @@ export namespace Prisma {
 
   export type SalesReturnCreateWithoutSalesInput = {
     returnNo: string
-    total_payback: Decimal | DecimalJsLike | number | string
+    total_payback: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -48847,7 +49151,7 @@ export namespace Prisma {
   export type SalesReturnUncheckedCreateWithoutSalesInput = {
     id?: number
     returnNo: string
-    total_payback: Decimal | DecimalJsLike | number | string
+    total_payback: number
     note: string
     user_id: number
     customer_id: number
@@ -48868,8 +49172,8 @@ export namespace Prisma {
 
   export type ExchangesCreateWithoutSalesInput = {
     exchangeNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totalPayback: Decimal | DecimalJsLike | number | string
+    totalPaid: number
+    totalPayback: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -48881,8 +49185,8 @@ export namespace Prisma {
   export type ExchangesUncheckedCreateWithoutSalesInput = {
     id?: number
     exchangeNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totalPayback: Decimal | DecimalJsLike | number | string
+    totalPaid: number
+    totalPayback: number
     note: string
     user_id: number
     customer_id: number
@@ -49043,11 +49347,13 @@ export namespace Prisma {
 
   export type SalesCreateWithoutSalesItemsInput = {
     saleNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totaldiscount?: Decimal | DecimalJsLike | number | string | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount?: number | null
     dueDate?: Date | string | null
     status: string
+    paymentMethod?: string | null
+    note?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Customers?: CustomersCreateNestedOneWithoutSalesInput
@@ -49059,11 +49365,13 @@ export namespace Prisma {
   export type SalesUncheckedCreateWithoutSalesItemsInput = {
     id?: number
     saleNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totaldiscount?: Decimal | DecimalJsLike | number | string | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount?: number | null
     dueDate?: Date | string | null
     status: string
+    paymentMethod?: string | null
+    note?: string | null
     customer_id?: number | null
     user_id: number
     createdAt?: Date | string
@@ -49083,16 +49391,12 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     Categories?: CategoriesCreateNestedOneWithoutProductsInput
-    supplier?: SuppliersCreateNestedOneWithoutProductsInput
     creator?: UsersCreateNestedOneWithoutCreatedProductsInput
     updater?: UsersCreateNestedOneWithoutUpdatedProductsInput
     SalesReturnItems?: SalesReturnItemsCreateNestedManyWithoutProductsInput
@@ -49110,14 +49414,10 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     category_id: number
-    supplier_id?: number | null
     created_by?: number | null
     updated_by?: number | null
     createdAt?: Date | string
@@ -49136,12 +49436,16 @@ export namespace Prisma {
   }
 
   export type SalesItemSerialsCreateWithoutSalesItemsInput = {
+    soldPrice: number
+    soldAt?: Date | string
     ProductSerials: ProductSerialsCreateNestedOneWithoutSalesItemSerialsInput
   }
 
   export type SalesItemSerialsUncheckedCreateWithoutSalesItemsInput = {
     id?: number
     serial_id: number
+    soldPrice: number
+    soldAt?: Date | string
   }
 
   export type SalesItemSerialsCreateOrConnectWithoutSalesItemsInput = {
@@ -49167,11 +49471,13 @@ export namespace Prisma {
 
   export type SalesUpdateWithoutSalesItemsInput = {
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Customers?: CustomersUpdateOneWithoutSalesNestedInput
@@ -49183,11 +49489,13 @@ export namespace Prisma {
   export type SalesUncheckedUpdateWithoutSalesItemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     user_id?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -49213,16 +49521,12 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Categories?: CategoriesUpdateOneWithoutProductsNestedInput
-    supplier?: SuppliersUpdateOneWithoutProductsNestedInput
     creator?: UsersUpdateOneWithoutCreatedProductsNestedInput
     updater?: UsersUpdateOneWithoutUpdatedProductsNestedInput
     SalesReturnItems?: SalesReturnItemsUpdateManyWithoutProductsNestedInput
@@ -49240,14 +49544,10 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     category_id?: IntFieldUpdateOperationsInput | number
-    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -49278,8 +49578,8 @@ export namespace Prisma {
 
   export type SalesItemsCreateWithoutSalesItemSerialsInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    discount?: Decimal | DecimalJsLike | number | string | null
+    unitPrice: number
+    discount?: number | null
     Sales?: SalesCreateNestedOneWithoutSalesItemsInput
     Products?: ProductsCreateNestedOneWithoutSalesItemsInput
   }
@@ -49287,8 +49587,8 @@ export namespace Prisma {
   export type SalesItemsUncheckedCreateWithoutSalesItemSerialsInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    discount?: Decimal | DecimalJsLike | number | string | null
+    unitPrice: number
+    discount?: number | null
     sales_id: number
     product_id: number
   }
@@ -49302,9 +49602,14 @@ export namespace Prisma {
     serial: string
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
     createdAt?: Date | string
     updatedAt?: Date | string
     Products?: ProductsCreateNestedOneWithoutProductSerialsInput
+    supplier?: SuppliersCreateNestedOneWithoutProductSerialsInput
     salesReturnItemSerials?: SalesReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
     purchaseItemSerials?: PurchaseItemSerialsCreateNestedManyWithoutProductSerialsInput
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
@@ -49319,6 +49624,11 @@ export namespace Prisma {
     product_id: number
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
+    supplier_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     salesReturnItemSerials?: SalesReturnItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
@@ -49347,8 +49657,8 @@ export namespace Prisma {
 
   export type SalesItemsUpdateWithoutSalesItemSerialsInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    discount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    discount?: NullableIntFieldUpdateOperationsInput | number | null
     Sales?: SalesUpdateOneWithoutSalesItemsNestedInput
     Products?: ProductsUpdateOneWithoutSalesItemsNestedInput
   }
@@ -49356,8 +49666,8 @@ export namespace Prisma {
   export type SalesItemsUncheckedUpdateWithoutSalesItemSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    discount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    discount?: NullableIntFieldUpdateOperationsInput | number | null
     sales_id?: IntFieldUpdateOperationsInput | number
     product_id?: IntFieldUpdateOperationsInput | number
   }
@@ -49377,9 +49687,14 @@ export namespace Prisma {
     serial?: StringFieldUpdateOperationsInput | string
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Products?: ProductsUpdateOneWithoutProductSerialsNestedInput
+    supplier?: SuppliersUpdateOneWithoutProductSerialsNestedInput
     salesReturnItemSerials?: SalesReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
     purchaseItemSerials?: PurchaseItemSerialsUpdateManyWithoutProductSerialsNestedInput
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
@@ -49394,6 +49709,11 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     salesReturnItemSerials?: SalesReturnItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
@@ -49406,11 +49726,13 @@ export namespace Prisma {
 
   export type SalesCreateWithoutSalesReturnInput = {
     saleNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totaldiscount?: Decimal | DecimalJsLike | number | string | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount?: number | null
     dueDate?: Date | string | null
     status: string
+    paymentMethod?: string | null
+    note?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Customers?: CustomersCreateNestedOneWithoutSalesInput
@@ -49422,11 +49744,13 @@ export namespace Prisma {
   export type SalesUncheckedCreateWithoutSalesReturnInput = {
     id?: number
     saleNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totaldiscount?: Decimal | DecimalJsLike | number | string | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount?: number | null
     dueDate?: Date | string | null
     status: string
+    paymentMethod?: string | null
+    note?: string | null
     customer_id?: number | null
     user_id: number
     createdAt?: Date | string
@@ -49522,7 +49846,7 @@ export namespace Prisma {
 
   export type SalesReturnItemsCreateWithoutSalesReturnInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     Products?: ProductsCreateNestedOneWithoutSalesReturnItemsInput
     productSerials?: ProductSerialsCreateNestedOneWithoutSalesReturnItemsInput
     salesReturnItemSerials?: SalesReturnItemSerialsCreateNestedManyWithoutSalesReturnItemsInput
@@ -49531,7 +49855,7 @@ export namespace Prisma {
   export type SalesReturnItemsUncheckedCreateWithoutSalesReturnInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     product_id: number
     productSerialsId?: number | null
     salesReturnItemSerials?: SalesReturnItemSerialsUncheckedCreateNestedManyWithoutSalesReturnItemsInput
@@ -49560,11 +49884,13 @@ export namespace Prisma {
 
   export type SalesUpdateWithoutSalesReturnInput = {
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Customers?: CustomersUpdateOneWithoutSalesNestedInput
@@ -49576,11 +49902,13 @@ export namespace Prisma {
   export type SalesUncheckedUpdateWithoutSalesReturnInput = {
     id?: IntFieldUpdateOperationsInput | number
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     user_id?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -49703,16 +50031,12 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     Categories?: CategoriesCreateNestedOneWithoutProductsInput
-    supplier?: SuppliersCreateNestedOneWithoutProductsInput
     creator?: UsersCreateNestedOneWithoutCreatedProductsInput
     updater?: UsersCreateNestedOneWithoutUpdatedProductsInput
     SalesItems?: SalesItemsCreateNestedManyWithoutProductsInput
@@ -49730,14 +50054,10 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     category_id: number
-    supplier_id?: number | null
     created_by?: number | null
     updated_by?: number | null
     createdAt?: Date | string
@@ -49757,7 +50077,7 @@ export namespace Prisma {
 
   export type SalesReturnCreateWithoutSalesReturnItemsInput = {
     returnNo: string
-    total_payback: Decimal | DecimalJsLike | number | string
+    total_payback: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -49769,7 +50089,7 @@ export namespace Prisma {
   export type SalesReturnUncheckedCreateWithoutSalesReturnItemsInput = {
     id?: number
     returnNo: string
-    total_payback: Decimal | DecimalJsLike | number | string
+    total_payback: number
     note: string
     sales_id: number
     user_id: number
@@ -49787,9 +50107,14 @@ export namespace Prisma {
     serial: string
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
     createdAt?: Date | string
     updatedAt?: Date | string
     Products?: ProductsCreateNestedOneWithoutProductSerialsInput
+    supplier?: SuppliersCreateNestedOneWithoutProductSerialsInput
     SalesItemSerials?: SalesItemSerialsCreateNestedManyWithoutProductSerialsInput
     salesReturnItemSerials?: SalesReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
     purchaseItemSerials?: PurchaseItemSerialsCreateNestedManyWithoutProductSerialsInput
@@ -49804,6 +50129,11 @@ export namespace Prisma {
     product_id: number
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
+    supplier_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
@@ -49820,12 +50150,16 @@ export namespace Prisma {
   }
 
   export type SalesReturnItemSerialsCreateWithoutSalesReturnItemsInput = {
+    returnedPrice: number
+    returnedAt?: Date | string
     ProductSerials: ProductSerialsCreateNestedOneWithoutSalesReturnItemSerialsInput
   }
 
   export type SalesReturnItemSerialsUncheckedCreateWithoutSalesReturnItemsInput = {
     id?: number
     serial_id: number
+    returnedPrice: number
+    returnedAt?: Date | string
   }
 
   export type SalesReturnItemSerialsCreateOrConnectWithoutSalesReturnItemsInput = {
@@ -49855,16 +50189,12 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Categories?: CategoriesUpdateOneWithoutProductsNestedInput
-    supplier?: SuppliersUpdateOneWithoutProductsNestedInput
     creator?: UsersUpdateOneWithoutCreatedProductsNestedInput
     updater?: UsersUpdateOneWithoutUpdatedProductsNestedInput
     SalesItems?: SalesItemsUpdateManyWithoutProductsNestedInput
@@ -49882,14 +50212,10 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     category_id?: IntFieldUpdateOperationsInput | number
-    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -49915,7 +50241,7 @@ export namespace Prisma {
 
   export type SalesReturnUpdateWithoutSalesReturnItemsInput = {
     returnNo?: StringFieldUpdateOperationsInput | string
-    total_payback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -49927,7 +50253,7 @@ export namespace Prisma {
   export type SalesReturnUncheckedUpdateWithoutSalesReturnItemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    total_payback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
@@ -49951,9 +50277,14 @@ export namespace Prisma {
     serial?: StringFieldUpdateOperationsInput | string
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Products?: ProductsUpdateOneWithoutProductSerialsNestedInput
+    supplier?: SuppliersUpdateOneWithoutProductSerialsNestedInput
     SalesItemSerials?: SalesItemSerialsUpdateManyWithoutProductSerialsNestedInput
     salesReturnItemSerials?: SalesReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
     purchaseItemSerials?: PurchaseItemSerialsUpdateManyWithoutProductSerialsNestedInput
@@ -49968,6 +50299,11 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
@@ -49996,7 +50332,7 @@ export namespace Prisma {
 
   export type SalesReturnItemsCreateWithoutSalesReturnItemSerialsInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     Products?: ProductsCreateNestedOneWithoutSalesReturnItemsInput
     SalesReturn?: SalesReturnCreateNestedOneWithoutSalesReturnItemsInput
     productSerials?: ProductSerialsCreateNestedOneWithoutSalesReturnItemsInput
@@ -50005,7 +50341,7 @@ export namespace Prisma {
   export type SalesReturnItemsUncheckedCreateWithoutSalesReturnItemSerialsInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     product_id: number
     salesReturn_id: number
     productSerialsId?: number | null
@@ -50020,9 +50356,14 @@ export namespace Prisma {
     serial: string
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
     createdAt?: Date | string
     updatedAt?: Date | string
     Products?: ProductsCreateNestedOneWithoutProductSerialsInput
+    supplier?: SuppliersCreateNestedOneWithoutProductSerialsInput
     SalesItemSerials?: SalesItemSerialsCreateNestedManyWithoutProductSerialsInput
     purchaseItemSerials?: PurchaseItemSerialsCreateNestedManyWithoutProductSerialsInput
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
@@ -50037,6 +50378,11 @@ export namespace Prisma {
     product_id: number
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
+    supplier_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
@@ -50065,7 +50411,7 @@ export namespace Prisma {
 
   export type SalesReturnItemsUpdateWithoutSalesReturnItemSerialsInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     Products?: ProductsUpdateOneWithoutSalesReturnItemsNestedInput
     SalesReturn?: SalesReturnUpdateOneWithoutSalesReturnItemsNestedInput
     productSerials?: ProductSerialsUpdateOneWithoutSalesReturnItemsNestedInput
@@ -50074,7 +50420,7 @@ export namespace Prisma {
   export type SalesReturnItemsUncheckedUpdateWithoutSalesReturnItemSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     product_id?: IntFieldUpdateOperationsInput | number
     salesReturn_id?: IntFieldUpdateOperationsInput | number
     productSerialsId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -50095,9 +50441,14 @@ export namespace Prisma {
     serial?: StringFieldUpdateOperationsInput | string
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Products?: ProductsUpdateOneWithoutProductSerialsNestedInput
+    supplier?: SuppliersUpdateOneWithoutProductSerialsNestedInput
     SalesItemSerials?: SalesItemSerialsUpdateManyWithoutProductSerialsNestedInput
     purchaseItemSerials?: PurchaseItemSerialsUpdateManyWithoutProductSerialsNestedInput
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
@@ -50112,6 +50463,11 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
@@ -50124,11 +50480,13 @@ export namespace Prisma {
 
   export type SalesCreateWithoutExchangesInput = {
     saleNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totaldiscount?: Decimal | DecimalJsLike | number | string | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount?: number | null
     dueDate?: Date | string | null
     status: string
+    paymentMethod?: string | null
+    note?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Customers?: CustomersCreateNestedOneWithoutSalesInput
@@ -50140,11 +50498,13 @@ export namespace Prisma {
   export type SalesUncheckedCreateWithoutExchangesInput = {
     id?: number
     saleNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totaldiscount?: Decimal | DecimalJsLike | number | string | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount?: number | null
     dueDate?: Date | string | null
     status: string
+    paymentMethod?: string | null
+    note?: string | null
     customer_id?: number | null
     user_id: number
     createdAt?: Date | string
@@ -50240,7 +50600,7 @@ export namespace Prisma {
 
   export type ExchangesItemsCreateWithoutExchangesInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -50252,7 +50612,7 @@ export namespace Prisma {
   export type ExchangesItemsUncheckedCreateWithoutExchangesInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     note: string
     oldProduct_id: number
     newProduct_id: number
@@ -50284,11 +50644,13 @@ export namespace Prisma {
 
   export type SalesUpdateWithoutExchangesInput = {
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Customers?: CustomersUpdateOneWithoutSalesNestedInput
@@ -50300,11 +50662,13 @@ export namespace Prisma {
   export type SalesUncheckedUpdateWithoutExchangesInput = {
     id?: IntFieldUpdateOperationsInput | number
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     user_id?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -50427,16 +50791,12 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     Categories?: CategoriesCreateNestedOneWithoutProductsInput
-    supplier?: SuppliersCreateNestedOneWithoutProductsInput
     creator?: UsersCreateNestedOneWithoutCreatedProductsInput
     updater?: UsersCreateNestedOneWithoutUpdatedProductsInput
     SalesItems?: SalesItemsCreateNestedManyWithoutProductsInput
@@ -50454,14 +50814,10 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     category_id: number
-    supplier_id?: number | null
     created_by?: number | null
     updated_by?: number | null
     createdAt?: Date | string
@@ -50485,16 +50841,12 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     Categories?: CategoriesCreateNestedOneWithoutProductsInput
-    supplier?: SuppliersCreateNestedOneWithoutProductsInput
     creator?: UsersCreateNestedOneWithoutCreatedProductsInput
     updater?: UsersCreateNestedOneWithoutUpdatedProductsInput
     SalesItems?: SalesItemsCreateNestedManyWithoutProductsInput
@@ -50512,14 +50864,10 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     category_id: number
-    supplier_id?: number | null
     created_by?: number | null
     updated_by?: number | null
     createdAt?: Date | string
@@ -50539,8 +50887,8 @@ export namespace Prisma {
 
   export type ExchangesCreateWithoutExchangeItemsInput = {
     exchangeNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totalPayback: Decimal | DecimalJsLike | number | string
+    totalPaid: number
+    totalPayback: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -50552,8 +50900,8 @@ export namespace Prisma {
   export type ExchangesUncheckedCreateWithoutExchangeItemsInput = {
     id?: number
     exchangeNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totalPayback: Decimal | DecimalJsLike | number | string
+    totalPaid: number
+    totalPayback: number
     note: string
     sales_id: number
     user_id: number
@@ -50568,6 +50916,8 @@ export namespace Prisma {
   }
 
   export type ExchangeItemSerialsCreateWithoutExchangesItemsInput = {
+    exchangePrice: number
+    exchangedAt?: Date | string
     OldProductSerials: ProductSerialsCreateNestedOneWithoutExchangeItemSerialsOldInput
     NewProductSerials: ProductSerialsCreateNestedOneWithoutExchangeItemSerialsNewInput
   }
@@ -50576,6 +50926,8 @@ export namespace Prisma {
     id?: number
     serial_id_old: number
     serial_id_new: number
+    exchangePrice: number
+    exchangedAt?: Date | string
   }
 
   export type ExchangeItemSerialsCreateOrConnectWithoutExchangesItemsInput = {
@@ -50605,16 +50957,12 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Categories?: CategoriesUpdateOneWithoutProductsNestedInput
-    supplier?: SuppliersUpdateOneWithoutProductsNestedInput
     creator?: UsersUpdateOneWithoutCreatedProductsNestedInput
     updater?: UsersUpdateOneWithoutUpdatedProductsNestedInput
     SalesItems?: SalesItemsUpdateManyWithoutProductsNestedInput
@@ -50632,14 +50980,10 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     category_id?: IntFieldUpdateOperationsInput | number
-    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -50669,16 +51013,12 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Categories?: CategoriesUpdateOneWithoutProductsNestedInput
-    supplier?: SuppliersUpdateOneWithoutProductsNestedInput
     creator?: UsersUpdateOneWithoutCreatedProductsNestedInput
     updater?: UsersUpdateOneWithoutUpdatedProductsNestedInput
     SalesItems?: SalesItemsUpdateManyWithoutProductsNestedInput
@@ -50696,14 +51036,10 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     category_id?: IntFieldUpdateOperationsInput | number
-    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -50729,8 +51065,8 @@ export namespace Prisma {
 
   export type ExchangesUpdateWithoutExchangeItemsInput = {
     exchangeNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -50742,8 +51078,8 @@ export namespace Prisma {
   export type ExchangesUncheckedUpdateWithoutExchangeItemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     exchangeNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
@@ -50770,7 +51106,7 @@ export namespace Prisma {
 
   export type ExchangesItemsCreateWithoutExchangeItemSerialsInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -50782,7 +51118,7 @@ export namespace Prisma {
   export type ExchangesItemsUncheckedCreateWithoutExchangeItemSerialsInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     note: string
     oldProduct_id: number
     newProduct_id: number
@@ -50800,9 +51136,14 @@ export namespace Prisma {
     serial: string
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
     createdAt?: Date | string
     updatedAt?: Date | string
     Products?: ProductsCreateNestedOneWithoutProductSerialsInput
+    supplier?: SuppliersCreateNestedOneWithoutProductSerialsInput
     SalesItemSerials?: SalesItemSerialsCreateNestedManyWithoutProductSerialsInput
     salesReturnItemSerials?: SalesReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
     purchaseItemSerials?: PurchaseItemSerialsCreateNestedManyWithoutProductSerialsInput
@@ -50817,6 +51158,11 @@ export namespace Prisma {
     product_id: number
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
+    supplier_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
@@ -50836,9 +51182,14 @@ export namespace Prisma {
     serial: string
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
     createdAt?: Date | string
     updatedAt?: Date | string
     Products?: ProductsCreateNestedOneWithoutProductSerialsInput
+    supplier?: SuppliersCreateNestedOneWithoutProductSerialsInput
     SalesItemSerials?: SalesItemSerialsCreateNestedManyWithoutProductSerialsInput
     salesReturnItemSerials?: SalesReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
     purchaseItemSerials?: PurchaseItemSerialsCreateNestedManyWithoutProductSerialsInput
@@ -50853,6 +51204,11 @@ export namespace Prisma {
     product_id: number
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
+    supplier_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
@@ -50881,7 +51237,7 @@ export namespace Prisma {
 
   export type ExchangesItemsUpdateWithoutExchangeItemSerialsInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -50893,7 +51249,7 @@ export namespace Prisma {
   export type ExchangesItemsUncheckedUpdateWithoutExchangeItemSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     oldProduct_id?: IntFieldUpdateOperationsInput | number
     newProduct_id?: IntFieldUpdateOperationsInput | number
@@ -50917,9 +51273,14 @@ export namespace Prisma {
     serial?: StringFieldUpdateOperationsInput | string
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Products?: ProductsUpdateOneWithoutProductSerialsNestedInput
+    supplier?: SuppliersUpdateOneWithoutProductSerialsNestedInput
     SalesItemSerials?: SalesItemSerialsUpdateManyWithoutProductSerialsNestedInput
     salesReturnItemSerials?: SalesReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
     purchaseItemSerials?: PurchaseItemSerialsUpdateManyWithoutProductSerialsNestedInput
@@ -50934,6 +51295,11 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
@@ -50959,9 +51325,14 @@ export namespace Prisma {
     serial?: StringFieldUpdateOperationsInput | string
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Products?: ProductsUpdateOneWithoutProductSerialsNestedInput
+    supplier?: SuppliersUpdateOneWithoutProductSerialsNestedInput
     SalesItemSerials?: SalesItemSerialsUpdateManyWithoutProductSerialsNestedInput
     salesReturnItemSerials?: SalesReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
     purchaseItemSerials?: PurchaseItemSerialsUpdateManyWithoutProductSerialsNestedInput
@@ -50976,6 +51347,11 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
@@ -50993,7 +51369,7 @@ export namespace Prisma {
     phone: string
     address?: string | null
     PurchasesReturn?: PurchasesReturnCreateNestedManyWithoutSuppliersInput
-    products?: ProductsCreateNestedManyWithoutSupplierInput
+    productSerials?: ProductSerialsCreateNestedManyWithoutSupplierInput
   }
 
   export type SuppliersUncheckedCreateWithoutPurchasesInput = {
@@ -51004,7 +51380,7 @@ export namespace Prisma {
     phone: string
     address?: string | null
     PurchasesReturn?: PurchasesReturnUncheckedCreateNestedManyWithoutSuppliersInput
-    products?: ProductsUncheckedCreateNestedManyWithoutSupplierInput
+    productSerials?: ProductSerialsUncheckedCreateNestedManyWithoutSupplierInput
   }
 
   export type SuppliersCreateOrConnectWithoutPurchasesInput = {
@@ -51066,7 +51442,7 @@ export namespace Prisma {
 
   export type PurchasesItemsCreateWithoutPurchasesInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     Products: ProductsCreateNestedOneWithoutPurchasesItemsInput
     purchaseItemSerials?: PurchaseItemSerialsCreateNestedManyWithoutPurchasesItemsInput
   }
@@ -51074,7 +51450,7 @@ export namespace Prisma {
   export type PurchasesItemsUncheckedCreateWithoutPurchasesInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     product_id: number
     purchaseItemSerials?: PurchaseItemSerialsUncheckedCreateNestedManyWithoutPurchasesItemsInput
   }
@@ -51091,7 +51467,7 @@ export namespace Prisma {
 
   export type PurchasesReturnCreateWithoutPurchasesInput = {
     returnNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalPaid: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -51103,7 +51479,7 @@ export namespace Prisma {
   export type PurchasesReturnUncheckedCreateWithoutPurchasesInput = {
     id?: number
     returnNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalPaid: number
     note: string
     user_id: number
     supplier_id: number
@@ -51140,7 +51516,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     address?: NullableStringFieldUpdateOperationsInput | string | null
     PurchasesReturn?: PurchasesReturnUpdateManyWithoutSuppliersNestedInput
-    products?: ProductsUpdateManyWithoutSupplierNestedInput
+    productSerials?: ProductSerialsUpdateManyWithoutSupplierNestedInput
   }
 
   export type SuppliersUncheckedUpdateWithoutPurchasesInput = {
@@ -51151,7 +51527,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     address?: NullableStringFieldUpdateOperationsInput | string | null
     PurchasesReturn?: PurchasesReturnUncheckedUpdateManyWithoutSuppliersNestedInput
-    products?: ProductsUncheckedUpdateManyWithoutSupplierNestedInput
+    productSerials?: ProductSerialsUncheckedUpdateManyWithoutSupplierNestedInput
   }
 
   export type UsersUpsertWithoutPurchasesInput = {
@@ -51246,8 +51622,8 @@ export namespace Prisma {
 
   export type PurchasesCreateWithoutPurchasesItemsInput = {
     purchaseNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalAmount: number
+    totalPaid: number
     dueDate: Date | string
     note?: string | null
     createdAt?: Date | string
@@ -51260,8 +51636,8 @@ export namespace Prisma {
   export type PurchasesUncheckedCreateWithoutPurchasesItemsInput = {
     id?: number
     purchaseNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalAmount: number
+    totalPaid: number
     dueDate: Date | string
     note?: string | null
     supplier_id: number
@@ -51282,16 +51658,12 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     Categories?: CategoriesCreateNestedOneWithoutProductsInput
-    supplier?: SuppliersCreateNestedOneWithoutProductsInput
     creator?: UsersCreateNestedOneWithoutCreatedProductsInput
     updater?: UsersCreateNestedOneWithoutUpdatedProductsInput
     SalesItems?: SalesItemsCreateNestedManyWithoutProductsInput
@@ -51309,14 +51681,10 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     category_id: number
-    supplier_id?: number | null
     created_by?: number | null
     updated_by?: number | null
     createdAt?: Date | string
@@ -51335,12 +51703,16 @@ export namespace Prisma {
   }
 
   export type PurchaseItemSerialsCreateWithoutPurchasesItemsInput = {
+    purchasedPrice: number
+    purchasedAt?: Date | string
     ProductSerials: ProductSerialsCreateNestedOneWithoutPurchaseItemSerialsInput
   }
 
   export type PurchaseItemSerialsUncheckedCreateWithoutPurchasesItemsInput = {
     id?: number
     serial_id: number
+    purchasedPrice: number
+    purchasedAt?: Date | string
   }
 
   export type PurchaseItemSerialsCreateOrConnectWithoutPurchasesItemsInput = {
@@ -51366,8 +51738,8 @@ export namespace Prisma {
 
   export type PurchasesUpdateWithoutPurchasesItemsInput = {
     purchaseNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51380,8 +51752,8 @@ export namespace Prisma {
   export type PurchasesUncheckedUpdateWithoutPurchasesItemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     purchaseNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     supplier_id?: IntFieldUpdateOperationsInput | number
@@ -51408,16 +51780,12 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Categories?: CategoriesUpdateOneWithoutProductsNestedInput
-    supplier?: SuppliersUpdateOneWithoutProductsNestedInput
     creator?: UsersUpdateOneWithoutCreatedProductsNestedInput
     updater?: UsersUpdateOneWithoutUpdatedProductsNestedInput
     SalesItems?: SalesItemsUpdateManyWithoutProductsNestedInput
@@ -51435,14 +51803,10 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     category_id?: IntFieldUpdateOperationsInput | number
-    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51473,7 +51837,7 @@ export namespace Prisma {
 
   export type PurchasesItemsCreateWithoutPurchaseItemSerialsInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     Purchases: PurchasesCreateNestedOneWithoutPurchasesItemsInput
     Products: ProductsCreateNestedOneWithoutPurchasesItemsInput
   }
@@ -51481,7 +51845,7 @@ export namespace Prisma {
   export type PurchasesItemsUncheckedCreateWithoutPurchaseItemSerialsInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     purchase_id: number
     product_id: number
   }
@@ -51495,9 +51859,14 @@ export namespace Prisma {
     serial: string
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
     createdAt?: Date | string
     updatedAt?: Date | string
     Products?: ProductsCreateNestedOneWithoutProductSerialsInput
+    supplier?: SuppliersCreateNestedOneWithoutProductSerialsInput
     SalesItemSerials?: SalesItemSerialsCreateNestedManyWithoutProductSerialsInput
     salesReturnItemSerials?: SalesReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
@@ -51512,6 +51881,11 @@ export namespace Prisma {
     product_id: number
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
+    supplier_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
@@ -51540,7 +51914,7 @@ export namespace Prisma {
 
   export type PurchasesItemsUpdateWithoutPurchaseItemSerialsInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     Purchases?: PurchasesUpdateOneRequiredWithoutPurchasesItemsNestedInput
     Products?: ProductsUpdateOneRequiredWithoutPurchasesItemsNestedInput
   }
@@ -51548,7 +51922,7 @@ export namespace Prisma {
   export type PurchasesItemsUncheckedUpdateWithoutPurchaseItemSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     purchase_id?: IntFieldUpdateOperationsInput | number
     product_id?: IntFieldUpdateOperationsInput | number
   }
@@ -51568,9 +51942,14 @@ export namespace Prisma {
     serial?: StringFieldUpdateOperationsInput | string
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Products?: ProductsUpdateOneWithoutProductSerialsNestedInput
+    supplier?: SuppliersUpdateOneWithoutProductSerialsNestedInput
     SalesItemSerials?: SalesItemSerialsUpdateManyWithoutProductSerialsNestedInput
     salesReturnItemSerials?: SalesReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
@@ -51585,6 +51964,11 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
@@ -51597,8 +51981,8 @@ export namespace Prisma {
 
   export type PurchasesCreateWithoutPurchasesReturnInput = {
     purchaseNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalAmount: number
+    totalPaid: number
     dueDate: Date | string
     note?: string | null
     createdAt?: Date | string
@@ -51611,8 +51995,8 @@ export namespace Prisma {
   export type PurchasesUncheckedCreateWithoutPurchasesReturnInput = {
     id?: number
     purchaseNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalAmount: number
+    totalPaid: number
     dueDate: Date | string
     note?: string | null
     supplier_id: number
@@ -51686,7 +52070,7 @@ export namespace Prisma {
     phone: string
     address?: string | null
     Purchases?: PurchasesCreateNestedManyWithoutSuppliersInput
-    products?: ProductsCreateNestedManyWithoutSupplierInput
+    productSerials?: ProductSerialsCreateNestedManyWithoutSupplierInput
   }
 
   export type SuppliersUncheckedCreateWithoutPurchasesReturnInput = {
@@ -51697,7 +52081,7 @@ export namespace Prisma {
     phone: string
     address?: string | null
     Purchases?: PurchasesUncheckedCreateNestedManyWithoutSuppliersInput
-    products?: ProductsUncheckedCreateNestedManyWithoutSupplierInput
+    productSerials?: ProductSerialsUncheckedCreateNestedManyWithoutSupplierInput
   }
 
   export type SuppliersCreateOrConnectWithoutPurchasesReturnInput = {
@@ -51707,7 +52091,7 @@ export namespace Prisma {
 
   export type PurchasesReturnItemsCreateWithoutPurchasesReturnInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     Products: ProductsCreateNestedOneWithoutPurchasesReturnItemsInput
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsCreateNestedManyWithoutPurchasesReturnItemsInput
   }
@@ -51715,7 +52099,7 @@ export namespace Prisma {
   export type PurchasesReturnItemsUncheckedCreateWithoutPurchasesReturnInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     products_id: number
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedCreateNestedManyWithoutPurchasesReturnItemsInput
   }
@@ -51743,8 +52127,8 @@ export namespace Prisma {
 
   export type PurchasesUpdateWithoutPurchasesReturnInput = {
     purchaseNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51757,8 +52141,8 @@ export namespace Prisma {
   export type PurchasesUncheckedUpdateWithoutPurchasesReturnInput = {
     id?: IntFieldUpdateOperationsInput | number
     purchaseNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     supplier_id?: IntFieldUpdateOperationsInput | number
@@ -51844,7 +52228,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     address?: NullableStringFieldUpdateOperationsInput | string | null
     Purchases?: PurchasesUpdateManyWithoutSuppliersNestedInput
-    products?: ProductsUpdateManyWithoutSupplierNestedInput
+    productSerials?: ProductSerialsUpdateManyWithoutSupplierNestedInput
   }
 
   export type SuppliersUncheckedUpdateWithoutPurchasesReturnInput = {
@@ -51855,7 +52239,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     address?: NullableStringFieldUpdateOperationsInput | string | null
     Purchases?: PurchasesUncheckedUpdateManyWithoutSuppliersNestedInput
-    products?: ProductsUncheckedUpdateManyWithoutSupplierNestedInput
+    productSerials?: ProductSerialsUncheckedUpdateManyWithoutSupplierNestedInput
   }
 
   export type PurchasesReturnItemsUpsertWithWhereUniqueWithoutPurchasesReturnInput = {
@@ -51880,16 +52264,12 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     createdAt?: Date | string
     updatedAt?: Date | string
     Categories?: CategoriesCreateNestedOneWithoutProductsInput
-    supplier?: SuppliersCreateNestedOneWithoutProductsInput
     creator?: UsersCreateNestedOneWithoutCreatedProductsInput
     updater?: UsersCreateNestedOneWithoutUpdatedProductsInput
     SalesItems?: SalesItemsCreateNestedManyWithoutProductsInput
@@ -51907,14 +52287,10 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     category_id: number
-    supplier_id?: number | null
     created_by?: number | null
     updated_by?: number | null
     createdAt?: Date | string
@@ -51934,7 +52310,7 @@ export namespace Prisma {
 
   export type PurchasesReturnCreateWithoutPurchasesReturnItemsInput = {
     returnNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalPaid: number
     note: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -51946,7 +52322,7 @@ export namespace Prisma {
   export type PurchasesReturnUncheckedCreateWithoutPurchasesReturnItemsInput = {
     id?: number
     returnNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalPaid: number
     note: string
     purchase_id: number
     user_id: number
@@ -51961,12 +52337,16 @@ export namespace Prisma {
   }
 
   export type PurchaseReturnItemSerialsCreateWithoutPurchasesReturnItemsInput = {
+    returnedPrice: number
+    returnedAt?: Date | string
     ProductSerials: ProductSerialsCreateNestedOneWithoutPurchaseReturnItemSerialsInput
   }
 
   export type PurchaseReturnItemSerialsUncheckedCreateWithoutPurchasesReturnItemsInput = {
     id?: number
     serial_id: number
+    returnedPrice: number
+    returnedAt?: Date | string
   }
 
   export type PurchaseReturnItemSerialsCreateOrConnectWithoutPurchasesReturnItemsInput = {
@@ -51996,16 +52376,12 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Categories?: CategoriesUpdateOneWithoutProductsNestedInput
-    supplier?: SuppliersUpdateOneWithoutProductsNestedInput
     creator?: UsersUpdateOneWithoutCreatedProductsNestedInput
     updater?: UsersUpdateOneWithoutUpdatedProductsNestedInput
     SalesItems?: SalesItemsUpdateManyWithoutProductsNestedInput
@@ -52023,14 +52399,10 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     category_id?: IntFieldUpdateOperationsInput | number
-    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52056,7 +52428,7 @@ export namespace Prisma {
 
   export type PurchasesReturnUpdateWithoutPurchasesReturnItemsInput = {
     returnNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52068,7 +52440,7 @@ export namespace Prisma {
   export type PurchasesReturnUncheckedUpdateWithoutPurchasesReturnItemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     purchase_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
@@ -52095,7 +52467,7 @@ export namespace Prisma {
 
   export type PurchasesReturnItemsCreateWithoutPurchaseReturnItemSerialsInput = {
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     Products: ProductsCreateNestedOneWithoutPurchasesReturnItemsInput
     PurchasesReturn: PurchasesReturnCreateNestedOneWithoutPurchasesReturnItemsInput
   }
@@ -52103,7 +52475,7 @@ export namespace Prisma {
   export type PurchasesReturnItemsUncheckedCreateWithoutPurchaseReturnItemSerialsInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     products_id: number
     purchaseReturn_id: number
   }
@@ -52117,9 +52489,14 @@ export namespace Prisma {
     serial: string
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
     createdAt?: Date | string
     updatedAt?: Date | string
     Products?: ProductsCreateNestedOneWithoutProductSerialsInput
+    supplier?: SuppliersCreateNestedOneWithoutProductSerialsInput
     SalesItemSerials?: SalesItemSerialsCreateNestedManyWithoutProductSerialsInput
     salesReturnItemSerials?: SalesReturnItemSerialsCreateNestedManyWithoutProductSerialsInput
     purchaseItemSerials?: PurchaseItemSerialsCreateNestedManyWithoutProductSerialsInput
@@ -52134,6 +52511,11 @@ export namespace Prisma {
     product_id: number
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
+    supplier_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedCreateNestedManyWithoutProductSerialsInput
@@ -52162,7 +52544,7 @@ export namespace Prisma {
 
   export type PurchasesReturnItemsUpdateWithoutPurchaseReturnItemSerialsInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     Products?: ProductsUpdateOneRequiredWithoutPurchasesReturnItemsNestedInput
     PurchasesReturn?: PurchasesReturnUpdateOneRequiredWithoutPurchasesReturnItemsNestedInput
   }
@@ -52170,7 +52552,7 @@ export namespace Prisma {
   export type PurchasesReturnItemsUncheckedUpdateWithoutPurchaseReturnItemSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     products_id?: IntFieldUpdateOperationsInput | number
     purchaseReturn_id?: IntFieldUpdateOperationsInput | number
   }
@@ -52190,9 +52572,14 @@ export namespace Prisma {
     serial?: StringFieldUpdateOperationsInput | string
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Products?: ProductsUpdateOneWithoutProductSerialsNestedInput
+    supplier?: SuppliersUpdateOneWithoutProductSerialsNestedInput
     SalesItemSerials?: SalesItemSerialsUpdateManyWithoutProductSerialsNestedInput
     salesReturnItemSerials?: SalesReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
     purchaseItemSerials?: PurchaseItemSerialsUpdateManyWithoutProductSerialsNestedInput
@@ -52207,6 +52594,11 @@ export namespace Prisma {
     product_id?: IntFieldUpdateOperationsInput | number
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
@@ -52543,11 +52935,13 @@ export namespace Prisma {
   export type SalesCreateManyUsersInput = {
     id?: number
     saleNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totaldiscount?: Decimal | DecimalJsLike | number | string | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount?: number | null
     dueDate?: Date | string | null
     status: string
+    paymentMethod?: string | null
+    note?: string | null
     customer_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -52556,7 +52950,7 @@ export namespace Prisma {
   export type SalesReturnCreateManyUsersInput = {
     id?: number
     returnNo: string
-    total_payback: Decimal | DecimalJsLike | number | string
+    total_payback: number
     note: string
     sales_id: number
     customer_id: number
@@ -52567,8 +52961,8 @@ export namespace Prisma {
   export type ExchangesCreateManyUsersInput = {
     id?: number
     exchangeNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totalPayback: Decimal | DecimalJsLike | number | string
+    totalPaid: number
+    totalPayback: number
     note: string
     sales_id: number
     customer_id: number
@@ -52579,8 +52973,8 @@ export namespace Prisma {
   export type PurchasesCreateManyUsersInput = {
     id?: number
     purchaseNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalAmount: number
+    totalPaid: number
     dueDate: Date | string
     note?: string | null
     supplier_id: number
@@ -52591,7 +52985,7 @@ export namespace Prisma {
   export type PurchasesReturnCreateManyUsersInput = {
     id?: number
     returnNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalPaid: number
     note: string
     purchase_id: number
     supplier_id: number
@@ -52604,7 +52998,7 @@ export namespace Prisma {
     serviceNo: string
     serviceProductName: string
     serviceDescription: string
-    serviceCost: Decimal | DecimalJsLike | number | string
+    serviceCost: number
     serviceStatus: string
     customer_id?: number | null
     createdAt?: Date | string
@@ -52618,14 +53012,10 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     category_id: number
-    supplier_id?: number | null
     updated_by?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -52638,14 +53028,10 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
     category_id: number
-    supplier_id?: number | null
     created_by?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -52655,7 +53041,7 @@ export namespace Prisma {
     id?: number
     expenseNo: string
     title: string
-    amount: Decimal | DecimalJsLike | number | string
+    amount: number
     date?: Date | string
     description?: string | null
     createdAt?: Date | string
@@ -52681,11 +53067,13 @@ export namespace Prisma {
 
   export type SalesUpdateWithoutUsersInput = {
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Customers?: CustomersUpdateOneWithoutSalesNestedInput
@@ -52697,11 +53085,13 @@ export namespace Prisma {
   export type SalesUncheckedUpdateWithoutUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52713,11 +53103,13 @@ export namespace Prisma {
   export type SalesUncheckedUpdateManyWithoutUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52725,7 +53117,7 @@ export namespace Prisma {
 
   export type SalesReturnUpdateWithoutUsersInput = {
     returnNo?: StringFieldUpdateOperationsInput | string
-    total_payback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52737,7 +53129,7 @@ export namespace Prisma {
   export type SalesReturnUncheckedUpdateWithoutUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    total_payback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     customer_id?: IntFieldUpdateOperationsInput | number
@@ -52749,7 +53141,7 @@ export namespace Prisma {
   export type SalesReturnUncheckedUpdateManyWithoutUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    total_payback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     customer_id?: IntFieldUpdateOperationsInput | number
@@ -52759,8 +53151,8 @@ export namespace Prisma {
 
   export type ExchangesUpdateWithoutUsersInput = {
     exchangeNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52772,8 +53164,8 @@ export namespace Prisma {
   export type ExchangesUncheckedUpdateWithoutUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
     exchangeNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     customer_id?: IntFieldUpdateOperationsInput | number
@@ -52785,8 +53177,8 @@ export namespace Prisma {
   export type ExchangesUncheckedUpdateManyWithoutUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
     exchangeNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     customer_id?: IntFieldUpdateOperationsInput | number
@@ -52796,8 +53188,8 @@ export namespace Prisma {
 
   export type PurchasesUpdateWithoutUsersInput = {
     purchaseNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52810,8 +53202,8 @@ export namespace Prisma {
   export type PurchasesUncheckedUpdateWithoutUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
     purchaseNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     supplier_id?: IntFieldUpdateOperationsInput | number
@@ -52824,8 +53216,8 @@ export namespace Prisma {
   export type PurchasesUncheckedUpdateManyWithoutUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
     purchaseNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     supplier_id?: IntFieldUpdateOperationsInput | number
@@ -52835,7 +53227,7 @@ export namespace Prisma {
 
   export type PurchasesReturnUpdateWithoutUsersInput = {
     returnNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52847,7 +53239,7 @@ export namespace Prisma {
   export type PurchasesReturnUncheckedUpdateWithoutUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     purchase_id?: IntFieldUpdateOperationsInput | number
     supplier_id?: IntFieldUpdateOperationsInput | number
@@ -52859,7 +53251,7 @@ export namespace Prisma {
   export type PurchasesReturnUncheckedUpdateManyWithoutUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     purchase_id?: IntFieldUpdateOperationsInput | number
     supplier_id?: IntFieldUpdateOperationsInput | number
@@ -52871,7 +53263,7 @@ export namespace Prisma {
     serviceNo?: StringFieldUpdateOperationsInput | string
     serviceProductName?: StringFieldUpdateOperationsInput | string
     serviceDescription?: StringFieldUpdateOperationsInput | string
-    serviceCost?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCost?: IntFieldUpdateOperationsInput | number
     serviceStatus?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52883,7 +53275,7 @@ export namespace Prisma {
     serviceNo?: StringFieldUpdateOperationsInput | string
     serviceProductName?: StringFieldUpdateOperationsInput | string
     serviceDescription?: StringFieldUpdateOperationsInput | string
-    serviceCost?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCost?: IntFieldUpdateOperationsInput | number
     serviceStatus?: StringFieldUpdateOperationsInput | string
     customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52895,7 +53287,7 @@ export namespace Prisma {
     serviceNo?: StringFieldUpdateOperationsInput | string
     serviceProductName?: StringFieldUpdateOperationsInput | string
     serviceDescription?: StringFieldUpdateOperationsInput | string
-    serviceCost?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCost?: IntFieldUpdateOperationsInput | number
     serviceStatus?: StringFieldUpdateOperationsInput | string
     customer_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52908,16 +53300,12 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Categories?: CategoriesUpdateOneWithoutProductsNestedInput
-    supplier?: SuppliersUpdateOneWithoutProductsNestedInput
     updater?: UsersUpdateOneWithoutUpdatedProductsNestedInput
     SalesItems?: SalesItemsUpdateManyWithoutProductsNestedInput
     SalesReturnItems?: SalesReturnItemsUpdateManyWithoutProductsNestedInput
@@ -52935,14 +53323,10 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     category_id?: IntFieldUpdateOperationsInput | number
-    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52962,14 +53346,10 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     category_id?: IntFieldUpdateOperationsInput | number
-    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52981,16 +53361,12 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Categories?: CategoriesUpdateOneWithoutProductsNestedInput
-    supplier?: SuppliersUpdateOneWithoutProductsNestedInput
     creator?: UsersUpdateOneWithoutCreatedProductsNestedInput
     SalesItems?: SalesItemsUpdateManyWithoutProductsNestedInput
     SalesReturnItems?: SalesReturnItemsUpdateManyWithoutProductsNestedInput
@@ -53008,14 +53384,10 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     category_id?: IntFieldUpdateOperationsInput | number
-    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53035,14 +53407,10 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     category_id?: IntFieldUpdateOperationsInput | number
-    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53051,7 +53419,7 @@ export namespace Prisma {
   export type ExpensesUpdateWithoutUsersInput = {
     expenseNo?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: IntFieldUpdateOperationsInput | number
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53062,7 +53430,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     expenseNo?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: IntFieldUpdateOperationsInput | number
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53073,7 +53441,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     expenseNo?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount?: IntFieldUpdateOperationsInput | number
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53083,11 +53451,13 @@ export namespace Prisma {
   export type SalesCreateManyCustomersInput = {
     id?: number
     saleNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totaldiscount?: Decimal | DecimalJsLike | number | string | null
+    totalAmount: number
+    totalPaid: number
+    totaldiscount?: number | null
     dueDate?: Date | string | null
     status: string
+    paymentMethod?: string | null
+    note?: string | null
     user_id: number
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -53096,7 +53466,7 @@ export namespace Prisma {
   export type SalesReturnCreateManyCustomersInput = {
     id?: number
     returnNo: string
-    total_payback: Decimal | DecimalJsLike | number | string
+    total_payback: number
     note: string
     sales_id: number
     user_id: number
@@ -53107,8 +53477,8 @@ export namespace Prisma {
   export type ExchangesCreateManyCustomersInput = {
     id?: number
     exchangeNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totalPayback: Decimal | DecimalJsLike | number | string
+    totalPaid: number
+    totalPayback: number
     note: string
     sales_id: number
     user_id: number
@@ -53121,7 +53491,7 @@ export namespace Prisma {
     serviceNo: string
     serviceProductName: string
     serviceDescription: string
-    serviceCost: Decimal | DecimalJsLike | number | string
+    serviceCost: number
     serviceStatus: string
     user_id?: number | null
     createdAt?: Date | string
@@ -53130,11 +53500,13 @@ export namespace Prisma {
 
   export type SalesUpdateWithoutCustomersInput = {
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Users?: UsersUpdateOneWithoutSalesNestedInput
@@ -53146,11 +53518,13 @@ export namespace Prisma {
   export type SalesUncheckedUpdateWithoutCustomersInput = {
     id?: IntFieldUpdateOperationsInput | number
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     user_id?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53162,11 +53536,13 @@ export namespace Prisma {
   export type SalesUncheckedUpdateManyWithoutCustomersInput = {
     id?: IntFieldUpdateOperationsInput | number
     saleNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totaldiscount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totaldiscount?: NullableIntFieldUpdateOperationsInput | number | null
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    note?: NullableStringFieldUpdateOperationsInput | string | null
     user_id?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53174,7 +53550,7 @@ export namespace Prisma {
 
   export type SalesReturnUpdateWithoutCustomersInput = {
     returnNo?: StringFieldUpdateOperationsInput | string
-    total_payback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53186,7 +53562,7 @@ export namespace Prisma {
   export type SalesReturnUncheckedUpdateWithoutCustomersInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    total_payback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
@@ -53198,7 +53574,7 @@ export namespace Prisma {
   export type SalesReturnUncheckedUpdateManyWithoutCustomersInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    total_payback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
@@ -53208,8 +53584,8 @@ export namespace Prisma {
 
   export type ExchangesUpdateWithoutCustomersInput = {
     exchangeNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53221,8 +53597,8 @@ export namespace Prisma {
   export type ExchangesUncheckedUpdateWithoutCustomersInput = {
     id?: IntFieldUpdateOperationsInput | number
     exchangeNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
@@ -53234,8 +53610,8 @@ export namespace Prisma {
   export type ExchangesUncheckedUpdateManyWithoutCustomersInput = {
     id?: IntFieldUpdateOperationsInput | number
     exchangeNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     sales_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
@@ -53247,7 +53623,7 @@ export namespace Prisma {
     serviceNo?: StringFieldUpdateOperationsInput | string
     serviceProductName?: StringFieldUpdateOperationsInput | string
     serviceDescription?: StringFieldUpdateOperationsInput | string
-    serviceCost?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCost?: IntFieldUpdateOperationsInput | number
     serviceStatus?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53259,7 +53635,7 @@ export namespace Prisma {
     serviceNo?: StringFieldUpdateOperationsInput | string
     serviceProductName?: StringFieldUpdateOperationsInput | string
     serviceDescription?: StringFieldUpdateOperationsInput | string
-    serviceCost?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCost?: IntFieldUpdateOperationsInput | number
     serviceStatus?: StringFieldUpdateOperationsInput | string
     user_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53271,7 +53647,7 @@ export namespace Prisma {
     serviceNo?: StringFieldUpdateOperationsInput | string
     serviceProductName?: StringFieldUpdateOperationsInput | string
     serviceDescription?: StringFieldUpdateOperationsInput | string
-    serviceCost?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCost?: IntFieldUpdateOperationsInput | number
     serviceStatus?: StringFieldUpdateOperationsInput | string
     user_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53281,8 +53657,8 @@ export namespace Prisma {
   export type PurchasesCreateManySuppliersInput = {
     id?: number
     purchaseNo: string
-    totalAmount: Decimal | DecimalJsLike | number | string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalAmount: number
+    totalPaid: number
     dueDate: Date | string
     note?: string | null
     user_id: number
@@ -53293,7 +53669,7 @@ export namespace Prisma {
   export type PurchasesReturnCreateManySuppliersInput = {
     id?: number
     returnNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalPaid: number
     note: string
     purchase_id: number
     user_id: number
@@ -53301,30 +53677,24 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type ProductsCreateManySupplierInput = {
+  export type ProductSerialsCreateManySupplierInput = {
     id?: number
-    productCode: string
-    name: string
-    specification?: string | null
-    description?: string | null
-    quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
-    useIndividualSerials?: boolean
+    serial: string
+    product_id: number
+    status?: $Enums.SerialStatus
+    warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
     productType?: $Enums.ProductType
-    status?: $Enums.ProductStatus
-    category_id: number
-    created_by?: number | null
-    updated_by?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
   export type PurchasesUpdateWithoutSuppliersInput = {
     purchaseNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53337,8 +53707,8 @@ export namespace Prisma {
   export type PurchasesUncheckedUpdateWithoutSuppliersInput = {
     id?: IntFieldUpdateOperationsInput | number
     purchaseNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     user_id?: IntFieldUpdateOperationsInput | number
@@ -53351,8 +53721,8 @@ export namespace Prisma {
   export type PurchasesUncheckedUpdateManyWithoutSuppliersInput = {
     id?: IntFieldUpdateOperationsInput | number
     purchaseNo?: StringFieldUpdateOperationsInput | string
-    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: IntFieldUpdateOperationsInput | number
+    totalPaid?: IntFieldUpdateOperationsInput | number
     dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     user_id?: IntFieldUpdateOperationsInput | number
@@ -53362,7 +53732,7 @@ export namespace Prisma {
 
   export type PurchasesReturnUpdateWithoutSuppliersInput = {
     returnNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53374,7 +53744,7 @@ export namespace Prisma {
   export type PurchasesReturnUncheckedUpdateWithoutSuppliersInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     purchase_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
@@ -53386,7 +53756,7 @@ export namespace Prisma {
   export type PurchasesReturnUncheckedUpdateManyWithoutSuppliersInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     purchase_id?: IntFieldUpdateOperationsInput | number
     user_id?: IntFieldUpdateOperationsInput | number
@@ -53394,75 +53764,57 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ProductsUpdateWithoutSupplierInput = {
-    productCode?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    specification?: NullableStringFieldUpdateOperationsInput | string | null
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
+  export type ProductSerialsUpdateWithoutSupplierInput = {
+    serial?: StringFieldUpdateOperationsInput | string
+    status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
+    warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
     productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
-    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    Categories?: CategoriesUpdateOneWithoutProductsNestedInput
-    creator?: UsersUpdateOneWithoutCreatedProductsNestedInput
-    updater?: UsersUpdateOneWithoutUpdatedProductsNestedInput
-    SalesItems?: SalesItemsUpdateManyWithoutProductsNestedInput
-    SalesReturnItems?: SalesReturnItemsUpdateManyWithoutProductsNestedInput
-    exchangeItemsOld?: ExchangesItemsUpdateManyWithoutOldProductNestedInput
-    exchangeItemsNew?: ExchangesItemsUpdateManyWithoutNewProductNestedInput
-    PurchasesItems?: PurchasesItemsUpdateManyWithoutProductsNestedInput
-    PurchasesReturnItems?: PurchasesReturnItemsUpdateManyWithoutProductsNestedInput
-    productSerials?: ProductSerialsUpdateManyWithoutProductsNestedInput
+    Products?: ProductsUpdateOneWithoutProductSerialsNestedInput
+    SalesItemSerials?: SalesItemSerialsUpdateManyWithoutProductSerialsNestedInput
+    salesReturnItemSerials?: SalesReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
+    purchaseItemSerials?: PurchaseItemSerialsUpdateManyWithoutProductSerialsNestedInput
+    purchaseReturnItemSerials?: PurchaseReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
+    salesReturnItems?: SalesReturnItemsUpdateManyWithoutProductSerialsNestedInput
+    exchangeItemSerialsOld?: ExchangeItemSerialsUpdateManyWithoutOldProductSerialsNestedInput
+    exchangeItemSerialsNew?: ExchangeItemSerialsUpdateManyWithoutNewProductSerialsNestedInput
   }
 
-  export type ProductsUncheckedUpdateWithoutSupplierInput = {
+  export type ProductSerialsUncheckedUpdateWithoutSupplierInput = {
     id?: IntFieldUpdateOperationsInput | number
-    productCode?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    specification?: NullableStringFieldUpdateOperationsInput | string | null
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
+    serial?: StringFieldUpdateOperationsInput | string
+    product_id?: IntFieldUpdateOperationsInput | number
+    status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
+    warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
     productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
-    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-    category_id?: IntFieldUpdateOperationsInput | number
-    created_by?: NullableIntFieldUpdateOperationsInput | number | null
-    updated_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    SalesItems?: SalesItemsUncheckedUpdateManyWithoutProductsNestedInput
-    SalesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutProductsNestedInput
-    exchangeItemsOld?: ExchangesItemsUncheckedUpdateManyWithoutOldProductNestedInput
-    exchangeItemsNew?: ExchangesItemsUncheckedUpdateManyWithoutNewProductNestedInput
-    PurchasesItems?: PurchasesItemsUncheckedUpdateManyWithoutProductsNestedInput
-    PurchasesReturnItems?: PurchasesReturnItemsUncheckedUpdateManyWithoutProductsNestedInput
-    productSerials?: ProductSerialsUncheckedUpdateManyWithoutProductsNestedInput
+    SalesItemSerials?: SalesItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
+    salesReturnItemSerials?: SalesReturnItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
+    purchaseItemSerials?: PurchaseItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
+    purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
+    salesReturnItems?: SalesReturnItemsUncheckedUpdateManyWithoutProductSerialsNestedInput
+    exchangeItemSerialsOld?: ExchangeItemSerialsUncheckedUpdateManyWithoutOldProductSerialsNestedInput
+    exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedUpdateManyWithoutNewProductSerialsNestedInput
   }
 
-  export type ProductsUncheckedUpdateManyWithoutSupplierInput = {
+  export type ProductSerialsUncheckedUpdateManyWithoutSupplierInput = {
     id?: IntFieldUpdateOperationsInput | number
-    productCode?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    specification?: NullableStringFieldUpdateOperationsInput | string | null
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
+    serial?: StringFieldUpdateOperationsInput | string
+    product_id?: IntFieldUpdateOperationsInput | number
+    status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
+    warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
     productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
-    status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-    category_id?: IntFieldUpdateOperationsInput | number
-    created_by?: NullableIntFieldUpdateOperationsInput | number | null
-    updated_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -53474,13 +53826,9 @@ export namespace Prisma {
     specification?: string | null
     description?: string | null
     quantity: number
-    purchasePrice: Decimal | DecimalJsLike | number | string
-    wholesalePrice: Decimal | DecimalJsLike | number | string
-    retailPrice: Decimal | DecimalJsLike | number | string
+    retailPrice?: number | null
     useIndividualSerials?: boolean
-    productType?: $Enums.ProductType
     status?: $Enums.ProductStatus
-    supplier_id?: number | null
     created_by?: number | null
     updated_by?: number | null
     createdAt?: Date | string
@@ -53493,15 +53841,11 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    supplier?: SuppliersUpdateOneWithoutProductsNestedInput
     creator?: UsersUpdateOneWithoutCreatedProductsNestedInput
     updater?: UsersUpdateOneWithoutUpdatedProductsNestedInput
     SalesItems?: SalesItemsUpdateManyWithoutProductsNestedInput
@@ -53520,13 +53864,9 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53547,13 +53887,9 @@ export namespace Prisma {
     specification?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: IntFieldUpdateOperationsInput | number
-    purchasePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    wholesalePrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    retailPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    retailPrice?: NullableIntFieldUpdateOperationsInput | number | null
     useIndividualSerials?: BoolFieldUpdateOperationsInput | boolean
-    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     status?: EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
-    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53563,15 +53899,15 @@ export namespace Prisma {
   export type SalesItemsCreateManyProductsInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    discount?: Decimal | DecimalJsLike | number | string | null
+    unitPrice: number
+    discount?: number | null
     sales_id: number
   }
 
   export type SalesReturnItemsCreateManyProductsInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     salesReturn_id: number
     productSerialsId?: number | null
   }
@@ -53579,7 +53915,7 @@ export namespace Prisma {
   export type ExchangesItemsCreateManyOldProductInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     note: string
     newProduct_id: number
     exchangeId?: number | null
@@ -53590,7 +53926,7 @@ export namespace Prisma {
   export type ExchangesItemsCreateManyNewProductInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     note: string
     oldProduct_id: number
     exchangeId?: number | null
@@ -53601,14 +53937,14 @@ export namespace Prisma {
   export type PurchasesItemsCreateManyProductsInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     purchase_id: number
   }
 
   export type PurchasesReturnItemsCreateManyProductsInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     purchaseReturn_id: number
   }
 
@@ -53617,14 +53953,19 @@ export namespace Prisma {
     serial: string
     status?: $Enums.SerialStatus
     warranty?: $Enums.Warranty
+    purchasePrice: number
+    wholesalePrice: number
+    retailPrice: number
+    productType?: $Enums.ProductType
+    supplier_id?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
   export type SalesItemsUpdateWithoutProductsInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    discount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    discount?: NullableIntFieldUpdateOperationsInput | number | null
     Sales?: SalesUpdateOneWithoutSalesItemsNestedInput
     salesItemSerials?: SalesItemSerialsUpdateManyWithoutSalesItemsNestedInput
   }
@@ -53632,8 +53973,8 @@ export namespace Prisma {
   export type SalesItemsUncheckedUpdateWithoutProductsInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    discount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    discount?: NullableIntFieldUpdateOperationsInput | number | null
     sales_id?: IntFieldUpdateOperationsInput | number
     salesItemSerials?: SalesItemSerialsUncheckedUpdateManyWithoutSalesItemsNestedInput
   }
@@ -53641,14 +53982,14 @@ export namespace Prisma {
   export type SalesItemsUncheckedUpdateManyWithoutProductsInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    discount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    discount?: NullableIntFieldUpdateOperationsInput | number | null
     sales_id?: IntFieldUpdateOperationsInput | number
   }
 
   export type SalesReturnItemsUpdateWithoutProductsInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     SalesReturn?: SalesReturnUpdateOneWithoutSalesReturnItemsNestedInput
     productSerials?: ProductSerialsUpdateOneWithoutSalesReturnItemsNestedInput
     salesReturnItemSerials?: SalesReturnItemSerialsUpdateManyWithoutSalesReturnItemsNestedInput
@@ -53657,7 +53998,7 @@ export namespace Prisma {
   export type SalesReturnItemsUncheckedUpdateWithoutProductsInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     salesReturn_id?: IntFieldUpdateOperationsInput | number
     productSerialsId?: NullableIntFieldUpdateOperationsInput | number | null
     salesReturnItemSerials?: SalesReturnItemSerialsUncheckedUpdateManyWithoutSalesReturnItemsNestedInput
@@ -53666,14 +54007,14 @@ export namespace Prisma {
   export type SalesReturnItemsUncheckedUpdateManyWithoutProductsInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     salesReturn_id?: IntFieldUpdateOperationsInput | number
     productSerialsId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type ExchangesItemsUpdateWithoutOldProductInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53685,7 +54026,7 @@ export namespace Prisma {
   export type ExchangesItemsUncheckedUpdateWithoutOldProductInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     newProduct_id?: IntFieldUpdateOperationsInput | number
     exchangeId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -53697,7 +54038,7 @@ export namespace Prisma {
   export type ExchangesItemsUncheckedUpdateManyWithoutOldProductInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     newProduct_id?: IntFieldUpdateOperationsInput | number
     exchangeId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -53707,7 +54048,7 @@ export namespace Prisma {
 
   export type ExchangesItemsUpdateWithoutNewProductInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53719,7 +54060,7 @@ export namespace Prisma {
   export type ExchangesItemsUncheckedUpdateWithoutNewProductInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     oldProduct_id?: IntFieldUpdateOperationsInput | number
     exchangeId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -53731,7 +54072,7 @@ export namespace Prisma {
   export type ExchangesItemsUncheckedUpdateManyWithoutNewProductInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     oldProduct_id?: IntFieldUpdateOperationsInput | number
     exchangeId?: NullableIntFieldUpdateOperationsInput | number | null
@@ -53741,7 +54082,7 @@ export namespace Prisma {
 
   export type PurchasesItemsUpdateWithoutProductsInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     Purchases?: PurchasesUpdateOneRequiredWithoutPurchasesItemsNestedInput
     purchaseItemSerials?: PurchaseItemSerialsUpdateManyWithoutPurchasesItemsNestedInput
   }
@@ -53749,7 +54090,7 @@ export namespace Prisma {
   export type PurchasesItemsUncheckedUpdateWithoutProductsInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     purchase_id?: IntFieldUpdateOperationsInput | number
     purchaseItemSerials?: PurchaseItemSerialsUncheckedUpdateManyWithoutPurchasesItemsNestedInput
   }
@@ -53757,13 +54098,13 @@ export namespace Prisma {
   export type PurchasesItemsUncheckedUpdateManyWithoutProductsInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     purchase_id?: IntFieldUpdateOperationsInput | number
   }
 
   export type PurchasesReturnItemsUpdateWithoutProductsInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     PurchasesReturn?: PurchasesReturnUpdateOneRequiredWithoutPurchasesReturnItemsNestedInput
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUpdateManyWithoutPurchasesReturnItemsNestedInput
   }
@@ -53771,7 +54112,7 @@ export namespace Prisma {
   export type PurchasesReturnItemsUncheckedUpdateWithoutProductsInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     purchaseReturn_id?: IntFieldUpdateOperationsInput | number
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedUpdateManyWithoutPurchasesReturnItemsNestedInput
   }
@@ -53779,7 +54120,7 @@ export namespace Prisma {
   export type PurchasesReturnItemsUncheckedUpdateManyWithoutProductsInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     purchaseReturn_id?: IntFieldUpdateOperationsInput | number
   }
 
@@ -53787,8 +54128,13 @@ export namespace Prisma {
     serial?: StringFieldUpdateOperationsInput | string
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    supplier?: SuppliersUpdateOneWithoutProductSerialsNestedInput
     SalesItemSerials?: SalesItemSerialsUpdateManyWithoutProductSerialsNestedInput
     salesReturnItemSerials?: SalesReturnItemSerialsUpdateManyWithoutProductSerialsNestedInput
     purchaseItemSerials?: PurchaseItemSerialsUpdateManyWithoutProductSerialsNestedInput
@@ -53803,6 +54149,11 @@ export namespace Prisma {
     serial?: StringFieldUpdateOperationsInput | string
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesItemSerials?: SalesItemSerialsUncheckedUpdateManyWithoutProductSerialsNestedInput
@@ -53819,6 +54170,11 @@ export namespace Prisma {
     serial?: StringFieldUpdateOperationsInput | string
     status?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     warranty?: EnumWarrantyFieldUpdateOperationsInput | $Enums.Warranty
+    purchasePrice?: IntFieldUpdateOperationsInput | number
+    wholesalePrice?: IntFieldUpdateOperationsInput | number
+    retailPrice?: IntFieldUpdateOperationsInput | number
+    productType?: EnumProductTypeFieldUpdateOperationsInput | $Enums.ProductType
+    supplier_id?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -53826,27 +54182,35 @@ export namespace Prisma {
   export type SalesItemSerialsCreateManyProductSerialsInput = {
     id?: number
     salesItem_id: number
+    soldPrice: number
+    soldAt?: Date | string
   }
 
   export type SalesReturnItemSerialsCreateManyProductSerialsInput = {
     id?: number
     salesReturnItem_id: number
+    returnedPrice: number
+    returnedAt?: Date | string
   }
 
   export type PurchaseItemSerialsCreateManyProductSerialsInput = {
     id?: number
     purchaseItem_id: number
+    purchasedPrice: number
+    purchasedAt?: Date | string
   }
 
   export type PurchaseReturnItemSerialsCreateManyProductSerialsInput = {
     id?: number
     purchaseReturnItem_id: number
+    returnedPrice: number
+    returnedAt?: Date | string
   }
 
   export type SalesReturnItemsCreateManyProductSerialsInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     product_id: number
     salesReturn_id: number
   }
@@ -53855,73 +54219,101 @@ export namespace Prisma {
     id?: number
     exchangeItem_id: number
     serial_id_new: number
+    exchangePrice: number
+    exchangedAt?: Date | string
   }
 
   export type ExchangeItemSerialsCreateManyNewProductSerialsInput = {
     id?: number
     exchangeItem_id: number
     serial_id_old: number
+    exchangePrice: number
+    exchangedAt?: Date | string
   }
 
   export type SalesItemSerialsUpdateWithoutProductSerialsInput = {
+    soldPrice?: IntFieldUpdateOperationsInput | number
+    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesItems?: SalesItemsUpdateOneRequiredWithoutSalesItemSerialsNestedInput
   }
 
   export type SalesItemSerialsUncheckedUpdateWithoutProductSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     salesItem_id?: IntFieldUpdateOperationsInput | number
+    soldPrice?: IntFieldUpdateOperationsInput | number
+    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SalesItemSerialsUncheckedUpdateManyWithoutProductSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     salesItem_id?: IntFieldUpdateOperationsInput | number
+    soldPrice?: IntFieldUpdateOperationsInput | number
+    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SalesReturnItemSerialsUpdateWithoutProductSerialsInput = {
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     SalesReturnItems?: SalesReturnItemsUpdateOneRequiredWithoutSalesReturnItemSerialsNestedInput
   }
 
   export type SalesReturnItemSerialsUncheckedUpdateWithoutProductSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     salesReturnItem_id?: IntFieldUpdateOperationsInput | number
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SalesReturnItemSerialsUncheckedUpdateManyWithoutProductSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     salesReturnItem_id?: IntFieldUpdateOperationsInput | number
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PurchaseItemSerialsUpdateWithoutProductSerialsInput = {
+    purchasedPrice?: IntFieldUpdateOperationsInput | number
+    purchasedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     PurchasesItems?: PurchasesItemsUpdateOneRequiredWithoutPurchaseItemSerialsNestedInput
   }
 
   export type PurchaseItemSerialsUncheckedUpdateWithoutProductSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     purchaseItem_id?: IntFieldUpdateOperationsInput | number
+    purchasedPrice?: IntFieldUpdateOperationsInput | number
+    purchasedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PurchaseItemSerialsUncheckedUpdateManyWithoutProductSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     purchaseItem_id?: IntFieldUpdateOperationsInput | number
+    purchasedPrice?: IntFieldUpdateOperationsInput | number
+    purchasedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PurchaseReturnItemSerialsUpdateWithoutProductSerialsInput = {
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     PurchasesReturnItems?: PurchasesReturnItemsUpdateOneRequiredWithoutPurchaseReturnItemSerialsNestedInput
   }
 
   export type PurchaseReturnItemSerialsUncheckedUpdateWithoutProductSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     purchaseReturnItem_id?: IntFieldUpdateOperationsInput | number
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PurchaseReturnItemSerialsUncheckedUpdateManyWithoutProductSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     purchaseReturnItem_id?: IntFieldUpdateOperationsInput | number
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SalesReturnItemsUpdateWithoutProductSerialsInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     Products?: ProductsUpdateOneWithoutSalesReturnItemsNestedInput
     SalesReturn?: SalesReturnUpdateOneWithoutSalesReturnItemsNestedInput
     salesReturnItemSerials?: SalesReturnItemSerialsUpdateManyWithoutSalesReturnItemsNestedInput
@@ -53930,7 +54322,7 @@ export namespace Prisma {
   export type SalesReturnItemsUncheckedUpdateWithoutProductSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     product_id?: IntFieldUpdateOperationsInput | number
     salesReturn_id?: IntFieldUpdateOperationsInput | number
     salesReturnItemSerials?: SalesReturnItemSerialsUncheckedUpdateManyWithoutSalesReturnItemsNestedInput
@@ -53939,12 +54331,14 @@ export namespace Prisma {
   export type SalesReturnItemsUncheckedUpdateManyWithoutProductSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     product_id?: IntFieldUpdateOperationsInput | number
     salesReturn_id?: IntFieldUpdateOperationsInput | number
   }
 
   export type ExchangeItemSerialsUpdateWithoutOldProductSerialsInput = {
+    exchangePrice?: IntFieldUpdateOperationsInput | number
+    exchangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ExchangesItems?: ExchangesItemsUpdateOneRequiredWithoutExchangeItemSerialsNestedInput
     NewProductSerials?: ProductSerialsUpdateOneRequiredWithoutExchangeItemSerialsNewNestedInput
   }
@@ -53953,15 +54347,21 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     exchangeItem_id?: IntFieldUpdateOperationsInput | number
     serial_id_new?: IntFieldUpdateOperationsInput | number
+    exchangePrice?: IntFieldUpdateOperationsInput | number
+    exchangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ExchangeItemSerialsUncheckedUpdateManyWithoutOldProductSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     exchangeItem_id?: IntFieldUpdateOperationsInput | number
     serial_id_new?: IntFieldUpdateOperationsInput | number
+    exchangePrice?: IntFieldUpdateOperationsInput | number
+    exchangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ExchangeItemSerialsUpdateWithoutNewProductSerialsInput = {
+    exchangePrice?: IntFieldUpdateOperationsInput | number
+    exchangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ExchangesItems?: ExchangesItemsUpdateOneRequiredWithoutExchangeItemSerialsNestedInput
     OldProductSerials?: ProductSerialsUpdateOneRequiredWithoutExchangeItemSerialsOldNestedInput
   }
@@ -53970,26 +54370,30 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     exchangeItem_id?: IntFieldUpdateOperationsInput | number
     serial_id_old?: IntFieldUpdateOperationsInput | number
+    exchangePrice?: IntFieldUpdateOperationsInput | number
+    exchangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ExchangeItemSerialsUncheckedUpdateManyWithoutNewProductSerialsInput = {
     id?: IntFieldUpdateOperationsInput | number
     exchangeItem_id?: IntFieldUpdateOperationsInput | number
     serial_id_old?: IntFieldUpdateOperationsInput | number
+    exchangePrice?: IntFieldUpdateOperationsInput | number
+    exchangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SalesItemsCreateManySalesInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
-    discount?: Decimal | DecimalJsLike | number | string | null
+    unitPrice: number
+    discount?: number | null
     product_id: number
   }
 
   export type SalesReturnCreateManySalesInput = {
     id?: number
     returnNo: string
-    total_payback: Decimal | DecimalJsLike | number | string
+    total_payback: number
     note: string
     user_id: number
     customer_id: number
@@ -54000,8 +54404,8 @@ export namespace Prisma {
   export type ExchangesCreateManySalesInput = {
     id?: number
     exchangeNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
-    totalPayback: Decimal | DecimalJsLike | number | string
+    totalPaid: number
+    totalPayback: number
     note: string
     user_id: number
     customer_id: number
@@ -54011,8 +54415,8 @@ export namespace Prisma {
 
   export type SalesItemsUpdateWithoutSalesInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    discount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    discount?: NullableIntFieldUpdateOperationsInput | number | null
     Products?: ProductsUpdateOneWithoutSalesItemsNestedInput
     salesItemSerials?: SalesItemSerialsUpdateManyWithoutSalesItemsNestedInput
   }
@@ -54020,8 +54424,8 @@ export namespace Prisma {
   export type SalesItemsUncheckedUpdateWithoutSalesInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    discount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    discount?: NullableIntFieldUpdateOperationsInput | number | null
     product_id?: IntFieldUpdateOperationsInput | number
     salesItemSerials?: SalesItemSerialsUncheckedUpdateManyWithoutSalesItemsNestedInput
   }
@@ -54029,14 +54433,14 @@ export namespace Prisma {
   export type SalesItemsUncheckedUpdateManyWithoutSalesInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    discount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    unitPrice?: IntFieldUpdateOperationsInput | number
+    discount?: NullableIntFieldUpdateOperationsInput | number | null
     product_id?: IntFieldUpdateOperationsInput | number
   }
 
   export type SalesReturnUpdateWithoutSalesInput = {
     returnNo?: StringFieldUpdateOperationsInput | string
-    total_payback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54048,7 +54452,7 @@ export namespace Prisma {
   export type SalesReturnUncheckedUpdateWithoutSalesInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    total_payback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     user_id?: IntFieldUpdateOperationsInput | number
     customer_id?: IntFieldUpdateOperationsInput | number
@@ -54060,7 +54464,7 @@ export namespace Prisma {
   export type SalesReturnUncheckedUpdateManyWithoutSalesInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    total_payback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_payback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     user_id?: IntFieldUpdateOperationsInput | number
     customer_id?: IntFieldUpdateOperationsInput | number
@@ -54070,8 +54474,8 @@ export namespace Prisma {
 
   export type ExchangesUpdateWithoutSalesInput = {
     exchangeNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54083,8 +54487,8 @@ export namespace Prisma {
   export type ExchangesUncheckedUpdateWithoutSalesInput = {
     id?: IntFieldUpdateOperationsInput | number
     exchangeNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     user_id?: IntFieldUpdateOperationsInput | number
     customer_id?: IntFieldUpdateOperationsInput | number
@@ -54096,8 +54500,8 @@ export namespace Prisma {
   export type ExchangesUncheckedUpdateManyWithoutSalesInput = {
     id?: IntFieldUpdateOperationsInput | number
     exchangeNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    totalPayback?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
+    totalPayback?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     user_id?: IntFieldUpdateOperationsInput | number
     customer_id?: IntFieldUpdateOperationsInput | number
@@ -54108,33 +54512,41 @@ export namespace Prisma {
   export type SalesItemSerialsCreateManySalesItemsInput = {
     id?: number
     serial_id: number
+    soldPrice: number
+    soldAt?: Date | string
   }
 
   export type SalesItemSerialsUpdateWithoutSalesItemsInput = {
+    soldPrice?: IntFieldUpdateOperationsInput | number
+    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ProductSerials?: ProductSerialsUpdateOneRequiredWithoutSalesItemSerialsNestedInput
   }
 
   export type SalesItemSerialsUncheckedUpdateWithoutSalesItemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    soldPrice?: IntFieldUpdateOperationsInput | number
+    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SalesItemSerialsUncheckedUpdateManyWithoutSalesItemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    soldPrice?: IntFieldUpdateOperationsInput | number
+    soldAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SalesReturnItemsCreateManySalesReturnInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     product_id: number
     productSerialsId?: number | null
   }
 
   export type SalesReturnItemsUpdateWithoutSalesReturnInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     Products?: ProductsUpdateOneWithoutSalesReturnItemsNestedInput
     productSerials?: ProductSerialsUpdateOneWithoutSalesReturnItemsNestedInput
     salesReturnItemSerials?: SalesReturnItemSerialsUpdateManyWithoutSalesReturnItemsNestedInput
@@ -54143,7 +54555,7 @@ export namespace Prisma {
   export type SalesReturnItemsUncheckedUpdateWithoutSalesReturnInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     product_id?: IntFieldUpdateOperationsInput | number
     productSerialsId?: NullableIntFieldUpdateOperationsInput | number | null
     salesReturnItemSerials?: SalesReturnItemSerialsUncheckedUpdateManyWithoutSalesReturnItemsNestedInput
@@ -54152,7 +54564,7 @@ export namespace Prisma {
   export type SalesReturnItemsUncheckedUpdateManyWithoutSalesReturnInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     product_id?: IntFieldUpdateOperationsInput | number
     productSerialsId?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -54160,26 +54572,34 @@ export namespace Prisma {
   export type SalesReturnItemSerialsCreateManySalesReturnItemsInput = {
     id?: number
     serial_id: number
+    returnedPrice: number
+    returnedAt?: Date | string
   }
 
   export type SalesReturnItemSerialsUpdateWithoutSalesReturnItemsInput = {
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ProductSerials?: ProductSerialsUpdateOneRequiredWithoutSalesReturnItemSerialsNestedInput
   }
 
   export type SalesReturnItemSerialsUncheckedUpdateWithoutSalesReturnItemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SalesReturnItemSerialsUncheckedUpdateManyWithoutSalesReturnItemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ExchangesItemsCreateManyExchangesInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     note: string
     oldProduct_id: number
     newProduct_id: number
@@ -54189,7 +54609,7 @@ export namespace Prisma {
 
   export type ExchangesItemsUpdateWithoutExchangesInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54201,7 +54621,7 @@ export namespace Prisma {
   export type ExchangesItemsUncheckedUpdateWithoutExchangesInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     oldProduct_id?: IntFieldUpdateOperationsInput | number
     newProduct_id?: IntFieldUpdateOperationsInput | number
@@ -54213,7 +54633,7 @@ export namespace Prisma {
   export type ExchangesItemsUncheckedUpdateManyWithoutExchangesInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     oldProduct_id?: IntFieldUpdateOperationsInput | number
     newProduct_id?: IntFieldUpdateOperationsInput | number
@@ -54225,9 +54645,13 @@ export namespace Prisma {
     id?: number
     serial_id_old: number
     serial_id_new: number
+    exchangePrice: number
+    exchangedAt?: Date | string
   }
 
   export type ExchangeItemSerialsUpdateWithoutExchangesItemsInput = {
+    exchangePrice?: IntFieldUpdateOperationsInput | number
+    exchangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     OldProductSerials?: ProductSerialsUpdateOneRequiredWithoutExchangeItemSerialsOldNestedInput
     NewProductSerials?: ProductSerialsUpdateOneRequiredWithoutExchangeItemSerialsNewNestedInput
   }
@@ -54236,25 +54660,29 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     serial_id_old?: IntFieldUpdateOperationsInput | number
     serial_id_new?: IntFieldUpdateOperationsInput | number
+    exchangePrice?: IntFieldUpdateOperationsInput | number
+    exchangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ExchangeItemSerialsUncheckedUpdateManyWithoutExchangesItemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     serial_id_old?: IntFieldUpdateOperationsInput | number
     serial_id_new?: IntFieldUpdateOperationsInput | number
+    exchangePrice?: IntFieldUpdateOperationsInput | number
+    exchangedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PurchasesItemsCreateManyPurchasesInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     product_id: number
   }
 
   export type PurchasesReturnCreateManyPurchasesInput = {
     id?: number
     returnNo: string
-    totalPaid: Decimal | DecimalJsLike | number | string
+    totalPaid: number
     note: string
     user_id: number
     supplier_id: number
@@ -54264,7 +54692,7 @@ export namespace Prisma {
 
   export type PurchasesItemsUpdateWithoutPurchasesInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     Products?: ProductsUpdateOneRequiredWithoutPurchasesItemsNestedInput
     purchaseItemSerials?: PurchaseItemSerialsUpdateManyWithoutPurchasesItemsNestedInput
   }
@@ -54272,7 +54700,7 @@ export namespace Prisma {
   export type PurchasesItemsUncheckedUpdateWithoutPurchasesInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     product_id?: IntFieldUpdateOperationsInput | number
     purchaseItemSerials?: PurchaseItemSerialsUncheckedUpdateManyWithoutPurchasesItemsNestedInput
   }
@@ -54280,13 +54708,13 @@ export namespace Prisma {
   export type PurchasesItemsUncheckedUpdateManyWithoutPurchasesInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     product_id?: IntFieldUpdateOperationsInput | number
   }
 
   export type PurchasesReturnUpdateWithoutPurchasesInput = {
     returnNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54298,7 +54726,7 @@ export namespace Prisma {
   export type PurchasesReturnUncheckedUpdateWithoutPurchasesInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     user_id?: IntFieldUpdateOperationsInput | number
     supplier_id?: IntFieldUpdateOperationsInput | number
@@ -54310,7 +54738,7 @@ export namespace Prisma {
   export type PurchasesReturnUncheckedUpdateManyWithoutPurchasesInput = {
     id?: IntFieldUpdateOperationsInput | number
     returnNo?: StringFieldUpdateOperationsInput | string
-    totalPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalPaid?: IntFieldUpdateOperationsInput | number
     note?: StringFieldUpdateOperationsInput | string
     user_id?: IntFieldUpdateOperationsInput | number
     supplier_id?: IntFieldUpdateOperationsInput | number
@@ -54321,32 +54749,40 @@ export namespace Prisma {
   export type PurchaseItemSerialsCreateManyPurchasesItemsInput = {
     id?: number
     serial_id: number
+    purchasedPrice: number
+    purchasedAt?: Date | string
   }
 
   export type PurchaseItemSerialsUpdateWithoutPurchasesItemsInput = {
+    purchasedPrice?: IntFieldUpdateOperationsInput | number
+    purchasedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ProductSerials?: ProductSerialsUpdateOneRequiredWithoutPurchaseItemSerialsNestedInput
   }
 
   export type PurchaseItemSerialsUncheckedUpdateWithoutPurchasesItemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    purchasedPrice?: IntFieldUpdateOperationsInput | number
+    purchasedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PurchaseItemSerialsUncheckedUpdateManyWithoutPurchasesItemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    purchasedPrice?: IntFieldUpdateOperationsInput | number
+    purchasedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PurchasesReturnItemsCreateManyPurchasesReturnInput = {
     id?: number
     quantity: number
-    unitPrice: Decimal | DecimalJsLike | number | string
+    unitPrice: number
     products_id: number
   }
 
   export type PurchasesReturnItemsUpdateWithoutPurchasesReturnInput = {
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     Products?: ProductsUpdateOneRequiredWithoutPurchasesReturnItemsNestedInput
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUpdateManyWithoutPurchasesReturnItemsNestedInput
   }
@@ -54354,7 +54790,7 @@ export namespace Prisma {
   export type PurchasesReturnItemsUncheckedUpdateWithoutPurchasesReturnInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     products_id?: IntFieldUpdateOperationsInput | number
     purchaseReturnItemSerials?: PurchaseReturnItemSerialsUncheckedUpdateManyWithoutPurchasesReturnItemsNestedInput
   }
@@ -54362,27 +54798,35 @@ export namespace Prisma {
   export type PurchasesReturnItemsUncheckedUpdateManyWithoutPurchasesReturnInput = {
     id?: IntFieldUpdateOperationsInput | number
     quantity?: IntFieldUpdateOperationsInput | number
-    unitPrice?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unitPrice?: IntFieldUpdateOperationsInput | number
     products_id?: IntFieldUpdateOperationsInput | number
   }
 
   export type PurchaseReturnItemSerialsCreateManyPurchasesReturnItemsInput = {
     id?: number
     serial_id: number
+    returnedPrice: number
+    returnedAt?: Date | string
   }
 
   export type PurchaseReturnItemSerialsUpdateWithoutPurchasesReturnItemsInput = {
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ProductSerials?: ProductSerialsUpdateOneRequiredWithoutPurchaseReturnItemSerialsNestedInput
   }
 
   export type PurchaseReturnItemSerialsUncheckedUpdateWithoutPurchasesReturnItemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PurchaseReturnItemSerialsUncheckedUpdateManyWithoutPurchasesReturnItemsInput = {
     id?: IntFieldUpdateOperationsInput | number
     serial_id?: IntFieldUpdateOperationsInput | number
+    returnedPrice?: IntFieldUpdateOperationsInput | number
+    returnedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

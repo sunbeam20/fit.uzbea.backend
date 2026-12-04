@@ -3,3 +3,6 @@ node_modules
 .env
 
 !generated/
+# Build output and platform-specific Prisma engine
+dist/
+generated/prisma/*.so.node

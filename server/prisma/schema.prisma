@@ -134,6 +134,7 @@ model Products {
   specification        String?
   description          String?
   quantity             Int
+  retailPrice          Int?
   useIndividualSerials Boolean       @default(false)
   status               ProductStatus @default(Active)
   category_id          Int
@@ -229,6 +230,8 @@ model Sales {
   totaldiscount Int?
   dueDate       DateTime?
   status        String
+  paymentMethod String?
+  note          String?
   customer_id   Int?
   user_id       Int
   createdAt     DateTime @default(now())

@@ -1,6 +1,11 @@
 import { Request, Response } from "express";
 import { PrismaClient } from "../../generated/prisma";
 import { generateId } from "../utils/idGenerator";
+import {
+  reconcileAllSerializedQuantities,
+  syncSerializedProductQuantity,
+  syncSerializedProducts,
+} from "../utils/inventoryReconcile";
 
 const prisma = new PrismaClient();
 
@@ -88,6 +93,7 @@ export const createProduct = async (
       specification,
       description,
       quantity,
+      retailPrice,
       category_id,
       supplier_id,
       useIndividualSerials,
@@ -187,6 +193,12 @@ export const createProduct = async (
         });
         return;
       }
+      if (retailPrice == null || Number(retailPrice) <= 0) {
+        res.status(400).json({
+          message: "retailPrice is required for non-serialized products",
+        });
+        return;
+      }
     }
 
     // Generate product code
@@ -194,7 +206,7 @@ export const createProduct = async (
 
     // Use transaction for atomic operations
     const result = await prisma.$transaction(async (tx) => {
-      // Create the product (without pricing information)
+      // Create the product (product-level retail for bulk / non-serial)
       const product = await tx.products.create({
         data: {
           productCode,
@@ -202,6 +214,10 @@ export const createProduct = async (
           specification,
           description,
           quantity: useIndividualSerials ? serials.length : quantity,
+          retailPrice:
+            !useIndividualSerials && retailPrice != null
+              ? Math.round(Number(retailPrice))
+              : null,
           useIndividualSerials,
           status: "Active",
           category_id: parseInt(category_id),
@@ -422,6 +438,11 @@ export const createSaleWithSerials = async (
       }
     }
 
+    await syncSerializedProducts(
+      prisma,
+      items.map((item) => item.product_id),
+    );
+
     return { success: true, soldSerials };
   } catch (error) {
     console.error("Error creating sale with serials:", error);
@@ -529,7 +550,7 @@ export const updateSerialStatus = async (
 ): Promise<void> => {
   try {
     const { serialId } = req.params;
-    const { status, note } = req.body;
+    const { status } = req.body;
 
     const updatedSerial = await prisma.productSerials.update({
       where: { id: parseInt(serialId) },
@@ -538,10 +559,29 @@ export const updateSerialStatus = async (
       },
     });
 
+    await syncSerializedProductQuantity(prisma, updatedSerial.product_id);
+
     res.json(updatedSerial);
   } catch (error) {
     console.error("Error updating serial status:", error);
     res.status(500).json({ message: "Error updating serial status" });
+  }
+};
+
+/** One-shot / nightly: set quantity = Available serial count for all serialized products */
+export const reconcileInventory = async (
+  _req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const result = await reconcileAllSerializedQuantities(prisma);
+    res.json({
+      message: "Inventory reconciled",
+      ...result,
+    });
+  } catch (error) {
+    console.error("Error reconciling inventory:", error);
+    res.status(500).json({ message: "Error reconciling inventory" });
   }
 };
 
@@ -557,6 +597,7 @@ export const updateProduct = async (
       specification,
       description,
       quantity,
+      retailPrice,
       category_id,
       useIndividualSerials,
       serials, // Array of serial objects with pricing
@@ -654,29 +695,41 @@ export const updateProduct = async (
 
     // Use transaction for atomic updates
     const result = await prisma.$transaction(async (tx) => {
+      const nextUsesSerials =
+        useIndividualSerials !== undefined
+          ? Boolean(useIndividualSerials)
+          : existingProduct.useIndividualSerials;
+
       // Update the product basic info
       const updatedProduct = await tx.products.update({
         where: { id: parseInt(id) },
         data: {
-          name,
-          specification,
-          description,
-          quantity: useIndividualSerials ? serials.length : quantity,
-          useIndividualSerials,
+          ...(name !== undefined && { name }),
+          ...(specification !== undefined && { specification }),
+          ...(description !== undefined && { description }),
+          ...(quantity !== undefined &&
+            !nextUsesSerials && { quantity: parseInt(String(quantity)) }),
+          ...(nextUsesSerials && Array.isArray(serials)
+            ? { quantity: serials.length, retailPrice: null }
+            : retailPrice != null
+              ? { retailPrice: Math.round(Number(retailPrice)) }
+              : {}),
+          ...(useIndividualSerials !== undefined && {
+            useIndividualSerials: Boolean(useIndividualSerials),
+          }),
           category_id: category_id ? parseInt(category_id) : undefined,
           updated_by: userId ? parseInt(userId) : undefined,
         },
       });
 
-      // Handle serial numbers
-      if (useIndividualSerials) {
-        // Delete existing serials
+      // Handle serial numbers only when explicitly managing serialized mode
+      if (useIndividualSerials === true && Array.isArray(serials)) {
+        // Replace serials when client sends a new list
         await tx.productSerials.deleteMany({
           where: { product_id: parseInt(id) },
         });
 
-        // Create new serials
-        if (serials && serials.length > 0) {
+        if (serials.length > 0) {
           const serialsData = serials.map((item: any) => ({
             serial: item.serial,
             product_id: parseInt(id),
@@ -693,13 +746,11 @@ export const updateProduct = async (
             data: serialsData,
           });
         }
-      } else {
-        // Delete existing serials if switching from individual to non-serialized
-        if (existingProduct.useIndividualSerials) {
-          await tx.productSerials.deleteMany({
-            where: { product_id: parseInt(id) },
-          });
-        }
+      } else if (useIndividualSerials === false && existingProduct.useIndividualSerials) {
+        // Only wipe serials when explicitly switching off individual serials
+        await tx.productSerials.deleteMany({
+          where: { product_id: parseInt(id) },
+        });
       }
 
       // Fetch the updated product with relations
@@ -888,11 +939,12 @@ export const scanBarcode = async (req: Request, res: Response): Promise<void> =>
   try {
     const { barcode } = req.params;
 
-    // First try to find by serial number
+    // First try to find by serial number (Active products only)
     const serial = await prisma.productSerials.findFirst({
       where: {
         serial: barcode,
         status: "Available",
+        Products: { status: "Active" },
       },
       include: {
         Products: {
@@ -909,20 +961,22 @@ export const scanBarcode = async (req: Request, res: Response): Promise<void> =>
       },
     });
 
-    if (serial) {
+    if (serial?.Products) {
       res.json(serial.Products);
       return;
     }
 
-    // If not found by serial, try by product code
+    // If not found by serial, try by product code (Active only)
     const product = await prisma.products.findFirst({
       where: {
+        status: "Active",
         OR: [
           { productCode: barcode },
           { 
             productSerials: {
               some: {
                 serial: barcode,
+                status: "Available",
               },
             },
           },
@@ -943,7 +997,7 @@ export const scanBarcode = async (req: Request, res: Response): Promise<void> =>
 
     if (!product) {
       res.status(404).json({
-        message: 'Product not found',
+        message: 'Product not found or unavailable',
         barcode,
       });
       return;

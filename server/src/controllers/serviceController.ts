@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { PrismaClient } from '../../generated/prisma';
 import { generateId } from '../utils/idGenerator';
+import { syncSerializedProductQuantity } from '../utils/inventoryReconcile';
 
 const prisma = new PrismaClient();
 
@@ -92,14 +93,15 @@ export const getServiceById = async (req: Request, res: Response) => {
 // POST create new service
 export const createService = async (req: Request, res: Response) => {
   try {
-    const { 
-      serviceProductName,
-      serviceDescription,
-      serviceCost,
-      serviceStatus,
-      customer_id,
-      user_id
-    } = req.body;
+    const body = req.body || {};
+    const serviceProductName =
+      body.serviceProductName ?? body.service_product_name;
+    const serviceDescription =
+      body.serviceDescription ?? body.service_description;
+    const serviceCost = body.serviceCost ?? body.service_cost;
+    const serviceStatus = body.serviceStatus ?? body.service_status;
+    const customer_id = body.customer_id;
+    const user_id = body.user_id ?? body.technician_id;
 
     // Validate required fields
     if (!serviceProductName || !serviceDescription || !serviceCost || !serviceStatus) {
@@ -125,6 +127,42 @@ export const createService = async (req: Request, res: Response) => {
         Users: true
       }
     });
+
+    // Link serials from product_serials / product_serial / serviceProductName
+    const serialCandidates = [
+      ...(Array.isArray(body.product_serials) ? body.product_serials : []),
+      body.product_serial,
+      serviceProductName,
+    ]
+      .flatMap((s: unknown) =>
+        typeof s === "string"
+          ? s.split(/[\n,]+/)
+          : s && typeof s === "object" && "serial" in (s as object)
+            ? [String((s as { serial: unknown }).serial)]
+            : [],
+      )
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const touchedProductIds: number[] = [];
+    for (const serial of [...new Set(serialCandidates)]) {
+      const linkedSerial = await prisma.productSerials.findFirst({
+        where: {
+          serial,
+          status: { in: ["Sold", "Available", "Returned"] },
+        },
+      });
+      if (linkedSerial) {
+        await prisma.productSerials.update({
+          where: { id: linkedSerial.id },
+          data: { status: "InService" },
+        });
+        touchedProductIds.push(linkedSerial.product_id);
+      }
+    }
+    for (const productId of [...new Set(touchedProductIds)]) {
+      await syncSerializedProductQuantity(prisma, productId);
+    }
 
     // Transform the response
     const transformedService = {
@@ -156,30 +194,96 @@ export const createService = async (req: Request, res: Response) => {
 export const updateService = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const { 
-      serviceProductName,
-      serviceDescription,
-      serviceCost,
-      serviceStatus,
-      customer_id,
-      user_id
-    } = req.body;
+    const body = req.body || {};
+    const serviceProductName =
+      body.serviceProductName ?? body.service_product_name;
+    const serviceDescription =
+      body.serviceDescription ?? body.service_description;
+    const serviceCost = body.serviceCost ?? body.service_cost;
+    const serviceStatus = body.serviceStatus ?? body.service_status;
+    const customer_id = body.customer_id;
+    const user_id = body.user_id ?? body.technician_id;
+
+    const existing = await prisma.services.findUnique({
+      where: { id: parseInt(id) },
+    });
+    if (!existing) {
+      res.status(404).json({ message: "Service not found" });
+      return;
+    }
+
+    const nextProductName =
+      serviceProductName ?? existing.serviceProductName;
+    const nextDescription =
+      serviceDescription ?? existing.serviceDescription;
+    const nextCost =
+      serviceCost != null
+        ? parseFloat(String(serviceCost))
+        : existing.serviceCost;
+    const nextStatusValue = serviceStatus ?? existing.serviceStatus;
 
     const updatedService = await prisma.services.update({
       where: { id: parseInt(id) },
       data: {
-        serviceProductName,
-        serviceDescription,
-        serviceCost: serviceCost ? parseFloat(serviceCost) : undefined,
-        serviceStatus,
-        customer_id: customer_id ? parseInt(customer_id) : null,
-        user_id: user_id ? parseInt(user_id) : null
+        serviceProductName: nextProductName,
+        serviceDescription: nextDescription,
+        serviceCost: nextCost,
+        serviceStatus: nextStatusValue,
+        ...(customer_id !== undefined && {
+          customer_id: customer_id ? parseInt(customer_id) : null,
+        }),
+        ...(user_id !== undefined && {
+          user_id: user_id ? parseInt(user_id) : null,
+        }),
       },
       include: {
         Customers: true,
         Users: true
       }
     });
+
+    // When service is completed, restore linked serial(s) from InService → Sold
+    const completedStatuses = new Set([
+      "completed",
+      "complete",
+      "done",
+      "delivered",
+      "closed",
+    ]);
+    const nextStatus = String(nextStatusValue ?? "").toLowerCase();
+    const prevStatus = String(existing.serviceStatus ?? "").toLowerCase();
+    const serialName =
+      updatedService.serviceProductName || existing.serviceProductName;
+
+    if (
+      serialName &&
+      completedStatuses.has(nextStatus) &&
+      !completedStatuses.has(prevStatus)
+    ) {
+      const serialCandidates = serialName
+        .split(/[\n,]+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const touched: number[] = [];
+      for (const serial of serialCandidates) {
+        const linkedSerial = await prisma.productSerials.findFirst({
+          where: {
+            serial,
+            status: "InService",
+          },
+        });
+        if (linkedSerial) {
+          await prisma.productSerials.update({
+            where: { id: linkedSerial.id },
+            data: { status: "Sold" },
+          });
+          touched.push(linkedSerial.product_id);
+        }
+      }
+      for (const productId of [...new Set(touched)]) {
+        await syncSerializedProductQuantity(prisma, productId);
+      }
+    }
 
     // Transform the response
     const transformedService = {

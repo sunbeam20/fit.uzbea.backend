@@ -7,31 +7,43 @@ import {
   deleteProduct,
   searchProducts,
   getProductsPOS,
-  // scanBarcode,
-  // getProductByBarcode,
+  scanBarcode,
   getProductSales,
   getProductPurchases,
   getProductSalesReturns,
   getProductExchanges,
   getProductSerials,
   updateSerialStatus,
+  reconcileInventory,
 } from "../controllers/productController";
-import { checkPageAccess, checkDataPermission } from "../middleware/permissionMiddleware";
-import { authenticate } from "../controllers/authController";
+import { authenticate, authorize } from "../controllers/authController";
 
 const router = express.Router();
 
-router.get("/", authenticate, getProducts);
+router.use(authenticate);
+
+const canManageProducts = authorize([
+  "Inventory Manager",
+  "Purchase",
+  "Manager",
+  "Admin",
+]);
+
+router.get("/", getProducts);
 router.get("/search", searchProducts);
 router.get("/pos", getProductsPOS);
-// router.get('/barcode/:barcode', scanBarcode);
-// router.get("/barcode/:barcode", getProductByBarcode);
+router.get("/barcode/:barcode", scanBarcode);
+router.post("/reconcile", authorize(["Admin"]), reconcileInventory);
 router.get("/:id", getProductById);
-router.post("/", createProduct);
-router.put("/:id", updateProduct);
-router.delete("/:id", deleteProduct);
+router.post("/", canManageProducts, createProduct);
+router.put("/:id", canManageProducts, updateProduct);
+router.delete("/:id", authorize(["Manager", "Admin"]), deleteProduct);
 router.get("/:productId/serials", getProductSerials);
-router.patch("/serials/:serialId/status", updateSerialStatus);
+router.patch(
+  "/serials/:serialId/status",
+  canManageProducts,
+  updateSerialStatus,
+);
 
 router.get("/:id/sales", getProductSales);
 router.get("/:id/purchases", getProductPurchases);

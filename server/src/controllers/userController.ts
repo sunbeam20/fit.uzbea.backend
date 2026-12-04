@@ -677,23 +677,27 @@ export const getUserStats = async (req: Request, res: Response): Promise<void> =
       prisma.users.count(),
       prisma.users.count({ where: { status: "Active" } }),
       prisma.users.count({ where: { status: "Inactive" } }),
-      prisma.users.count({ 
-        where: { 
-          Roles: { name: "Admin" } 
-        } 
+      prisma.users.count({
+        where: {
+          Roles: {
+            name: { in: ["Admin", "Administrator", "Super Admin"] },
+          },
+        },
       }),
-      prisma.users.count({ 
-        where: { 
-          Roles: { name: "Sales" } 
-        } 
+      prisma.users.count({
+        where: {
+          Roles: {
+            name: { in: ["Sales", "Sales Executive"] },
+          },
+        },
       }),
     ]);
 
     // Get manager users count if exists
-    const managerUsers = await prisma.users.count({ 
-      where: { 
-        Roles: { name: "Manager" } 
-      } 
+    const managerUsers = await prisma.users.count({
+      where: {
+        Roles: { name: { in: ["Manager", "Store Manager"] } },
+      },
     });
 
     res.status(200).json({

@@ -1,8 +1,32 @@
 import { Request, Response } from "express";
 import { PrismaClient } from "../../generated/prisma";
 import { generateId } from "../utils/idGenerator";
+import { syncSerializedProducts } from "../utils/inventoryReconcile";
 
 const prisma = new PrismaClient();
+
+function normalizeSerialList(raw: unknown): string[] {
+  if (!raw) return [];
+  if (Array.isArray(raw)) {
+    return raw
+      .map((s) =>
+        typeof s === "string"
+          ? s.trim()
+          : s && typeof s === "object" && "serial" in s
+            ? String((s as { serial: unknown }).serial).trim()
+            : "",
+      )
+      .filter(Boolean);
+  }
+  if (typeof raw === "string") {
+    return raw
+      .split(/[\n,]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
 // Get all purchases with related data
 export const getAllPurchases = async (req: Request, res: Response) => {
   try {
@@ -131,34 +155,97 @@ export const createPurchase = async (req: Request, res: Response) => {
         },
       });
 
-      // Create purchase items
-      const purchaseItems = await Promise.all(
-        items.map(async (item: any) => {
-          const { product_id, quantity, unitPrice } = item;
+      const touchedSerializedIds: number[] = [];
+      const purchaseItems = [];
 
-          // Update product quantity
-          await tx.products.update({
-            where: { id: parseInt(product_id) },
-            data: {
-              quantity: {
-                increment: parseInt(quantity),
+      for (const item of items) {
+        const productId = parseInt(item.product_id);
+        const qty = parseInt(item.quantity);
+        const price = Math.round(parseFloat(item.unitPrice));
+
+        if (!Number.isFinite(productId) || !Number.isFinite(qty) || qty <= 0) {
+          throw new Error("Each purchase item needs a valid product_id and quantity");
+        }
+
+        const product = await tx.products.findUnique({
+          where: { id: productId },
+        });
+        if (!product) {
+          throw new Error(`Product with ID ${productId} not found`);
+        }
+
+        const purchaseItem = await tx.purchasesItems.create({
+          data: {
+            quantity: qty,
+            unitPrice: price,
+            purchase_id: purchase.id,
+            product_id: productId,
+          },
+          include: {
+            Products: true,
+          },
+        });
+
+        if (product.useIndividualSerials) {
+          let serials = normalizeSerialList(item.serials);
+          if (serials.length === 0) {
+            serials = Array.from(
+              { length: qty },
+              (_, i) => `${purchase.purchaseNo}-${product.productCode}-${i + 1}`,
+            );
+          }
+          if (serials.length !== qty) {
+            throw new Error(
+              `Product "${product.name}" requires ${qty} serial(s), got ${serials.length}`,
+            );
+          }
+
+          const retail = Math.round(
+            Number(
+              item.retailPrice ??
+                product.retailPrice ??
+                price,
+            ),
+          );
+
+          for (const serial of serials) {
+            const createdSerial = await tx.productSerials.create({
+              data: {
+                serial,
+                product_id: productId,
+                status: "Available",
+                warranty: item.warranty === "Yes" ? "Yes" : "No",
+                purchasePrice: price,
+                wholesalePrice: Math.round(
+                  Number(item.wholesalePrice ?? price),
+                ),
+                retailPrice: retail,
+                productType: "New",
+                supplier_id: parseInt(supplier_id),
               },
-            },
-          });
-
-          return tx.purchasesItems.create({
+            });
+            await tx.purchaseItemSerials.create({
+              data: {
+                purchaseItem_id: purchaseItem.id,
+                serial_id: createdSerial.id,
+                purchasedPrice: price,
+              },
+            });
+          }
+          touchedSerializedIds.push(productId);
+        } else {
+          await tx.products.update({
+            where: { id: productId },
             data: {
-              quantity: parseInt(quantity),
-              unitPrice: parseFloat(unitPrice),
-              purchase_id: purchase.id,
-              product_id: parseInt(product_id),
-            },
-            include: {
-              Products: true,
+              quantity: { increment: qty },
             },
           });
-        })
-      );
+        }
+
+        purchaseItems.push(purchaseItem);
+      }
+
+      await syncSerializedProducts(tx, touchedSerializedIds);
 
       return {
         purchase,
@@ -175,7 +262,42 @@ export const createPurchase = async (req: Request, res: Response) => {
     console.error("Error creating purchase:", error);
     res.status(500).json({
       success: false,
-      message: "Failed to create purchase",
+      message:
+        error instanceof Error ? error.message : "Failed to create purchase",
+      error: error instanceof Error ? error.message : "Unknown error",
+    });
+  }
+};
+
+// Purchases with outstanding balance (supplier dues)
+export const getDuePurchases = async (_req: Request, res: Response) => {
+  try {
+    const purchases = await prisma.purchases.findMany({
+      include: {
+        Suppliers: true,
+        Users: {
+          select: { id: true, name: true, email: true },
+        },
+        PurchasesItems: {
+          include: { Products: true },
+        },
+      },
+      orderBy: { id: "desc" },
+    });
+
+    const due = purchases
+      .map((p) => ({
+        ...p,
+        dueAmount: Number(p.totalAmount) - Number(p.totalPaid),
+      }))
+      .filter((p) => p.dueAmount > 0);
+
+    res.json(due);
+  } catch (error) {
+    console.error("Error fetching due purchases:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch due purchases",
       error: error instanceof Error ? error.message : "Unknown error",
     });
   }
@@ -185,8 +307,15 @@ export const createPurchase = async (req: Request, res: Response) => {
 export const updatePurchase = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const { totalAmount, totalPaid, dueDate, note, supplier_id, items } =
-      req.body;
+    const {
+      totalAmount,
+      totalPaid,
+      dueDate,
+      note,
+      supplier_id,
+      items,
+      paymentAppend,
+    } = req.body;
 
     // Check if purchase exists
     const existingPurchase = await prisma.purchases.findUnique({
@@ -201,16 +330,30 @@ export const updatePurchase = async (req: Request, res: Response) => {
       });
     }
 
+    let nextNote = note !== undefined ? note : existingPurchase.note;
+    if (paymentAppend && String(paymentAppend).trim()) {
+      const line = String(paymentAppend).trim();
+      nextNote = existingPurchase.note
+        ? `${existingPurchase.note}\n${line}`
+        : line;
+    }
+
     // Start transaction
     const result = await prisma.$transaction(async (tx) => {
       // Update purchase
       const updatedPurchase = await tx.purchases.update({
         where: { id: parseInt(id) },
         data: {
-          ...(totalAmount && { totalAmount: parseFloat(totalAmount) }),
-          ...(totalPaid && { totalPaid: parseFloat(totalPaid) }),
+          ...(totalAmount !== undefined &&
+            totalAmount !== null && {
+              totalAmount: parseFloat(totalAmount),
+            }),
+          ...(totalPaid !== undefined &&
+            totalPaid !== null && {
+              totalPaid: parseFloat(totalPaid),
+            }),
           ...(dueDate && { dueDate: new Date(dueDate) }),
-          ...(note !== undefined && { note }),
+          ...(nextNote !== undefined && { note: nextNote }),
           ...(supplier_id && { supplier_id: parseInt(supplier_id) }),
         },
       });
