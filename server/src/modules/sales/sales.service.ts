@@ -158,7 +158,8 @@ export async function updateSale(id: number, input: SaleUpdate) {
       ...(input.user_id ? { user_id: input.user_id } : {}),
       ...(input.paymentMethod !== undefined ? { paymentMethod: input.paymentMethod } : {}),
       note,
-      status: saleStatus(totalAmount, totalPaid, input.status),
+      // A cancelled sale stays cancelled unless a status is sent explicitly.
+      status: input.status === undefined && existing.status === "Cancelled" ? "Cancelled" : saleStatus(totalAmount, totalPaid, input.status),
     },
     include: saleDetail,
   });
