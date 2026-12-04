@@ -62,6 +62,8 @@ export const POLICIES = {
   recordDelete: MANAGEMENT,
   /** User accounts: Super Admin only (spec §8 lets us choose; this is the current rule). */
   usersAdmin: [SUPER_ADMIN],
+  /** Reports and profit figures (cost prices, margins, dues). */
+  reportsView: ["Accountant", ...MANAGEMENT],
   /** Role permission maps and per-user overrides. */
   permissionsAdmin: ["Admin"],
 } as const satisfies Record<string, readonly string[]>;

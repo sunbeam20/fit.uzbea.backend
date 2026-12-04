@@ -17,6 +17,7 @@ import { purchasesRouter as purchaseRoutes, purchaseReturnsRouter as purchaseRet
 import { authRouter as authRoutes, usersRouter as userRoutes, permissionsRouter as permissionRoutes } from "./modules/users/users.routes";
 import supplierRoutes from "./modules/suppliers/suppliers.routes";
 import expenseRoutes from "./modules/expenses/expenses.routes";
+import reportRoutes from "./modules/reports/reports.routes";
 
 
 const app = express();
@@ -64,6 +65,7 @@ export const apiRoutes = {
   "/api/users": userRoutes,
   "/api/permission": permissionRoutes,
   "/api/expenses": expenseRoutes,
+  "/api/reports": reportRoutes,
 } as const;
 
 for (const [path, router] of Object.entries(apiRoutes)) {
