@@ -220,6 +220,10 @@ model Expenses {
   updatedAt   DateTime @default(now())
 
   Users Users @relation(fields: [user_id], references: [id])
+
+  /// Optional link to ExpenseCategories (title still holds the category name for older rows)
+  category_id Int?
+  Category    ExpenseCategories? @relation(fields: [category_id], references: [id])
 }
 
 // Sales and related models
@@ -502,4 +506,15 @@ model ServiceSerials {
   ProductSerials ProductSerials @relation(fields: [serial_id], references: [id])
 
   @@unique([service_id, serial_id])
+}
+
+// Expense categories as master data (spec §10.10); seeded with the list the
+// app used to hardcode, keeping the same ids.
+model ExpenseCategories {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  Expenses Expenses[]
 }

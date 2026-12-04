@@ -227,7 +227,8 @@ exports.Prisma.ExpensesScalarFieldEnum = {
   description: 'description',
   user_id: 'user_id',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  category_id: 'category_id'
 };
 
 exports.Prisma.SalesScalarFieldEnum = {
@@ -414,6 +415,13 @@ exports.Prisma.ServiceSerialsScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.ExpenseCategoriesScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  active: 'active',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -498,7 +506,8 @@ exports.Prisma.ModelName = {
   PurchaseReturnItemSerials: 'PurchaseReturnItemSerials',
   Services: 'Services',
   DocumentCounters: 'DocumentCounters',
-  ServiceSerials: 'ServiceSerials'
+  ServiceSerials: 'ServiceSerials',
+  ExpenseCategories: 'ExpenseCategories'
 };
 
 /**

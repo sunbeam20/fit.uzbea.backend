@@ -37,4 +37,6 @@ jobs:
           cache-dependency-path: server/package-lock.json
       - run: npm ci
       - run: npx prisma migrate deploy
+      # Tests need roles and at least one user; the seed is for empty databases.
+      - run: npm run seed
       - run: npm run ci

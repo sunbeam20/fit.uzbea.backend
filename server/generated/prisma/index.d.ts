@@ -158,6 +158,11 @@ export type DocumentCounters = $Result.DefaultSelection<Prisma.$DocumentCounters
  * 
  */
 export type ServiceSerials = $Result.DefaultSelection<Prisma.$ServiceSerialsPayload>
+/**
+ * Model ExpenseCategories
+ * 
+ */
+export type ExpenseCategories = $Result.DefaultSelection<Prisma.$ExpenseCategoriesPayload>
 
 /**
  * Enums
@@ -636,6 +641,16 @@ export class PrismaClient<
     * ```
     */
   get serviceSerials(): Prisma.ServiceSerialsDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.expenseCategories`: Exposes CRUD operations for the **ExpenseCategories** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ExpenseCategories
+    * const expenseCategories = await prisma.expenseCategories.findMany()
+    * ```
+    */
+  get expenseCategories(): Prisma.ExpenseCategoriesDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1104,7 +1119,8 @@ export namespace Prisma {
     PurchaseReturnItemSerials: 'PurchaseReturnItemSerials',
     Services: 'Services',
     DocumentCounters: 'DocumentCounters',
-    ServiceSerials: 'ServiceSerials'
+    ServiceSerials: 'ServiceSerials',
+    ExpenseCategories: 'ExpenseCategories'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1123,7 +1139,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "permissions" | "rolePermissions" | "roles" | "session" | "users" | "customers" | "suppliers" | "categories" | "products" | "productSerials" | "expenses" | "sales" | "salesItems" | "salesItemSerials" | "salesReturn" | "salesReturnItems" | "salesReturnItemSerials" | "exchanges" | "exchangesItems" | "exchangeItemSerials" | "purchases" | "purchasesItems" | "purchaseItemSerials" | "purchasesReturn" | "purchasesReturnItems" | "purchaseReturnItemSerials" | "services" | "documentCounters" | "serviceSerials"
+      modelProps: "permissions" | "rolePermissions" | "roles" | "session" | "users" | "customers" | "suppliers" | "categories" | "products" | "productSerials" | "expenses" | "sales" | "salesItems" | "salesItemSerials" | "salesReturn" | "salesReturnItems" | "salesReturnItemSerials" | "exchanges" | "exchangesItems" | "exchangeItemSerials" | "purchases" | "purchasesItems" | "purchaseItemSerials" | "purchasesReturn" | "purchasesReturnItems" | "purchaseReturnItemSerials" | "services" | "documentCounters" | "serviceSerials" | "expenseCategories"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3273,6 +3289,80 @@ export namespace Prisma {
           }
         }
       }
+      ExpenseCategories: {
+        payload: Prisma.$ExpenseCategoriesPayload<ExtArgs>
+        fields: Prisma.ExpenseCategoriesFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ExpenseCategoriesFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCategoriesPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ExpenseCategoriesFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCategoriesPayload>
+          }
+          findFirst: {
+            args: Prisma.ExpenseCategoriesFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCategoriesPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ExpenseCategoriesFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCategoriesPayload>
+          }
+          findMany: {
+            args: Prisma.ExpenseCategoriesFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCategoriesPayload>[]
+          }
+          create: {
+            args: Prisma.ExpenseCategoriesCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCategoriesPayload>
+          }
+          createMany: {
+            args: Prisma.ExpenseCategoriesCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ExpenseCategoriesCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCategoriesPayload>[]
+          }
+          delete: {
+            args: Prisma.ExpenseCategoriesDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCategoriesPayload>
+          }
+          update: {
+            args: Prisma.ExpenseCategoriesUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCategoriesPayload>
+          }
+          deleteMany: {
+            args: Prisma.ExpenseCategoriesDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ExpenseCategoriesUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ExpenseCategoriesUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCategoriesPayload>[]
+          }
+          upsert: {
+            args: Prisma.ExpenseCategoriesUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCategoriesPayload>
+          }
+          aggregate: {
+            args: Prisma.ExpenseCategoriesAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateExpenseCategories>
+          }
+          groupBy: {
+            args: Prisma.ExpenseCategoriesGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ExpenseCategoriesGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ExpenseCategoriesCountArgs<ExtArgs>
+            result: $Utils.Optional<ExpenseCategoriesCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3398,6 +3488,7 @@ export namespace Prisma {
     services?: ServicesOmit
     documentCounters?: DocumentCountersOmit
     serviceSerials?: ServiceSerialsOmit
+    expenseCategories?: ExpenseCategoriesOmit
   }
 
   /* Types for Logging */
@@ -4338,6 +4429,37 @@ export namespace Prisma {
    */
   export type ServicesCountOutputTypeCountServiceSerialsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ServiceSerialsWhereInput
+  }
+
+
+  /**
+   * Count Type ExpenseCategoriesCountOutputType
+   */
+
+  export type ExpenseCategoriesCountOutputType = {
+    Expenses: number
+  }
+
+  export type ExpenseCategoriesCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    Expenses?: boolean | ExpenseCategoriesCountOutputTypeCountExpensesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ExpenseCategoriesCountOutputType without action
+   */
+  export type ExpenseCategoriesCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCategoriesCountOutputType
+     */
+    select?: ExpenseCategoriesCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ExpenseCategoriesCountOutputType without action
+   */
+  export type ExpenseCategoriesCountOutputTypeCountExpensesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExpensesWhereInput
   }
 
 
@@ -16647,12 +16769,14 @@ export namespace Prisma {
     id: number | null
     amount: number | null
     user_id: number | null
+    category_id: number | null
   }
 
   export type ExpensesSumAggregateOutputType = {
     id: number | null
     amount: number | null
     user_id: number | null
+    category_id: number | null
   }
 
   export type ExpensesMinAggregateOutputType = {
@@ -16665,6 +16789,7 @@ export namespace Prisma {
     user_id: number | null
     createdAt: Date | null
     updatedAt: Date | null
+    category_id: number | null
   }
 
   export type ExpensesMaxAggregateOutputType = {
@@ -16677,6 +16802,7 @@ export namespace Prisma {
     user_id: number | null
     createdAt: Date | null
     updatedAt: Date | null
+    category_id: number | null
   }
 
   export type ExpensesCountAggregateOutputType = {
@@ -16689,6 +16815,7 @@ export namespace Prisma {
     user_id: number
     createdAt: number
     updatedAt: number
+    category_id: number
     _all: number
   }
 
@@ -16697,12 +16824,14 @@ export namespace Prisma {
     id?: true
     amount?: true
     user_id?: true
+    category_id?: true
   }
 
   export type ExpensesSumAggregateInputType = {
     id?: true
     amount?: true
     user_id?: true
+    category_id?: true
   }
 
   export type ExpensesMinAggregateInputType = {
@@ -16715,6 +16844,7 @@ export namespace Prisma {
     user_id?: true
     createdAt?: true
     updatedAt?: true
+    category_id?: true
   }
 
   export type ExpensesMaxAggregateInputType = {
@@ -16727,6 +16857,7 @@ export namespace Prisma {
     user_id?: true
     createdAt?: true
     updatedAt?: true
+    category_id?: true
   }
 
   export type ExpensesCountAggregateInputType = {
@@ -16739,6 +16870,7 @@ export namespace Prisma {
     user_id?: true
     createdAt?: true
     updatedAt?: true
+    category_id?: true
     _all?: true
   }
 
@@ -16838,6 +16970,7 @@ export namespace Prisma {
     user_id: number
     createdAt: Date
     updatedAt: Date
+    category_id: number | null
     _count: ExpensesCountAggregateOutputType | null
     _avg: ExpensesAvgAggregateOutputType | null
     _sum: ExpensesSumAggregateOutputType | null
@@ -16869,7 +17002,9 @@ export namespace Prisma {
     user_id?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    category_id?: boolean
     Users?: boolean | UsersDefaultArgs<ExtArgs>
+    Category?: boolean | Expenses$CategoryArgs<ExtArgs>
   }, ExtArgs["result"]["expenses"]>
 
   export type ExpensesSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -16882,7 +17017,9 @@ export namespace Prisma {
     user_id?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    category_id?: boolean
     Users?: boolean | UsersDefaultArgs<ExtArgs>
+    Category?: boolean | Expenses$CategoryArgs<ExtArgs>
   }, ExtArgs["result"]["expenses"]>
 
   export type ExpensesSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -16895,7 +17032,9 @@ export namespace Prisma {
     user_id?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    category_id?: boolean
     Users?: boolean | UsersDefaultArgs<ExtArgs>
+    Category?: boolean | Expenses$CategoryArgs<ExtArgs>
   }, ExtArgs["result"]["expenses"]>
 
   export type ExpensesSelectScalar = {
@@ -16908,23 +17047,28 @@ export namespace Prisma {
     user_id?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    category_id?: boolean
   }
 
-  export type ExpensesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "expenseNo" | "title" | "amount" | "date" | "description" | "user_id" | "createdAt" | "updatedAt", ExtArgs["result"]["expenses"]>
+  export type ExpensesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "expenseNo" | "title" | "amount" | "date" | "description" | "user_id" | "createdAt" | "updatedAt" | "category_id", ExtArgs["result"]["expenses"]>
   export type ExpensesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Users?: boolean | UsersDefaultArgs<ExtArgs>
+    Category?: boolean | Expenses$CategoryArgs<ExtArgs>
   }
   export type ExpensesIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Users?: boolean | UsersDefaultArgs<ExtArgs>
+    Category?: boolean | Expenses$CategoryArgs<ExtArgs>
   }
   export type ExpensesIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Users?: boolean | UsersDefaultArgs<ExtArgs>
+    Category?: boolean | Expenses$CategoryArgs<ExtArgs>
   }
 
   export type $ExpensesPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Expenses"
     objects: {
       Users: Prisma.$UsersPayload<ExtArgs>
+      Category: Prisma.$ExpenseCategoriesPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -16936,6 +17080,10 @@ export namespace Prisma {
       user_id: number
       createdAt: Date
       updatedAt: Date
+      /**
+       * Optional link to ExpenseCategories (title still holds the category name for older rows)
+       */
+      category_id: number | null
     }, ExtArgs["result"]["expenses"]>
     composites: {}
   }
@@ -17331,6 +17479,7 @@ export namespace Prisma {
   export interface Prisma__ExpensesClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     Users<T extends UsersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsersDefaultArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    Category<T extends Expenses$CategoryArgs<ExtArgs> = {}>(args?: Subset<T, Expenses$CategoryArgs<ExtArgs>>): Prisma__ExpenseCategoriesClient<$Result.GetResult<Prisma.$ExpenseCategoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -17369,6 +17518,7 @@ export namespace Prisma {
     readonly user_id: FieldRef<"Expenses", 'Int'>
     readonly createdAt: FieldRef<"Expenses", 'DateTime'>
     readonly updatedAt: FieldRef<"Expenses", 'DateTime'>
+    readonly category_id: FieldRef<"Expenses", 'Int'>
   }
     
 
@@ -17762,6 +17912,25 @@ export namespace Prisma {
      * Limit how many Expenses to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Expenses.Category
+   */
+  export type Expenses$CategoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCategories
+     */
+    select?: ExpenseCategoriesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCategories
+     */
+    omit?: ExpenseCategoriesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCategoriesInclude<ExtArgs> | null
+    where?: ExpenseCategoriesWhereInput
   }
 
   /**
@@ -39085,6 +39254,1097 @@ export namespace Prisma {
 
 
   /**
+   * Model ExpenseCategories
+   */
+
+  export type AggregateExpenseCategories = {
+    _count: ExpenseCategoriesCountAggregateOutputType | null
+    _avg: ExpenseCategoriesAvgAggregateOutputType | null
+    _sum: ExpenseCategoriesSumAggregateOutputType | null
+    _min: ExpenseCategoriesMinAggregateOutputType | null
+    _max: ExpenseCategoriesMaxAggregateOutputType | null
+  }
+
+  export type ExpenseCategoriesAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type ExpenseCategoriesSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type ExpenseCategoriesMinAggregateOutputType = {
+    id: number | null
+    name: string | null
+    active: boolean | null
+    createdAt: Date | null
+  }
+
+  export type ExpenseCategoriesMaxAggregateOutputType = {
+    id: number | null
+    name: string | null
+    active: boolean | null
+    createdAt: Date | null
+  }
+
+  export type ExpenseCategoriesCountAggregateOutputType = {
+    id: number
+    name: number
+    active: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ExpenseCategoriesAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type ExpenseCategoriesSumAggregateInputType = {
+    id?: true
+  }
+
+  export type ExpenseCategoriesMinAggregateInputType = {
+    id?: true
+    name?: true
+    active?: true
+    createdAt?: true
+  }
+
+  export type ExpenseCategoriesMaxAggregateInputType = {
+    id?: true
+    name?: true
+    active?: true
+    createdAt?: true
+  }
+
+  export type ExpenseCategoriesCountAggregateInputType = {
+    id?: true
+    name?: true
+    active?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ExpenseCategoriesAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ExpenseCategories to aggregate.
+     */
+    where?: ExpenseCategoriesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExpenseCategories to fetch.
+     */
+    orderBy?: ExpenseCategoriesOrderByWithRelationInput | ExpenseCategoriesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ExpenseCategoriesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExpenseCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExpenseCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ExpenseCategories
+    **/
+    _count?: true | ExpenseCategoriesCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ExpenseCategoriesAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ExpenseCategoriesSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ExpenseCategoriesMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ExpenseCategoriesMaxAggregateInputType
+  }
+
+  export type GetExpenseCategoriesAggregateType<T extends ExpenseCategoriesAggregateArgs> = {
+        [P in keyof T & keyof AggregateExpenseCategories]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateExpenseCategories[P]>
+      : GetScalarType<T[P], AggregateExpenseCategories[P]>
+  }
+
+
+
+
+  export type ExpenseCategoriesGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExpenseCategoriesWhereInput
+    orderBy?: ExpenseCategoriesOrderByWithAggregationInput | ExpenseCategoriesOrderByWithAggregationInput[]
+    by: ExpenseCategoriesScalarFieldEnum[] | ExpenseCategoriesScalarFieldEnum
+    having?: ExpenseCategoriesScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ExpenseCategoriesCountAggregateInputType | true
+    _avg?: ExpenseCategoriesAvgAggregateInputType
+    _sum?: ExpenseCategoriesSumAggregateInputType
+    _min?: ExpenseCategoriesMinAggregateInputType
+    _max?: ExpenseCategoriesMaxAggregateInputType
+  }
+
+  export type ExpenseCategoriesGroupByOutputType = {
+    id: number
+    name: string
+    active: boolean
+    createdAt: Date
+    _count: ExpenseCategoriesCountAggregateOutputType | null
+    _avg: ExpenseCategoriesAvgAggregateOutputType | null
+    _sum: ExpenseCategoriesSumAggregateOutputType | null
+    _min: ExpenseCategoriesMinAggregateOutputType | null
+    _max: ExpenseCategoriesMaxAggregateOutputType | null
+  }
+
+  type GetExpenseCategoriesGroupByPayload<T extends ExpenseCategoriesGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ExpenseCategoriesGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ExpenseCategoriesGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ExpenseCategoriesGroupByOutputType[P]>
+            : GetScalarType<T[P], ExpenseCategoriesGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ExpenseCategoriesSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    active?: boolean
+    createdAt?: boolean
+    Expenses?: boolean | ExpenseCategories$ExpensesArgs<ExtArgs>
+    _count?: boolean | ExpenseCategoriesCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["expenseCategories"]>
+
+  export type ExpenseCategoriesSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["expenseCategories"]>
+
+  export type ExpenseCategoriesSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["expenseCategories"]>
+
+  export type ExpenseCategoriesSelectScalar = {
+    id?: boolean
+    name?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }
+
+  export type ExpenseCategoriesOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "active" | "createdAt", ExtArgs["result"]["expenseCategories"]>
+  export type ExpenseCategoriesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    Expenses?: boolean | ExpenseCategories$ExpensesArgs<ExtArgs>
+    _count?: boolean | ExpenseCategoriesCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ExpenseCategoriesIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type ExpenseCategoriesIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $ExpenseCategoriesPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ExpenseCategories"
+    objects: {
+      Expenses: Prisma.$ExpensesPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      name: string
+      active: boolean
+      createdAt: Date
+    }, ExtArgs["result"]["expenseCategories"]>
+    composites: {}
+  }
+
+  type ExpenseCategoriesGetPayload<S extends boolean | null | undefined | ExpenseCategoriesDefaultArgs> = $Result.GetResult<Prisma.$ExpenseCategoriesPayload, S>
+
+  type ExpenseCategoriesCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ExpenseCategoriesFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ExpenseCategoriesCountAggregateInputType | true
+    }
+
+  export interface ExpenseCategoriesDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ExpenseCategories'], meta: { name: 'ExpenseCategories' } }
+    /**
+     * Find zero or one ExpenseCategories that matches the filter.
+     * @param {ExpenseCategoriesFindUniqueArgs} args - Arguments to find a ExpenseCategories
+     * @example
+     * // Get one ExpenseCategories
+     * const expenseCategories = await prisma.expenseCategories.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ExpenseCategoriesFindUniqueArgs>(args: SelectSubset<T, ExpenseCategoriesFindUniqueArgs<ExtArgs>>): Prisma__ExpenseCategoriesClient<$Result.GetResult<Prisma.$ExpenseCategoriesPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ExpenseCategories that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ExpenseCategoriesFindUniqueOrThrowArgs} args - Arguments to find a ExpenseCategories
+     * @example
+     * // Get one ExpenseCategories
+     * const expenseCategories = await prisma.expenseCategories.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ExpenseCategoriesFindUniqueOrThrowArgs>(args: SelectSubset<T, ExpenseCategoriesFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ExpenseCategoriesClient<$Result.GetResult<Prisma.$ExpenseCategoriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ExpenseCategories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpenseCategoriesFindFirstArgs} args - Arguments to find a ExpenseCategories
+     * @example
+     * // Get one ExpenseCategories
+     * const expenseCategories = await prisma.expenseCategories.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ExpenseCategoriesFindFirstArgs>(args?: SelectSubset<T, ExpenseCategoriesFindFirstArgs<ExtArgs>>): Prisma__ExpenseCategoriesClient<$Result.GetResult<Prisma.$ExpenseCategoriesPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ExpenseCategories that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpenseCategoriesFindFirstOrThrowArgs} args - Arguments to find a ExpenseCategories
+     * @example
+     * // Get one ExpenseCategories
+     * const expenseCategories = await prisma.expenseCategories.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ExpenseCategoriesFindFirstOrThrowArgs>(args?: SelectSubset<T, ExpenseCategoriesFindFirstOrThrowArgs<ExtArgs>>): Prisma__ExpenseCategoriesClient<$Result.GetResult<Prisma.$ExpenseCategoriesPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ExpenseCategories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpenseCategoriesFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ExpenseCategories
+     * const expenseCategories = await prisma.expenseCategories.findMany()
+     * 
+     * // Get first 10 ExpenseCategories
+     * const expenseCategories = await prisma.expenseCategories.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const expenseCategoriesWithIdOnly = await prisma.expenseCategories.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ExpenseCategoriesFindManyArgs>(args?: SelectSubset<T, ExpenseCategoriesFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpenseCategoriesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ExpenseCategories.
+     * @param {ExpenseCategoriesCreateArgs} args - Arguments to create a ExpenseCategories.
+     * @example
+     * // Create one ExpenseCategories
+     * const ExpenseCategories = await prisma.expenseCategories.create({
+     *   data: {
+     *     // ... data to create a ExpenseCategories
+     *   }
+     * })
+     * 
+     */
+    create<T extends ExpenseCategoriesCreateArgs>(args: SelectSubset<T, ExpenseCategoriesCreateArgs<ExtArgs>>): Prisma__ExpenseCategoriesClient<$Result.GetResult<Prisma.$ExpenseCategoriesPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ExpenseCategories.
+     * @param {ExpenseCategoriesCreateManyArgs} args - Arguments to create many ExpenseCategories.
+     * @example
+     * // Create many ExpenseCategories
+     * const expenseCategories = await prisma.expenseCategories.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ExpenseCategoriesCreateManyArgs>(args?: SelectSubset<T, ExpenseCategoriesCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ExpenseCategories and returns the data saved in the database.
+     * @param {ExpenseCategoriesCreateManyAndReturnArgs} args - Arguments to create many ExpenseCategories.
+     * @example
+     * // Create many ExpenseCategories
+     * const expenseCategories = await prisma.expenseCategories.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ExpenseCategories and only return the `id`
+     * const expenseCategoriesWithIdOnly = await prisma.expenseCategories.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ExpenseCategoriesCreateManyAndReturnArgs>(args?: SelectSubset<T, ExpenseCategoriesCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpenseCategoriesPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ExpenseCategories.
+     * @param {ExpenseCategoriesDeleteArgs} args - Arguments to delete one ExpenseCategories.
+     * @example
+     * // Delete one ExpenseCategories
+     * const ExpenseCategories = await prisma.expenseCategories.delete({
+     *   where: {
+     *     // ... filter to delete one ExpenseCategories
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ExpenseCategoriesDeleteArgs>(args: SelectSubset<T, ExpenseCategoriesDeleteArgs<ExtArgs>>): Prisma__ExpenseCategoriesClient<$Result.GetResult<Prisma.$ExpenseCategoriesPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ExpenseCategories.
+     * @param {ExpenseCategoriesUpdateArgs} args - Arguments to update one ExpenseCategories.
+     * @example
+     * // Update one ExpenseCategories
+     * const expenseCategories = await prisma.expenseCategories.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ExpenseCategoriesUpdateArgs>(args: SelectSubset<T, ExpenseCategoriesUpdateArgs<ExtArgs>>): Prisma__ExpenseCategoriesClient<$Result.GetResult<Prisma.$ExpenseCategoriesPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ExpenseCategories.
+     * @param {ExpenseCategoriesDeleteManyArgs} args - Arguments to filter ExpenseCategories to delete.
+     * @example
+     * // Delete a few ExpenseCategories
+     * const { count } = await prisma.expenseCategories.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ExpenseCategoriesDeleteManyArgs>(args?: SelectSubset<T, ExpenseCategoriesDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ExpenseCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpenseCategoriesUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ExpenseCategories
+     * const expenseCategories = await prisma.expenseCategories.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ExpenseCategoriesUpdateManyArgs>(args: SelectSubset<T, ExpenseCategoriesUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ExpenseCategories and returns the data updated in the database.
+     * @param {ExpenseCategoriesUpdateManyAndReturnArgs} args - Arguments to update many ExpenseCategories.
+     * @example
+     * // Update many ExpenseCategories
+     * const expenseCategories = await prisma.expenseCategories.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ExpenseCategories and only return the `id`
+     * const expenseCategoriesWithIdOnly = await prisma.expenseCategories.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ExpenseCategoriesUpdateManyAndReturnArgs>(args: SelectSubset<T, ExpenseCategoriesUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpenseCategoriesPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ExpenseCategories.
+     * @param {ExpenseCategoriesUpsertArgs} args - Arguments to update or create a ExpenseCategories.
+     * @example
+     * // Update or create a ExpenseCategories
+     * const expenseCategories = await prisma.expenseCategories.upsert({
+     *   create: {
+     *     // ... data to create a ExpenseCategories
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ExpenseCategories we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ExpenseCategoriesUpsertArgs>(args: SelectSubset<T, ExpenseCategoriesUpsertArgs<ExtArgs>>): Prisma__ExpenseCategoriesClient<$Result.GetResult<Prisma.$ExpenseCategoriesPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ExpenseCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpenseCategoriesCountArgs} args - Arguments to filter ExpenseCategories to count.
+     * @example
+     * // Count the number of ExpenseCategories
+     * const count = await prisma.expenseCategories.count({
+     *   where: {
+     *     // ... the filter for the ExpenseCategories we want to count
+     *   }
+     * })
+    **/
+    count<T extends ExpenseCategoriesCountArgs>(
+      args?: Subset<T, ExpenseCategoriesCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ExpenseCategoriesCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ExpenseCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpenseCategoriesAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ExpenseCategoriesAggregateArgs>(args: Subset<T, ExpenseCategoriesAggregateArgs>): Prisma.PrismaPromise<GetExpenseCategoriesAggregateType<T>>
+
+    /**
+     * Group by ExpenseCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpenseCategoriesGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ExpenseCategoriesGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ExpenseCategoriesGroupByArgs['orderBy'] }
+        : { orderBy?: ExpenseCategoriesGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ExpenseCategoriesGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetExpenseCategoriesGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ExpenseCategories model
+   */
+  readonly fields: ExpenseCategoriesFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ExpenseCategories.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ExpenseCategoriesClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    Expenses<T extends ExpenseCategories$ExpensesArgs<ExtArgs> = {}>(args?: Subset<T, ExpenseCategories$ExpensesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpensesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ExpenseCategories model
+   */
+  interface ExpenseCategoriesFieldRefs {
+    readonly id: FieldRef<"ExpenseCategories", 'Int'>
+    readonly name: FieldRef<"ExpenseCategories", 'String'>
+    readonly active: FieldRef<"ExpenseCategories", 'Boolean'>
+    readonly createdAt: FieldRef<"ExpenseCategories", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ExpenseCategories findUnique
+   */
+  export type ExpenseCategoriesFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCategories
+     */
+    select?: ExpenseCategoriesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCategories
+     */
+    omit?: ExpenseCategoriesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCategoriesInclude<ExtArgs> | null
+    /**
+     * Filter, which ExpenseCategories to fetch.
+     */
+    where: ExpenseCategoriesWhereUniqueInput
+  }
+
+  /**
+   * ExpenseCategories findUniqueOrThrow
+   */
+  export type ExpenseCategoriesFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCategories
+     */
+    select?: ExpenseCategoriesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCategories
+     */
+    omit?: ExpenseCategoriesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCategoriesInclude<ExtArgs> | null
+    /**
+     * Filter, which ExpenseCategories to fetch.
+     */
+    where: ExpenseCategoriesWhereUniqueInput
+  }
+
+  /**
+   * ExpenseCategories findFirst
+   */
+  export type ExpenseCategoriesFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCategories
+     */
+    select?: ExpenseCategoriesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCategories
+     */
+    omit?: ExpenseCategoriesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCategoriesInclude<ExtArgs> | null
+    /**
+     * Filter, which ExpenseCategories to fetch.
+     */
+    where?: ExpenseCategoriesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExpenseCategories to fetch.
+     */
+    orderBy?: ExpenseCategoriesOrderByWithRelationInput | ExpenseCategoriesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ExpenseCategories.
+     */
+    cursor?: ExpenseCategoriesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExpenseCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExpenseCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExpenseCategories.
+     */
+    distinct?: ExpenseCategoriesScalarFieldEnum | ExpenseCategoriesScalarFieldEnum[]
+  }
+
+  /**
+   * ExpenseCategories findFirstOrThrow
+   */
+  export type ExpenseCategoriesFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCategories
+     */
+    select?: ExpenseCategoriesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCategories
+     */
+    omit?: ExpenseCategoriesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCategoriesInclude<ExtArgs> | null
+    /**
+     * Filter, which ExpenseCategories to fetch.
+     */
+    where?: ExpenseCategoriesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExpenseCategories to fetch.
+     */
+    orderBy?: ExpenseCategoriesOrderByWithRelationInput | ExpenseCategoriesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ExpenseCategories.
+     */
+    cursor?: ExpenseCategoriesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExpenseCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExpenseCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExpenseCategories.
+     */
+    distinct?: ExpenseCategoriesScalarFieldEnum | ExpenseCategoriesScalarFieldEnum[]
+  }
+
+  /**
+   * ExpenseCategories findMany
+   */
+  export type ExpenseCategoriesFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCategories
+     */
+    select?: ExpenseCategoriesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCategories
+     */
+    omit?: ExpenseCategoriesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCategoriesInclude<ExtArgs> | null
+    /**
+     * Filter, which ExpenseCategories to fetch.
+     */
+    where?: ExpenseCategoriesWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExpenseCategories to fetch.
+     */
+    orderBy?: ExpenseCategoriesOrderByWithRelationInput | ExpenseCategoriesOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ExpenseCategories.
+     */
+    cursor?: ExpenseCategoriesWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExpenseCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExpenseCategories.
+     */
+    skip?: number
+    distinct?: ExpenseCategoriesScalarFieldEnum | ExpenseCategoriesScalarFieldEnum[]
+  }
+
+  /**
+   * ExpenseCategories create
+   */
+  export type ExpenseCategoriesCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCategories
+     */
+    select?: ExpenseCategoriesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCategories
+     */
+    omit?: ExpenseCategoriesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCategoriesInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ExpenseCategories.
+     */
+    data: XOR<ExpenseCategoriesCreateInput, ExpenseCategoriesUncheckedCreateInput>
+  }
+
+  /**
+   * ExpenseCategories createMany
+   */
+  export type ExpenseCategoriesCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ExpenseCategories.
+     */
+    data: ExpenseCategoriesCreateManyInput | ExpenseCategoriesCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ExpenseCategories createManyAndReturn
+   */
+  export type ExpenseCategoriesCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCategories
+     */
+    select?: ExpenseCategoriesSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCategories
+     */
+    omit?: ExpenseCategoriesOmit<ExtArgs> | null
+    /**
+     * The data used to create many ExpenseCategories.
+     */
+    data: ExpenseCategoriesCreateManyInput | ExpenseCategoriesCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ExpenseCategories update
+   */
+  export type ExpenseCategoriesUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCategories
+     */
+    select?: ExpenseCategoriesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCategories
+     */
+    omit?: ExpenseCategoriesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCategoriesInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ExpenseCategories.
+     */
+    data: XOR<ExpenseCategoriesUpdateInput, ExpenseCategoriesUncheckedUpdateInput>
+    /**
+     * Choose, which ExpenseCategories to update.
+     */
+    where: ExpenseCategoriesWhereUniqueInput
+  }
+
+  /**
+   * ExpenseCategories updateMany
+   */
+  export type ExpenseCategoriesUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ExpenseCategories.
+     */
+    data: XOR<ExpenseCategoriesUpdateManyMutationInput, ExpenseCategoriesUncheckedUpdateManyInput>
+    /**
+     * Filter which ExpenseCategories to update
+     */
+    where?: ExpenseCategoriesWhereInput
+    /**
+     * Limit how many ExpenseCategories to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExpenseCategories updateManyAndReturn
+   */
+  export type ExpenseCategoriesUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCategories
+     */
+    select?: ExpenseCategoriesSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCategories
+     */
+    omit?: ExpenseCategoriesOmit<ExtArgs> | null
+    /**
+     * The data used to update ExpenseCategories.
+     */
+    data: XOR<ExpenseCategoriesUpdateManyMutationInput, ExpenseCategoriesUncheckedUpdateManyInput>
+    /**
+     * Filter which ExpenseCategories to update
+     */
+    where?: ExpenseCategoriesWhereInput
+    /**
+     * Limit how many ExpenseCategories to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExpenseCategories upsert
+   */
+  export type ExpenseCategoriesUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCategories
+     */
+    select?: ExpenseCategoriesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCategories
+     */
+    omit?: ExpenseCategoriesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCategoriesInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ExpenseCategories to update in case it exists.
+     */
+    where: ExpenseCategoriesWhereUniqueInput
+    /**
+     * In case the ExpenseCategories found by the `where` argument doesn't exist, create a new ExpenseCategories with this data.
+     */
+    create: XOR<ExpenseCategoriesCreateInput, ExpenseCategoriesUncheckedCreateInput>
+    /**
+     * In case the ExpenseCategories was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ExpenseCategoriesUpdateInput, ExpenseCategoriesUncheckedUpdateInput>
+  }
+
+  /**
+   * ExpenseCategories delete
+   */
+  export type ExpenseCategoriesDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCategories
+     */
+    select?: ExpenseCategoriesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCategories
+     */
+    omit?: ExpenseCategoriesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCategoriesInclude<ExtArgs> | null
+    /**
+     * Filter which ExpenseCategories to delete.
+     */
+    where: ExpenseCategoriesWhereUniqueInput
+  }
+
+  /**
+   * ExpenseCategories deleteMany
+   */
+  export type ExpenseCategoriesDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ExpenseCategories to delete
+     */
+    where?: ExpenseCategoriesWhereInput
+    /**
+     * Limit how many ExpenseCategories to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExpenseCategories.Expenses
+   */
+  export type ExpenseCategories$ExpensesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Expenses
+     */
+    select?: ExpensesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Expenses
+     */
+    omit?: ExpensesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensesInclude<ExtArgs> | null
+    where?: ExpensesWhereInput
+    orderBy?: ExpensesOrderByWithRelationInput | ExpensesOrderByWithRelationInput[]
+    cursor?: ExpensesWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ExpensesScalarFieldEnum | ExpensesScalarFieldEnum[]
+  }
+
+  /**
+   * ExpenseCategories without action
+   */
+  export type ExpenseCategoriesDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCategories
+     */
+    select?: ExpenseCategoriesSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCategories
+     */
+    omit?: ExpenseCategoriesOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCategoriesInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -39235,7 +40495,8 @@ export namespace Prisma {
     description: 'description',
     user_id: 'user_id',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    category_id: 'category_id'
   };
 
   export type ExpensesScalarFieldEnum = (typeof ExpensesScalarFieldEnum)[keyof typeof ExpensesScalarFieldEnum]
@@ -39477,6 +40738,16 @@ export namespace Prisma {
   };
 
   export type ServiceSerialsScalarFieldEnum = (typeof ServiceSerialsScalarFieldEnum)[keyof typeof ServiceSerialsScalarFieldEnum]
+
+
+  export const ExpenseCategoriesScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    active: 'active',
+    createdAt: 'createdAt'
+  };
+
+  export type ExpenseCategoriesScalarFieldEnum = (typeof ExpenseCategoriesScalarFieldEnum)[keyof typeof ExpenseCategoriesScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -40454,7 +41725,9 @@ export namespace Prisma {
     user_id?: IntFilter<"Expenses"> | number
     createdAt?: DateTimeFilter<"Expenses"> | Date | string
     updatedAt?: DateTimeFilter<"Expenses"> | Date | string
+    category_id?: IntNullableFilter<"Expenses"> | number | null
     Users?: XOR<UsersScalarRelationFilter, UsersWhereInput>
+    Category?: XOR<ExpenseCategoriesNullableScalarRelationFilter, ExpenseCategoriesWhereInput> | null
   }
 
   export type ExpensesOrderByWithRelationInput = {
@@ -40467,7 +41740,9 @@ export namespace Prisma {
     user_id?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    category_id?: SortOrderInput | SortOrder
     Users?: UsersOrderByWithRelationInput
+    Category?: ExpenseCategoriesOrderByWithRelationInput
   }
 
   export type ExpensesWhereUniqueInput = Prisma.AtLeast<{
@@ -40483,7 +41758,9 @@ export namespace Prisma {
     user_id?: IntFilter<"Expenses"> | number
     createdAt?: DateTimeFilter<"Expenses"> | Date | string
     updatedAt?: DateTimeFilter<"Expenses"> | Date | string
+    category_id?: IntNullableFilter<"Expenses"> | number | null
     Users?: XOR<UsersScalarRelationFilter, UsersWhereInput>
+    Category?: XOR<ExpenseCategoriesNullableScalarRelationFilter, ExpenseCategoriesWhereInput> | null
   }, "id" | "expenseNo">
 
   export type ExpensesOrderByWithAggregationInput = {
@@ -40496,6 +41773,7 @@ export namespace Prisma {
     user_id?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    category_id?: SortOrderInput | SortOrder
     _count?: ExpensesCountOrderByAggregateInput
     _avg?: ExpensesAvgOrderByAggregateInput
     _max?: ExpensesMaxOrderByAggregateInput
@@ -40516,6 +41794,7 @@ export namespace Prisma {
     user_id?: IntWithAggregatesFilter<"Expenses"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Expenses"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Expenses"> | Date | string
+    category_id?: IntNullableWithAggregatesFilter<"Expenses"> | number | null
   }
 
   export type SalesWhereInput = {
@@ -41858,6 +43137,58 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"ServiceSerials"> | Date | string
   }
 
+  export type ExpenseCategoriesWhereInput = {
+    AND?: ExpenseCategoriesWhereInput | ExpenseCategoriesWhereInput[]
+    OR?: ExpenseCategoriesWhereInput[]
+    NOT?: ExpenseCategoriesWhereInput | ExpenseCategoriesWhereInput[]
+    id?: IntFilter<"ExpenseCategories"> | number
+    name?: StringFilter<"ExpenseCategories"> | string
+    active?: BoolFilter<"ExpenseCategories"> | boolean
+    createdAt?: DateTimeFilter<"ExpenseCategories"> | Date | string
+    Expenses?: ExpensesListRelationFilter
+  }
+
+  export type ExpenseCategoriesOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    Expenses?: ExpensesOrderByRelationAggregateInput
+  }
+
+  export type ExpenseCategoriesWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    name?: string
+    AND?: ExpenseCategoriesWhereInput | ExpenseCategoriesWhereInput[]
+    OR?: ExpenseCategoriesWhereInput[]
+    NOT?: ExpenseCategoriesWhereInput | ExpenseCategoriesWhereInput[]
+    active?: BoolFilter<"ExpenseCategories"> | boolean
+    createdAt?: DateTimeFilter<"ExpenseCategories"> | Date | string
+    Expenses?: ExpensesListRelationFilter
+  }, "id" | "name">
+
+  export type ExpenseCategoriesOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    _count?: ExpenseCategoriesCountOrderByAggregateInput
+    _avg?: ExpenseCategoriesAvgOrderByAggregateInput
+    _max?: ExpenseCategoriesMaxOrderByAggregateInput
+    _min?: ExpenseCategoriesMinOrderByAggregateInput
+    _sum?: ExpenseCategoriesSumOrderByAggregateInput
+  }
+
+  export type ExpenseCategoriesScalarWhereWithAggregatesInput = {
+    AND?: ExpenseCategoriesScalarWhereWithAggregatesInput | ExpenseCategoriesScalarWhereWithAggregatesInput[]
+    OR?: ExpenseCategoriesScalarWhereWithAggregatesInput[]
+    NOT?: ExpenseCategoriesScalarWhereWithAggregatesInput | ExpenseCategoriesScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ExpenseCategories"> | number
+    name?: StringWithAggregatesFilter<"ExpenseCategories"> | string
+    active?: BoolWithAggregatesFilter<"ExpenseCategories"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"ExpenseCategories"> | Date | string
+  }
+
   export type PermissionsCreateInput = {
     name: string
     description?: string | null
@@ -42658,6 +43989,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     Users: UsersCreateNestedOneWithoutExpensesInput
+    Category?: ExpenseCategoriesCreateNestedOneWithoutExpensesInput
   }
 
   export type ExpensesUncheckedCreateInput = {
@@ -42670,6 +44002,7 @@ export namespace Prisma {
     user_id: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    category_id?: number | null
   }
 
   export type ExpensesUpdateInput = {
@@ -42681,6 +44014,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Users?: UsersUpdateOneRequiredWithoutExpensesNestedInput
+    Category?: ExpenseCategoriesUpdateOneWithoutExpensesNestedInput
   }
 
   export type ExpensesUncheckedUpdateInput = {
@@ -42693,6 +44027,7 @@ export namespace Prisma {
     user_id?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category_id?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type ExpensesCreateManyInput = {
@@ -42705,6 +44040,7 @@ export namespace Prisma {
     user_id: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    category_id?: number | null
   }
 
   export type ExpensesUpdateManyMutationInput = {
@@ -42727,6 +44063,7 @@ export namespace Prisma {
     user_id?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category_id?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type SalesCreateInput = {
@@ -43982,6 +45319,56 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ExpenseCategoriesCreateInput = {
+    name: string
+    active?: boolean
+    createdAt?: Date | string
+    Expenses?: ExpensesCreateNestedManyWithoutCategoryInput
+  }
+
+  export type ExpenseCategoriesUncheckedCreateInput = {
+    id?: number
+    name: string
+    active?: boolean
+    createdAt?: Date | string
+    Expenses?: ExpensesUncheckedCreateNestedManyWithoutCategoryInput
+  }
+
+  export type ExpenseCategoriesUpdateInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    Expenses?: ExpensesUpdateManyWithoutCategoryNestedInput
+  }
+
+  export type ExpenseCategoriesUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    Expenses?: ExpensesUncheckedUpdateManyWithoutCategoryNestedInput
+  }
+
+  export type ExpenseCategoriesCreateManyInput = {
+    id?: number
+    name: string
+    active?: boolean
+    createdAt?: Date | string
+  }
+
+  export type ExpenseCategoriesUpdateManyMutationInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpenseCategoriesUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -44954,6 +46341,11 @@ export namespace Prisma {
     _max?: NestedEnumProductTypeFilter<$PrismaModel>
   }
 
+  export type ExpenseCategoriesNullableScalarRelationFilter = {
+    is?: ExpenseCategoriesWhereInput | null
+    isNot?: ExpenseCategoriesWhereInput | null
+  }
+
   export type ExpensesCountOrderByAggregateInput = {
     id?: SortOrder
     expenseNo?: SortOrder
@@ -44964,12 +46356,14 @@ export namespace Prisma {
     user_id?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    category_id?: SortOrder
   }
 
   export type ExpensesAvgOrderByAggregateInput = {
     id?: SortOrder
     amount?: SortOrder
     user_id?: SortOrder
+    category_id?: SortOrder
   }
 
   export type ExpensesMaxOrderByAggregateInput = {
@@ -44982,6 +46376,7 @@ export namespace Prisma {
     user_id?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    category_id?: SortOrder
   }
 
   export type ExpensesMinOrderByAggregateInput = {
@@ -44994,12 +46389,14 @@ export namespace Prisma {
     user_id?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    category_id?: SortOrder
   }
 
   export type ExpensesSumOrderByAggregateInput = {
     id?: SortOrder
     amount?: SortOrder
     user_id?: SortOrder
+    category_id?: SortOrder
   }
 
   export type DateTimeNullableFilter<$PrismaModel = never> = {
@@ -45977,6 +47374,35 @@ export namespace Prisma {
     id?: SortOrder
     service_id?: SortOrder
     serial_id?: SortOrder
+  }
+
+  export type ExpenseCategoriesCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ExpenseCategoriesAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type ExpenseCategoriesMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ExpenseCategoriesMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ExpenseCategoriesSumOrderByAggregateInput = {
+    id?: SortOrder
   }
 
   export type RolePermissionsCreateNestedManyWithoutPermissionsInput = {
@@ -47687,12 +49113,28 @@ export namespace Prisma {
     connect?: UsersWhereUniqueInput
   }
 
+  export type ExpenseCategoriesCreateNestedOneWithoutExpensesInput = {
+    create?: XOR<ExpenseCategoriesCreateWithoutExpensesInput, ExpenseCategoriesUncheckedCreateWithoutExpensesInput>
+    connectOrCreate?: ExpenseCategoriesCreateOrConnectWithoutExpensesInput
+    connect?: ExpenseCategoriesWhereUniqueInput
+  }
+
   export type UsersUpdateOneRequiredWithoutExpensesNestedInput = {
     create?: XOR<UsersCreateWithoutExpensesInput, UsersUncheckedCreateWithoutExpensesInput>
     connectOrCreate?: UsersCreateOrConnectWithoutExpensesInput
     upsert?: UsersUpsertWithoutExpensesInput
     connect?: UsersWhereUniqueInput
     update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutExpensesInput, UsersUpdateWithoutExpensesInput>, UsersUncheckedUpdateWithoutExpensesInput>
+  }
+
+  export type ExpenseCategoriesUpdateOneWithoutExpensesNestedInput = {
+    create?: XOR<ExpenseCategoriesCreateWithoutExpensesInput, ExpenseCategoriesUncheckedCreateWithoutExpensesInput>
+    connectOrCreate?: ExpenseCategoriesCreateOrConnectWithoutExpensesInput
+    upsert?: ExpenseCategoriesUpsertWithoutExpensesInput
+    disconnect?: ExpenseCategoriesWhereInput | boolean
+    delete?: ExpenseCategoriesWhereInput | boolean
+    connect?: ExpenseCategoriesWhereUniqueInput
+    update?: XOR<XOR<ExpenseCategoriesUpdateToOneWithWhereWithoutExpensesInput, ExpenseCategoriesUpdateWithoutExpensesInput>, ExpenseCategoriesUncheckedUpdateWithoutExpensesInput>
   }
 
   export type CustomersCreateNestedOneWithoutSalesInput = {
@@ -48879,6 +50321,48 @@ export namespace Prisma {
     update?: XOR<XOR<ProductSerialsUpdateToOneWithWhereWithoutServiceSerialsInput, ProductSerialsUpdateWithoutServiceSerialsInput>, ProductSerialsUncheckedUpdateWithoutServiceSerialsInput>
   }
 
+  export type ExpensesCreateNestedManyWithoutCategoryInput = {
+    create?: XOR<ExpensesCreateWithoutCategoryInput, ExpensesUncheckedCreateWithoutCategoryInput> | ExpensesCreateWithoutCategoryInput[] | ExpensesUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: ExpensesCreateOrConnectWithoutCategoryInput | ExpensesCreateOrConnectWithoutCategoryInput[]
+    createMany?: ExpensesCreateManyCategoryInputEnvelope
+    connect?: ExpensesWhereUniqueInput | ExpensesWhereUniqueInput[]
+  }
+
+  export type ExpensesUncheckedCreateNestedManyWithoutCategoryInput = {
+    create?: XOR<ExpensesCreateWithoutCategoryInput, ExpensesUncheckedCreateWithoutCategoryInput> | ExpensesCreateWithoutCategoryInput[] | ExpensesUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: ExpensesCreateOrConnectWithoutCategoryInput | ExpensesCreateOrConnectWithoutCategoryInput[]
+    createMany?: ExpensesCreateManyCategoryInputEnvelope
+    connect?: ExpensesWhereUniqueInput | ExpensesWhereUniqueInput[]
+  }
+
+  export type ExpensesUpdateManyWithoutCategoryNestedInput = {
+    create?: XOR<ExpensesCreateWithoutCategoryInput, ExpensesUncheckedCreateWithoutCategoryInput> | ExpensesCreateWithoutCategoryInput[] | ExpensesUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: ExpensesCreateOrConnectWithoutCategoryInput | ExpensesCreateOrConnectWithoutCategoryInput[]
+    upsert?: ExpensesUpsertWithWhereUniqueWithoutCategoryInput | ExpensesUpsertWithWhereUniqueWithoutCategoryInput[]
+    createMany?: ExpensesCreateManyCategoryInputEnvelope
+    set?: ExpensesWhereUniqueInput | ExpensesWhereUniqueInput[]
+    disconnect?: ExpensesWhereUniqueInput | ExpensesWhereUniqueInput[]
+    delete?: ExpensesWhereUniqueInput | ExpensesWhereUniqueInput[]
+    connect?: ExpensesWhereUniqueInput | ExpensesWhereUniqueInput[]
+    update?: ExpensesUpdateWithWhereUniqueWithoutCategoryInput | ExpensesUpdateWithWhereUniqueWithoutCategoryInput[]
+    updateMany?: ExpensesUpdateManyWithWhereWithoutCategoryInput | ExpensesUpdateManyWithWhereWithoutCategoryInput[]
+    deleteMany?: ExpensesScalarWhereInput | ExpensesScalarWhereInput[]
+  }
+
+  export type ExpensesUncheckedUpdateManyWithoutCategoryNestedInput = {
+    create?: XOR<ExpensesCreateWithoutCategoryInput, ExpensesUncheckedCreateWithoutCategoryInput> | ExpensesCreateWithoutCategoryInput[] | ExpensesUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: ExpensesCreateOrConnectWithoutCategoryInput | ExpensesCreateOrConnectWithoutCategoryInput[]
+    upsert?: ExpensesUpsertWithWhereUniqueWithoutCategoryInput | ExpensesUpsertWithWhereUniqueWithoutCategoryInput[]
+    createMany?: ExpensesCreateManyCategoryInputEnvelope
+    set?: ExpensesWhereUniqueInput | ExpensesWhereUniqueInput[]
+    disconnect?: ExpensesWhereUniqueInput | ExpensesWhereUniqueInput[]
+    delete?: ExpensesWhereUniqueInput | ExpensesWhereUniqueInput[]
+    connect?: ExpensesWhereUniqueInput | ExpensesWhereUniqueInput[]
+    update?: ExpensesUpdateWithWhereUniqueWithoutCategoryInput | ExpensesUpdateWithWhereUniqueWithoutCategoryInput[]
+    updateMany?: ExpensesUpdateManyWithWhereWithoutCategoryInput | ExpensesUpdateManyWithWhereWithoutCategoryInput[]
+    deleteMany?: ExpensesScalarWhereInput | ExpensesScalarWhereInput[]
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -49945,6 +51429,7 @@ export namespace Prisma {
     description?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    Category?: ExpenseCategoriesCreateNestedOneWithoutExpensesInput
   }
 
   export type ExpensesUncheckedCreateWithoutUsersInput = {
@@ -49956,6 +51441,7 @@ export namespace Prisma {
     description?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    category_id?: number | null
   }
 
   export type ExpensesCreateOrConnectWithoutUsersInput = {
@@ -50294,6 +51780,7 @@ export namespace Prisma {
     user_id?: IntFilter<"Expenses"> | number
     createdAt?: DateTimeFilter<"Expenses"> | Date | string
     updatedAt?: DateTimeFilter<"Expenses"> | Date | string
+    category_id?: IntNullableFilter<"Expenses"> | number | null
   }
 
   export type SalesCreateWithoutCustomersInput = {
@@ -52029,6 +53516,24 @@ export namespace Prisma {
     create: XOR<UsersCreateWithoutExpensesInput, UsersUncheckedCreateWithoutExpensesInput>
   }
 
+  export type ExpenseCategoriesCreateWithoutExpensesInput = {
+    name: string
+    active?: boolean
+    createdAt?: Date | string
+  }
+
+  export type ExpenseCategoriesUncheckedCreateWithoutExpensesInput = {
+    id?: number
+    name: string
+    active?: boolean
+    createdAt?: Date | string
+  }
+
+  export type ExpenseCategoriesCreateOrConnectWithoutExpensesInput = {
+    where: ExpenseCategoriesWhereUniqueInput
+    create: XOR<ExpenseCategoriesCreateWithoutExpensesInput, ExpenseCategoriesUncheckedCreateWithoutExpensesInput>
+  }
+
   export type UsersUpsertWithoutExpensesInput = {
     update: XOR<UsersUpdateWithoutExpensesInput, UsersUncheckedUpdateWithoutExpensesInput>
     create: XOR<UsersCreateWithoutExpensesInput, UsersUncheckedCreateWithoutExpensesInput>
@@ -52085,6 +53590,30 @@ export namespace Prisma {
     Services?: ServicesUncheckedUpdateManyWithoutUsersNestedInput
     createdProducts?: ProductsUncheckedUpdateManyWithoutCreatorNestedInput
     updatedProducts?: ProductsUncheckedUpdateManyWithoutUpdaterNestedInput
+  }
+
+  export type ExpenseCategoriesUpsertWithoutExpensesInput = {
+    update: XOR<ExpenseCategoriesUpdateWithoutExpensesInput, ExpenseCategoriesUncheckedUpdateWithoutExpensesInput>
+    create: XOR<ExpenseCategoriesCreateWithoutExpensesInput, ExpenseCategoriesUncheckedCreateWithoutExpensesInput>
+    where?: ExpenseCategoriesWhereInput
+  }
+
+  export type ExpenseCategoriesUpdateToOneWithWhereWithoutExpensesInput = {
+    where?: ExpenseCategoriesWhereInput
+    data: XOR<ExpenseCategoriesUpdateWithoutExpensesInput, ExpenseCategoriesUncheckedUpdateWithoutExpensesInput>
+  }
+
+  export type ExpenseCategoriesUpdateWithoutExpensesInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpenseCategoriesUncheckedUpdateWithoutExpensesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CustomersCreateWithoutSalesInput = {
@@ -56097,6 +57626,55 @@ export namespace Prisma {
     exchangeItemSerialsNew?: ExchangeItemSerialsUncheckedUpdateManyWithoutNewProductSerialsNestedInput
   }
 
+  export type ExpensesCreateWithoutCategoryInput = {
+    expenseNo: string
+    title: string
+    amount: number
+    date?: Date | string
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    Users: UsersCreateNestedOneWithoutExpensesInput
+  }
+
+  export type ExpensesUncheckedCreateWithoutCategoryInput = {
+    id?: number
+    expenseNo: string
+    title: string
+    amount: number
+    date?: Date | string
+    description?: string | null
+    user_id: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ExpensesCreateOrConnectWithoutCategoryInput = {
+    where: ExpensesWhereUniqueInput
+    create: XOR<ExpensesCreateWithoutCategoryInput, ExpensesUncheckedCreateWithoutCategoryInput>
+  }
+
+  export type ExpensesCreateManyCategoryInputEnvelope = {
+    data: ExpensesCreateManyCategoryInput | ExpensesCreateManyCategoryInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ExpensesUpsertWithWhereUniqueWithoutCategoryInput = {
+    where: ExpensesWhereUniqueInput
+    update: XOR<ExpensesUpdateWithoutCategoryInput, ExpensesUncheckedUpdateWithoutCategoryInput>
+    create: XOR<ExpensesCreateWithoutCategoryInput, ExpensesUncheckedCreateWithoutCategoryInput>
+  }
+
+  export type ExpensesUpdateWithWhereUniqueWithoutCategoryInput = {
+    where: ExpensesWhereUniqueInput
+    data: XOR<ExpensesUpdateWithoutCategoryInput, ExpensesUncheckedUpdateWithoutCategoryInput>
+  }
+
+  export type ExpensesUpdateManyWithWhereWithoutCategoryInput = {
+    where: ExpensesScalarWhereInput
+    data: XOR<ExpensesUpdateManyMutationInput, ExpensesUncheckedUpdateManyWithoutCategoryInput>
+  }
+
   export type RolePermissionsCreateManyPermissionsInput = {
     id?: number
     role_id: number
@@ -56366,6 +57944,7 @@ export namespace Prisma {
     description?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    category_id?: number | null
   }
 
   export type SessionUpdateWithoutUserInput = {
@@ -56758,6 +58337,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    Category?: ExpenseCategoriesUpdateOneWithoutExpensesNestedInput
   }
 
   export type ExpensesUncheckedUpdateWithoutUsersInput = {
@@ -56769,6 +58349,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category_id?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type ExpensesUncheckedUpdateManyWithoutUsersInput = {
@@ -56780,6 +58361,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category_id?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type SalesCreateManyCustomersInput = {
@@ -58253,6 +59835,53 @@ export namespace Prisma {
     serial_id?: IntFieldUpdateOperationsInput | number
     previousStatus?: EnumSerialStatusFieldUpdateOperationsInput | $Enums.SerialStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpensesCreateManyCategoryInput = {
+    id?: number
+    expenseNo: string
+    title: string
+    amount: number
+    date?: Date | string
+    description?: string | null
+    user_id: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ExpensesUpdateWithoutCategoryInput = {
+    expenseNo?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    Users?: UsersUpdateOneRequiredWithoutExpensesNestedInput
+  }
+
+  export type ExpensesUncheckedUpdateWithoutCategoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    expenseNo?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpensesUncheckedUpdateManyWithoutCategoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    expenseNo?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

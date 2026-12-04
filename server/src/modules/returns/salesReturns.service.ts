@@ -22,6 +22,9 @@ type ReturnRow = Prisma.SalesReturnGetPayload<{ include: typeof returnDetail }>;
 export function toSalesReturnDto(r: ReturnRow) {
   return {
     id: r.id,
+    // The current list page reads these raw names; kept alongside until the UI rebuild.
+    returnNo: r.returnNo,
+    Customers: r.Customers ? { id: r.Customers.id, name: r.Customers.name, phone: r.Customers.phone } : null,
     return_number: r.returnNo,
     original_invoice: r.Sales?.saleNo ?? "",
     sales_id: r.sales_id,

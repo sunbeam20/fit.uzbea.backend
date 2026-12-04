@@ -6,7 +6,7 @@ import bodyParser from "body-parser";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
-import dashboardRoutes from "./routes/dashboardRoutes";
+import dashboardRoutes from "./modules/dashboard/dashboard.routes";
 import productRoutes from "./modules/products/products.routes";
 import categoryRoutes from "./modules/categories/categories.routes";
 import { salesReturnsRouter as salesReturnRoutes, exchangesRouter as exchangeRoutes } from "./modules/returns/returns.routes";
@@ -14,11 +14,9 @@ import serviceRoutes from "./modules/services/services.routes";
 import { salesRouter as salesRoutes, posRouter as posRoutes } from "./modules/sales/sales.routes";
 import customerRoutes from "./modules/customers/customers.routes";
 import { purchasesRouter as purchaseRoutes, purchaseReturnsRouter as purchaseReturnRoutes } from "./modules/purchases/purchases.routes";
-import authRoutes from "./routes/authRoutes";
+import { authRouter as authRoutes, usersRouter as userRoutes, permissionsRouter as permissionRoutes } from "./modules/users/users.routes";
 import supplierRoutes from "./modules/suppliers/suppliers.routes";
-import userRoutes from "./routes/userRoutes";
-import permissionRoutes from "./routes/permissionRoutes";
-import expenseRoutes from "./routes/expenseRoutes";
+import expenseRoutes from "./modules/expenses/expenses.routes";
 
 
 const app = express();
@@ -43,7 +41,7 @@ app.use(
       callback(null, false);
     },
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: ["Content-Type", "Authorization", "Cache-Control", "Pragma"],
   })
 );
 

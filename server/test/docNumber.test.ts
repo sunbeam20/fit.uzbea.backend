@@ -1,7 +1,6 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { formatDocNumber, incrementCounter, nextDocNumber } from "../src/lib/docNumber";
 import { prisma } from "../src/lib/prisma";
-import { generateId } from "../src/utils/idGenerator";
 import { withRollback } from "./helpers";
 
 const TEST_KEY = `TEST-COUNTER-${Date.now()}`;
@@ -34,12 +33,5 @@ describe("document numbers", () => {
       const next = await nextDocNumber("sales", tx);
       expect(next).toBe(formatDocNumber("SALE", Number(rows[0].max) + 1));
       expect(await nextDocNumber("sales", tx)).toBe(formatDocNumber("SALE", Number(rows[0].max) + 2));
-    }));
-
-  it("generateId keeps its old signature and checks the prefix", () =>
-    withRollback(async (tx) => {
-      expect(await generateId("expenses", "EXP", tx)).toMatch(/^EXP-\d{5,}$/);
-      await expect(generateId("expenses", "SALE", tx)).rejects.toThrow(/does not match/);
-      await expect(generateId("nope", "X", tx)).rejects.toThrow(/Unknown document type/);
     }));
 });
