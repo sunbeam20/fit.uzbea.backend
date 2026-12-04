@@ -73,7 +73,7 @@ export async function login(email: string, password: string) {
     select: { ...publicUser, password: true },
   });
   const ok = user ? await bcrypt.compare(password, user.password) : false;
-  if (!user || !ok) throw new AppError(401, "Invalid credentials", "INVALID_CREDENTIALS");
+  if (!user || !ok) throw new AppError(401, "Email or password is incorrect", "INVALID_CREDENTIALS");
   const { password: _hash, ...rest } = user;
   return authResponse(rest);
 }
