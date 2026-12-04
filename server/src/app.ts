@@ -8,17 +8,17 @@ import helmet from "helmet";
 import morgan from "morgan";
 import dashboardRoutes from "./routes/dashboardRoutes";
 import productRoutes from "./routes/productRoutes";
-import categoryRoutes from "./routes/categoryRoutes";
+import categoryRoutes from "./modules/categories/categories.routes";
 import salesReturnRoutes from "./routes/salesReturnRoutes";
 import purchaseReturnRoutes from "./routes/purchaseReturnRoutes";
 import exchangeRoutes from "./routes/exchangeRoutes";
 import serviceRoutes from "./routes/serviceRoutes";
 import salesRoutes from "./routes/salesRoutes";
-import customerRoutes from "./routes/customerRoutes";
+import customerRoutes from "./modules/customers/customers.routes";
 import purchaseRoutes from "./routes/purchaseRoutes";
 import authRoutes from "./routes/authRoutes";
 import posRoutes from "./routes/posRoutes";
-import supplierRoutes from "./routes/supplierRoutes";
+import supplierRoutes from "./modules/suppliers/suppliers.routes";
 import userRoutes from "./routes/userRoutes";
 import permissionRoutes from "./routes/permissionRoutes";
 import expenseRoutes from "./routes/expenseRoutes";
@@ -49,22 +49,29 @@ app.use(
 );
 
 // ROUTES
-app.use("/api/dashboard", dashboardRoutes);
-app.use("/api/product", productRoutes);
-app.use("/api/categories", categoryRoutes);
-app.use("/api/salesreturn", salesReturnRoutes);
-app.use("/api/purchasereturn", purchaseReturnRoutes);
-app.use("/api/exchange", exchangeRoutes);
-app.use("/api/service", serviceRoutes);
-app.use("/api/sale", salesRoutes);
-app.use("/api/customer", customerRoutes);
-app.use("/api/purchase", purchaseRoutes);
-app.use("/api/auth", authRoutes);
-app.use("/api/pos", posRoutes);
-app.use("/api/supplier", supplierRoutes);
-app.use("/api/users", userRoutes);
-app.use("/api/permission", permissionRoutes);
-app.use("/api/expenses", expenseRoutes);
+// Every API router, by mount path. Exported so tests can inspect route access.
+export const apiRoutes = {
+  "/api/dashboard": dashboardRoutes,
+  "/api/product": productRoutes,
+  "/api/categories": categoryRoutes,
+  "/api/salesreturn": salesReturnRoutes,
+  "/api/purchasereturn": purchaseReturnRoutes,
+  "/api/exchange": exchangeRoutes,
+  "/api/service": serviceRoutes,
+  "/api/sale": salesRoutes,
+  "/api/customer": customerRoutes,
+  "/api/purchase": purchaseRoutes,
+  "/api/auth": authRoutes,
+  "/api/pos": posRoutes,
+  "/api/supplier": supplierRoutes,
+  "/api/users": userRoutes,
+  "/api/permission": permissionRoutes,
+  "/api/expenses": expenseRoutes,
+} as const;
+
+for (const [path, router] of Object.entries(apiRoutes)) {
+  app.use(path, router);
+}
 app.get("/api/expense-categories", (req, res, next) => {
   // Alias expected by some clients / audits
   req.url = "/categories";

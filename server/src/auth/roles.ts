@@ -60,7 +60,10 @@ export const POLICIES = {
   customerWrite: [...SALES, "Customer Support", ...MANAGEMENT],
   masterDataWrite: [...PURCHASE, ...MANAGEMENT],
   recordDelete: MANAGEMENT,
-  usersAdmin: ["Admin"],
+  /** User accounts: Super Admin only (spec §8 lets us choose; this is the current rule). */
+  usersAdmin: [SUPER_ADMIN],
+  /** Role permission maps and per-user overrides. */
+  permissionsAdmin: ["Admin"],
 } as const satisfies Record<string, readonly string[]>;
 
 export type PolicyName = keyof typeof POLICIES;

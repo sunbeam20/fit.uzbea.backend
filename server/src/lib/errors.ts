@@ -1,4 +1,4 @@
-import type { ErrorRequestHandler, RequestHandler } from "express";
+import type { ErrorRequestHandler, RequestHandler, Response } from "express";
 import { ZodError } from "zod";
 import { Prisma } from "../../generated/prisma";
 
@@ -32,8 +32,16 @@ export function formatZodError(error: ZodError) {
   }));
 }
 
+/**
+ * Error body. Older endpoints answered with { message } and others with
+ * { error }; both carry the same user-facing text so every client keeps working.
+ */
+function send(res: Response, status: number, message: string, extra: Record<string, unknown> = {}) {
+  res.status(status).json({ success: false, message, error: message, ...extra });
+}
+
 export const notFoundHandler: RequestHandler = (req, res) => {
-  res.status(404).json({ success: false, message: `No route for ${req.method} ${req.path}` });
+  send(res, 404, `No route for ${req.method} ${req.path}`);
 };
 
 /**
@@ -44,9 +52,7 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   if (res.headersSent) return;
 
   if (err instanceof AppError) {
-    res.status(err.status).json({
-      success: false,
-      message: err.message,
+    send(res, err.status, err.message, {
       ...(err.code ? { code: err.code } : {}),
       ...(err.details !== undefined ? { errors: err.details } : {}),
     });
@@ -55,35 +61,31 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
 
   if (err instanceof ZodError) {
     const errors = formatZodError(err);
-    res.status(400).json({
-      success: false,
-      message: errors[0] ? `${errors[0].field}: ${errors[0].message}` : "Invalid request",
-      code: "VALIDATION",
-      errors,
-    });
+    // Field messages already name the field ("Category name is required").
+    send(res, 400, errors[0]?.message ?? "Invalid request", { code: "VALIDATION", errors });
     return;
   }
 
   if (err instanceof Prisma.PrismaClientKnownRequestError) {
     if (err.code === "P2002") {
-      res.status(409).json({ success: false, message: "A record with this value already exists", code: "DUPLICATE" });
+      send(res, 409, "A record with this value already exists", { code: "DUPLICATE" });
       return;
     }
     if (err.code === "P2025") {
-      res.status(404).json({ success: false, message: "Record not found", code: "NOT_FOUND" });
+      send(res, 404, "Record not found", { code: "NOT_FOUND" });
       return;
     }
     if (err.code === "P2003") {
-      res.status(409).json({ success: false, message: "This record is still used by other records", code: "IN_USE" });
+      send(res, 409, "This record is still used by other records", { code: "IN_USE" });
       return;
     }
   }
 
   if (err?.type === "entity.parse.failed") {
-    res.status(400).json({ success: false, message: "Request body is not valid JSON", code: "BAD_JSON" });
+    send(res, 400, "Request body is not valid JSON", { code: "BAD_JSON" });
     return;
   }
 
   console.error("Unhandled error:", err);
-  res.status(500).json({ success: false, message: "Something went wrong. Try again." });
+  send(res, 500, "Something went wrong. Try again.");
 };

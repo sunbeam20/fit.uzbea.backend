@@ -53,7 +53,7 @@ export const authenticate = async (
 
 /** Allow only the listed roles (and their aliases). Super Admin always passes. */
 export const authorize = (roles: readonly string[]) => {
-  return (req: AuthRequest, res: Response, next: NextFunction) => {
+  const guard = (req: AuthRequest, res: Response, next: NextFunction) => {
     if (!req.user) {
       res.status(401).json({ success: false, message: "Authentication required" });
       return;
@@ -64,6 +64,8 @@ export const authorize = (roles: readonly string[]) => {
     }
     next();
   };
+  // Read by test/routeAccess to check who may call each route.
+  return Object.assign(guard, { allowedRoles: [...roles] });
 };
 
 /** authorize() by policy name, e.g. requirePolicy("salesWrite"). */
