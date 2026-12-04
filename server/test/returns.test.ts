@@ -18,7 +18,8 @@ beforeAll(async () => {
 
 afterEach(async () => {
   for (const id of made.serviceIds) await services.deleteService(id).catch(() => {});
-  for (const saleId of made.saleIds) {
+  // Newest first: later sales may hold serials that earlier documents point at.
+  for (const saleId of [...made.saleIds].reverse()) {
     for (const e of await prisma.exchanges.findMany({ where: { sales_id: saleId } })) await exchanges.deleteExchange(e.id).catch(() => {});
     for (const r of await prisma.salesReturn.findMany({ where: { sales_id: saleId } })) await salesReturns.deleteSalesReturn(r.id).catch(() => {});
     await sales.deleteSale(saleId).catch(() => {});
@@ -113,6 +114,47 @@ describe("sales returns (spec §6.6)", () => {
     expect(r.items[0].serials).toEqual([p.serials[1]]);
     expect(await status(p.serials[1])).toBe("Available");
     expect(await qty(p.id)).toBe(2);
+  });
+});
+
+describe("sales return rules added in phase 5", () => {
+  it("a serial returned and resold can't come back against the first sale", async () => {
+    const p = await product({ serials: 2 });
+    const [a, b] = p.serials;
+    const first = await sell([{ product_id: p.id, quantity: 2, serials: [a, b] }], 200);
+    await salesReturns.createSalesReturn(
+      salesReturnCreate.parse({ sales_id: first.id, items: [{ product_id: p.id, quantity: 1, serials: [a] }] }),
+      userId,
+    );
+    await sell([{ product_id: p.id, quantity: 1, serials: [a] }], 100);
+    // One unit is still returnable on the first sale, but serial A now belongs to the second sale.
+    await expect(
+      salesReturns.createSalesReturn(
+        salesReturnCreate.parse({ sales_id: first.id, items: [{ product_id: p.id, quantity: 1, serials: [a] }] }),
+        userId,
+      ),
+    ).rejects.toThrow(/sold on another sale/);
+    // B is still with the first customer.
+    await expect(
+      salesReturns.createSalesReturn(
+        salesReturnCreate.parse({ sales_id: first.id, items: [{ product_id: p.id, quantity: 1, serials: [b] }] }),
+        userId,
+      ),
+    ).resolves.toMatchObject({ items: [{ serials: [b] }] });
+  });
+
+  it("changing the payback moves the sale's paid amount; delete still undoes everything", async () => {
+    const p = await product({ quantity: 10 });
+    const sale = await sell([{ product_id: p.id, quantity: 3 }], 300);
+    const r = await salesReturns.createSalesReturn(
+      salesReturnCreate.parse({ sales_id: sale.id, total_payback: 100, items: [{ product_id: p.id, quantity: 1 }] }),
+      userId,
+    );
+    expect(await saleRow(sale.id)).toMatchObject({ totalAmount: 200, totalPaid: 200 });
+    await salesReturns.updateSalesReturn(r.id, { total_payback: 50 });
+    expect(await saleRow(sale.id)).toMatchObject({ totalAmount: 200, totalPaid: 250 });
+    await salesReturns.deleteSalesReturn(r.id);
+    expect(await saleRow(sale.id)).toMatchObject({ totalAmount: 300, totalPaid: 300 });
   });
 });
 

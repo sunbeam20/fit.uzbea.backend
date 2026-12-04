@@ -220,6 +220,7 @@ export async function updateProduct(id: number, input: ProductUpdate, userId: nu
         description: input.description,
         category_id: input.category_id,
         useIndividualSerials: input.useIndividualSerials,
+        status: input.status,
         ...(nextUsesSerials
           ? { retailPrice: null }
           : {
@@ -265,6 +266,7 @@ export async function listSerials(productId: number, status?: string) {
       ...serial,
       saleInfo: sale
         ? {
+            saleId: sale.id,
             saleNo: sale.saleNo,
             customerName: sale.Customers?.name,
             saleDate: sale.createdAt,

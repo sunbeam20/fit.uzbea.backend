@@ -285,6 +285,16 @@
  },
  {
   "method": "GET",
+  "path": "/api/permission/roles",
+  "auth": true,
+  "roles": [
+   "Admin",
+   "Administrator",
+   "Super Admin"
+  ]
+ },
+ {
+  "method": "GET",
   "path": "/api/permission/users/:userId/permissions",
   "auth": true,
   "roles": null

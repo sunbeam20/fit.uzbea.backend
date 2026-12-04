@@ -9,7 +9,13 @@ import type { PurchaseCreate, PurchaseItemInput, PurchaseUpdate } from "./purcha
 const purchaseDetail = {
   Suppliers: true,
   Users: userPublic,
-  PurchasesItems: { include: { Products: true } },
+  PurchasesItems: {
+    include: {
+      Products: true,
+      // Which serials each line received (and where they are now).
+      purchaseItemSerials: { include: { ProductSerials: { select: { id: true, serial: true, status: true } } } },
+    },
+  },
 } satisfies Prisma.PurchasesInclude;
 
 export function listPurchases(where: Prisma.PurchasesWhereInput = {}) {
@@ -103,10 +109,12 @@ const sumLines = (items: PurchaseItemInput[]) => items.reduce((sum, i) => sum + 
 export async function createPurchase(input: PurchaseCreate, userId: number) {
   return prisma.$transaction(async (tx) => {
     await assertSupplier(tx, input.supplier_id);
+    const total = input.totalAmount ?? sumLines(input.items);
+    if ((input.totalPaid ?? 0) > total) throw badRequest("Paid amount can't be more than the purchase total");
     const purchase = await tx.purchases.create({
       data: {
         purchaseNo: await nextDocNumber("purchases", tx),
-        totalAmount: input.totalAmount ?? sumLines(input.items),
+        totalAmount: total,
         totalPaid: input.totalPaid ?? 0,
         dueDate: input.dueDate,
         note: input.note ?? "",
@@ -129,6 +137,10 @@ export async function updatePurchase(id: number, input: PurchaseUpdate) {
     const existing = await tx.purchases.findUnique({ where: { id }, include: { PurchasesItems: true } });
     if (!existing) throw notFound("Purchase not found");
     if (input.supplier_id) await assertSupplier(tx, input.supplier_id);
+
+    const nextTotal = input.totalAmount ?? existing.totalAmount;
+    const nextPaid = input.totalPaid ?? existing.totalPaid;
+    if (Number(nextPaid) > Number(nextTotal)) throw badRequest("Paid amount can't be more than the purchase total");
 
     let note = input.note !== undefined ? input.note ?? "" : existing.note;
     if (input.paymentAppend) note = existing.note ? `${existing.note}\n${input.paymentAppend}` : input.paymentAppend;

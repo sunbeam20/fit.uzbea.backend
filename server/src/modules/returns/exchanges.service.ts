@@ -4,7 +4,7 @@ import { nextDocNumber } from "../../lib/docNumber";
 import { AppError, badRequest, notFound } from "../../lib/errors";
 import { prisma, type Db } from "../../lib/prisma";
 import type { ExchangeCreate, ExchangeItemInput, ExchangeUpdate } from "./returns.schema";
-import { adjustSaleTotals, loadSaleBalance } from "./saleBalance";
+import { adjustSaleTotals, assertStillWithCustomer, loadSaleBalance } from "./saleBalance";
 
 const exchangeDetail = {
   ExchangeItems: {
@@ -41,6 +41,9 @@ export function toExchangeDto(e: ExchangeRow) {
     total_paid: totalPaid,
     total_payback: totalPayback,
     net_amount: totalPaid - totalPayback,
+    /** How much this exchange changed the sale (null for exchanges made before this was recorded). */
+    sale_amount_change: e.saleAmountAdjustment,
+    sale_paid_change: e.salePaidAdjustment,
     reason: e.note,
     status: "completed",
     items: e.ExchangeItems.map((item) => ({
@@ -117,6 +120,7 @@ export async function createExchange(input: ExchangeCreate, userId: number) {
       const oldGiven = await serialCodes(tx, item.old_serials, item.old_serial_ids);
       const newGiven = await serialCodes(tx, item.new_serials, item.new_serial_ids);
       const oldSerials = balance.take(item.old_product_id, item.quantity, oldGiven);
+      await assertStillWithCustomer(tx, sale.id, sale.saleNo, oldSerials);
       oldValue += balance.products.get(item.old_product_id)!.unitPrice * item.quantity;
 
       const line = await tx.exchangesItems.create({
@@ -163,14 +167,29 @@ export async function createExchange(input: ExchangeCreate, userId: number) {
 
 /** Note and money fields only; no stock change. 0 is a valid amount. */
 export async function updateExchange(id: number, input: ExchangeUpdate) {
-  await loadExchange(prisma, id);
-  await prisma.exchanges.update({
-    where: { id },
-    data: {
-      ...(input.note !== undefined && input.note !== null ? { note: input.note } : {}),
-      ...(input.totalPaid !== undefined ? { totalPaid: input.totalPaid } : {}),
-      ...(input.totalPayback !== undefined ? { totalPayback: input.totalPayback } : {}),
-    },
+  await prisma.$transaction(async (tx) => {
+    const e = await tx.exchanges.findUnique({ where: { id } });
+    if (!e) throw notFound("Exchange not found");
+
+    let salePaidAdjustment = e.salePaidAdjustment;
+    // Payback comes off the sale's paid amount (spec §6.8), so a change moves it too.
+    // (Money paid for the new goods stays on the exchange, as at creation.)
+    if (input.totalPayback !== undefined && input.totalPayback !== e.totalPayback && e.salePaidAdjustment !== null) {
+      const sale = await tx.sales.findUnique({ where: { id: e.sales_id } });
+      if (sale) {
+        const change = await adjustSaleTotals(tx, sale, 0, -(input.totalPayback - e.totalPayback), true);
+        salePaidAdjustment = e.salePaidAdjustment + change.paid;
+      }
+    }
+    await tx.exchanges.update({
+      where: { id },
+      data: {
+        ...(input.note !== undefined && input.note !== null ? { note: input.note || "No reason provided" } : {}),
+        ...(input.totalPaid !== undefined ? { totalPaid: input.totalPaid } : {}),
+        ...(input.totalPayback !== undefined ? { totalPayback: input.totalPayback } : {}),
+        salePaidAdjustment,
+      },
+    });
   });
   return toExchangeDto(await loadExchange(prisma, id));
 }

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { amount, boolish, optionalId, optionalText, positiveId, requiredText } from "../../lib/http";
+import { amount, boolish, clearableText, optionalId, optionalText, positiveId, requiredText } from "../../lib/http";
 
 const wholeAmount = (label: string) => amount(label).transform((value) => Math.round(value));
 
@@ -73,8 +73,10 @@ export const productUpdate = z
   .object({
     name: requiredText("Name").optional(),
     category_id: positiveId.optional(),
-    specification: optionalText,
-    description: optionalText,
+    specification: clearableText,
+    description: clearableText,
+    /** Active again, or Discontinued (Unavailable is what delete sets). */
+    status: z.enum(["Active", "Unavailable", "Discontinued"]).optional(),
     useIndividualSerials: boolish.optional(),
     quantity: quantity.optional(),
     retailPrice: retailPrice.optional().nullable(),

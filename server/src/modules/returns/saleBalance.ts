@@ -111,3 +111,21 @@ export async function adjustSaleTotals(
   });
   return { amount: nextAmount - sale.totalAmount, paid: nextPaid - sale.totalPaid };
 }
+
+/**
+ * Serials named explicitly must still be with this sale's customer: their
+ * most recent sale is this one. (A serial returned and then sold to someone
+ * else is "Sold" again, but on a different sale.)
+ */
+export async function assertStillWithCustomer(tx: Prisma.TransactionClient, saleId: number, saleNo: string, serials: string[] | undefined) {
+  for (const serial of serials ?? []) {
+    const latest = await tx.salesItemSerials.findFirst({
+      where: { ProductSerials: { serial } },
+      orderBy: [{ soldAt: "desc" }, { id: "desc" }],
+      select: { SalesItems: { select: { sales_id: true } } },
+    });
+    if (latest?.SalesItems.sales_id !== saleId) {
+      throw badRequest(`Serial ${serial} has since been sold on another sale, so it can't come back from ${saleNo}`);
+    }
+  }
+}

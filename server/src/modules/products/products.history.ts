@@ -20,6 +20,7 @@ export async function salesHistory(productId: number) {
       date: item.Sales?.createdAt || new Date(),
       customer: item.Sales?.Customers?.name,
       invoiceNumber: item.Sales?.saleNo,
+      documentId: item.sales_id,
       status: item.Sales?.status || "completed",
     };
     if (item.salesItemSerials.length > 0) {
@@ -51,6 +52,7 @@ export async function purchaseHistory(productId: number) {
       date: item.Purchases?.createdAt || new Date(),
       supplier: item.Purchases?.Suppliers?.name,
       invoiceNumber: item.Purchases?.purchaseNo,
+      documentId: item.purchase_id,
       status: "completed",
     };
     if (item.purchaseItemSerials.length > 0) {
@@ -82,6 +84,7 @@ export async function salesReturnHistory(productId: number) {
       date: item.SalesReturn?.createdAt || new Date(),
       customer: item.SalesReturn?.Customers?.name,
       invoiceNumber: item.SalesReturn?.returnNo,
+      documentId: item.salesReturn_id,
       status: "completed",
     };
     if (item.salesReturnItemSerials.length > 0) {
@@ -115,6 +118,7 @@ export async function exchangeHistory(productId: number) {
       date: item.Exchanges?.createdAt || new Date(),
       customer: item.Exchanges?.Customers?.name,
       invoiceNumber: item.Exchanges?.exchangeNo,
+      documentId: item.exchangeId,
       status: "completed",
       isOldProduct,
       oldProductName: item.oldProduct?.name,
@@ -125,7 +129,9 @@ export async function exchangeHistory(productId: number) {
         id: s.id,
         ...common,
         quantity: 1,
+        price: Number(s.exchangePrice || item.unitPrice),
         total: Number(s.exchangePrice || item.unitPrice),
+        serial: (isOldProduct ? s.OldProductSerials : s.NewProductSerials)?.serial,
       }));
     }
     return [

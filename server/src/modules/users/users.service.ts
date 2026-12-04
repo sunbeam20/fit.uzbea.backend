@@ -105,8 +105,9 @@ export async function updateProfile(userId: number, input: ProfileUpdate) {
     data: {
       ...(input.name ? { name: input.name } : {}),
       ...(input.email ? { email: input.email } : {}),
-      ...(input.phone ? { phone: input.phone } : {}),
-      ...(input.address ? { address: input.address } : {}),
+      // "" clears phone / address; leaving them out keeps them.
+      ...(input.phone !== undefined ? { phone: input.phone || null } : {}),
+      ...(input.address !== undefined ? { address: input.address || null } : {}),
       ...(password ? { password } : {}),
     },
     select: publicUser,
@@ -209,9 +210,10 @@ export async function updateUser(id: number, input: UserUpdate, actingUserId: nu
       ...(input.name ? { name: input.name } : {}),
       ...(input.email ? { email: input.email } : {}),
       ...(input.role_id ? { role_id: input.role_id } : {}),
-      ...(input.phone ? { phone: input.phone } : {}),
-      ...(input.address ? { address: input.address } : {}),
+      ...(input.phone !== undefined ? { phone: input.phone || null } : {}),
+      ...(input.address !== undefined ? { address: input.address || null } : {}),
       ...(input.status ? { status: input.status } : {}),
+      ...(input.password ? { password: await bcrypt.hash(input.password, 10) } : {}),
     },
     select: publicUser,
   });

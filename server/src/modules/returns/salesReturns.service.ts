@@ -4,7 +4,7 @@ import { nextDocNumber } from "../../lib/docNumber";
 import { badRequest, notFound } from "../../lib/errors";
 import { prisma, type Db } from "../../lib/prisma";
 import type { SalesReturnCreate, SalesReturnUpdate } from "./returns.schema";
-import { adjustSaleTotals, loadSaleBalance } from "./saleBalance";
+import { adjustSaleTotals, assertStillWithCustomer, loadSaleBalance } from "./saleBalance";
 
 const returnDetail = {
   SalesReturnItems: { include: { Products: true, salesReturnItemSerials: { include: { ProductSerials: true } } } },
@@ -34,6 +34,9 @@ export function toSalesReturnDto(r: ReturnRow) {
     customer_address: r.Customers?.address || "",
     date: r.createdAt.toISOString().split("T")[0],
     total_amount: Number(r.total_payback),
+    /** How much this return changed the sale (null for returns made before this was recorded). */
+    sale_amount_change: r.saleAmountAdjustment,
+    sale_paid_change: r.salePaidAdjustment,
     reason: r.note,
     status: "completed",
     refund_method: "Cash",
@@ -92,6 +95,7 @@ export async function createSalesReturn(input: SalesReturnCreate, userId: number
     let returnValue = 0;
     for (const item of input.items) {
       const serials = balance.take(item.product_id, item.quantity, item.serials);
+      await assertStillWithCustomer(tx, sale.id, sale.saleNo, serials);
       const unitPrice = item.unitPrice ?? item.price ?? balance.products.get(item.product_id)!.unitPrice;
       returnValue += unitPrice * item.quantity;
 
@@ -117,13 +121,27 @@ export async function createSalesReturn(input: SalesReturnCreate, userId: number
 
 /** Note and payback only; no stock or sale change (spec §6.6). */
 export async function updateSalesReturn(id: number, input: SalesReturnUpdate) {
-  await loadReturn(prisma, id);
-  await prisma.salesReturn.update({
-    where: { id },
-    data: {
-      ...(input.note !== undefined && input.note !== null ? { note: input.note } : {}),
-      ...(input.total_payback !== undefined ? { total_payback: input.total_payback } : {}),
-    },
+  await prisma.$transaction(async (tx) => {
+    const r = await tx.salesReturn.findUnique({ where: { id } });
+    if (!r) throw notFound("Sales return not found");
+
+    let salePaidAdjustment = r.salePaidAdjustment;
+    // A changed payback moves the sale's paid amount by the same difference.
+    if (input.total_payback !== undefined && input.total_payback !== r.total_payback && r.salePaidAdjustment !== null) {
+      const sale = await tx.sales.findUnique({ where: { id: r.sales_id } });
+      if (sale) {
+        const change = await adjustSaleTotals(tx, sale, 0, -(input.total_payback - r.total_payback));
+        salePaidAdjustment = r.salePaidAdjustment + change.paid;
+      }
+    }
+    await tx.salesReturn.update({
+      where: { id },
+      data: {
+        ...(input.note !== undefined && input.note !== null ? { note: input.note || "No reason provided" } : {}),
+        ...(input.total_payback !== undefined ? { total_payback: input.total_payback } : {}),
+        salePaidAdjustment,
+      },
+    });
   });
   return toSalesReturnDto(await loadReturn(prisma, id));
 }

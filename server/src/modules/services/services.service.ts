@@ -94,6 +94,9 @@ export async function createService(input: ServiceCreate) {
         if (explicit.has(serial)) throw error;
         return null;
       });
+      if (!taken && explicit.has(serial)) {
+        throw badRequest(`Serial ${serial} isn't in stock records, so it can't be taken in for service`);
+      }
       if (taken) {
         await tx.serviceSerials.create({
           data: { service_id: service.id, serial_id: taken.id, previousStatus: taken.previousStatus },

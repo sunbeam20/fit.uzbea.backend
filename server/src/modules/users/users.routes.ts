@@ -85,6 +85,10 @@ usersRouter.put("/:id/activate", byId, async (req: AuthRequest, res: Response) =
 export const permissionsRouter = Router();
 permissionsRouter.use(authenticate);
 
+// Roles for the permission editor (Admins edit permissions but can't open /users/roles).
+permissionsRouter.get("/roles", requirePolicy("permissionsAdmin"), async (_req, res: Response) => {
+  res.json({ success: true, roles: await users.listRoles() });
+});
 permissionsRouter.get("/permissions", requirePolicy("permissionsAdmin"), async (_req, res: Response) => {
   res.json({ success: true, permissions: await users.listPermissions() });
 });

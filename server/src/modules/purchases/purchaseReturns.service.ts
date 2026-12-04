@@ -116,11 +116,24 @@ export async function createPurchaseReturn(input: PurchaseReturnCreate, userId: 
       const line = await tx.purchasesReturnItems.create({
         data: { products_id: product.id, quantity: item.quantity, unitPrice, purchaseReturn_id: created.id },
       });
-      const stock = await applyStockEvent(tx, "purchaseReturn", {
-        productId: product.id,
-        quantity: item.quantity,
-        serials: item.serials.length ? item.serials : undefined,
+      // Serials received on this purchase (none for purchases made before serials were linked).
+      const received = await tx.productSerials.findMany({
+        where: { product_id: product.id, purchaseItemSerials: { some: { PurchasesItems: { purchase_id: purchase.id } } } },
+        select: { serial: true, status: true },
+        orderBy: [{ createdAt: "asc" }, { id: "asc" }],
       });
+      let serials: string[] | undefined = item.serials.length ? item.serials : undefined;
+      if (received.length > 0) {
+        const fromPurchase = new Set(received.map((s) => s.serial));
+        const foreign = serials?.find((s) => !fromPurchase.has(s));
+        if (foreign) throw badRequest(`Serial ${foreign} wasn't received on ${purchase.purchaseNo}`);
+        // No serials given: take this purchase's own Available serials, oldest first.
+        serials ??= received.filter((s) => s.status === "Available").slice(0, item.quantity).map((s) => s.serial);
+        if (serials.length < item.quantity) {
+          throw badRequest(`Only ${serials.length} serial(s) of ${product.name} from ${purchase.purchaseNo} are still in stock`);
+        }
+      }
+      const stock = await applyStockEvent(tx, "purchaseReturn", { productId: product.id, quantity: item.quantity, serials });
       for (const serial of stock.serials) {
         await tx.purchaseReturnItemSerials.create({
           data: { purchaseReturnItem_id: line.id, serial_id: serial.id, returnedPrice: unitPrice, returnedAt: new Date() },

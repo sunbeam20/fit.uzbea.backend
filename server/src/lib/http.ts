@@ -18,6 +18,12 @@ export const optionalText = z
   .nullable()
   .transform((value) => (value ? value : undefined));
 
+/** For updates: a string sets it, "" or null clears it (null), leaving it out keeps it. */
+export const clearableText = z
+  .union([z.string().trim(), z.null()])
+  .optional()
+  .transform((value) => (value === undefined ? undefined : value || null));
+
 /** Required trimmed string with a "{label} is required" message. */
 export const requiredText = (label: string) =>
   z

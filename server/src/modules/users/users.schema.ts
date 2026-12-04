@@ -49,6 +49,8 @@ export type UserCreate = z.infer<typeof userCreate>;
 export const userUpdate = z.object({
   name: optionalText,
   email: email.optional(),
+  /** Admin password reset (optional). */
+  password: password.optional(),
   role_id: positiveId.optional(),
   phone: optionalText,
   address: optionalText,
