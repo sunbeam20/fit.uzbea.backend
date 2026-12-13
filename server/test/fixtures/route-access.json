@@ -597,6 +597,110 @@
   ]
  },
  {
+  "method": "GET",
+  "path": "/api/reports/dues",
+  "auth": true,
+  "roles": [
+   "Accountant",
+   "Admin",
+   "Administrator",
+   "Manager",
+   "Store Manager",
+   "Super Admin"
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/reports/expenses",
+  "auth": true,
+  "roles": [
+   "Accountant",
+   "Admin",
+   "Administrator",
+   "Manager",
+   "Store Manager",
+   "Super Admin"
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/reports/profit",
+  "auth": true,
+  "roles": [
+   "Accountant",
+   "Admin",
+   "Administrator",
+   "Manager",
+   "Store Manager",
+   "Super Admin"
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/reports/purchases",
+  "auth": true,
+  "roles": [
+   "Accountant",
+   "Admin",
+   "Administrator",
+   "Manager",
+   "Store Manager",
+   "Super Admin"
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/reports/returns",
+  "auth": true,
+  "roles": [
+   "Accountant",
+   "Admin",
+   "Administrator",
+   "Manager",
+   "Store Manager",
+   "Super Admin"
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/reports/sales",
+  "auth": true,
+  "roles": [
+   "Accountant",
+   "Admin",
+   "Administrator",
+   "Manager",
+   "Store Manager",
+   "Super Admin"
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/reports/service",
+  "auth": true,
+  "roles": [
+   "Accountant",
+   "Admin",
+   "Administrator",
+   "Manager",
+   "Store Manager",
+   "Super Admin"
+  ]
+ },
+ {
+  "method": "GET",
+  "path": "/api/reports/stock",
+  "auth": true,
+  "roles": [
+   "Accountant",
+   "Admin",
+   "Administrator",
+   "Manager",
+   "Store Manager",
+   "Super Admin"
+  ]
+ },
+ {
   "method": "DELETE",
   "path": "/api/sale/:id",
   "auth": true,
