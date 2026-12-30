@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import type { Prisma } from "../../../generated/prisma";
 import { signToken } from "../../auth/jwt";
-import { SUPER_ADMIN } from "../../auth/roles";
+import { SUPER_ADMIN, VIEW_ONLY } from "../../auth/roles";
 import { nextDocNumber } from "../../lib/docNumber";
 import { AppError, badRequest, notFound } from "../../lib/errors";
 import { prisma } from "../../lib/prisma";
@@ -45,16 +45,15 @@ function authResponse(user: { id: number; email: string; Roles: { name: string }
   return { user: { ...user, role }, token: signToken({ userId: user.id, email: user.email, role }) };
 }
 
-/** Public sign-up: Active, with a sales-like role (spec §6.1). */
+/** Public sign-up: Active and view-only. A Super Admin can assign another role later. */
 export async function register(input: { name: string; email: string; password: string }) {
   const existing = await prisma.users.findFirst({ where: { email: { equals: input.email, mode: "insensitive" } }, select: { id: true } });
   if (existing) throw badRequest("User already exists");
 
+  // Never fall back to another role: that could hand a stranger write access.
   const role =
-    (await prisma.roles.findFirst({ where: { name: "Sales Executive" } })) ||
-    (await prisma.roles.findFirst({ where: { name: { contains: "Sales" } } })) ||
-    (await prisma.roles.findFirst());
-  if (!role) throw new AppError(500, "Default role not found");
+    (await prisma.roles.findUnique({ where: { name: VIEW_ONLY } })) ??
+    (await prisma.roles.create({ data: { name: VIEW_ONLY } }));
 
   const password = await bcrypt.hash(input.password, 10);
   const user = await prisma.$transaction(async (tx) =>

@@ -125,6 +125,7 @@ async function main() {
     { name: "Service Technician" },
     { name: "Accountant" },
     { name: "Customer Support" },
+    { name: "View Only" },
   ];
 
   const createdRoles = [];

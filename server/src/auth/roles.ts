@@ -6,6 +6,9 @@
 
 export const SUPER_ADMIN = "Super Admin";
 
+/** Given to public sign-ups. In no policy below, so it can read but never write. */
+export const VIEW_ONLY = "View Only";
+
 /** Each group lists names that mean the same role. */
 const ALIAS_GROUPS: string[][] = [
   ["Admin", "Administrator", SUPER_ADMIN],
