@@ -1,6 +1,15 @@
 # StockOps API (fit.uzbea backend)
 
-Express 5 + Prisma 6 + PostgreSQL API for StockOps, an inventory and point-of-sale app. The product rules live in `docs/STOCKOPS_REBUILD_SPEC.md` (workspace `docs/`); this README covers running and changing the code.
+**[Live demo](https://fit-uzbea-frontend.vercel.app)** · **[Web app repository](https://github.com/sunbeam20/fit.uzbea.frontend)** (screenshots there)
+
+Express 5 + Prisma 6 + PostgreSQL API for StockOps, an inventory and point-of-sale app.
+
+- **Stock that adds up:** every sale, return, exchange, purchase and repair moves stock through one inventory service, inside a database transaction
+- **Serial numbers:** each unit is tracked from purchase to sale, return or repair
+- **Role-based access:** named policies on every write route, with a test that records who may call what
+- **Reports:** profit, dues, stock, sales, purchases, returns, repairs and expenses
+
+The product rules live in `docs/STOCKOPS_REBUILD_SPEC.md` (workspace `docs/`); this README covers running and changing the code.
 
 ## Run locally
 
@@ -67,4 +76,12 @@ server/prisma/           schema and migrations (migrations only add; never edit 
    npx prisma migrate deploy
    ```
 
-3. Seed only empty databases.
+   A database older than the baseline may also lack three of its columns. Add them first:
+
+   ```sql
+   ALTER TABLE "Products" ADD COLUMN IF NOT EXISTS "retailPrice" INTEGER;
+   ALTER TABLE "Sales" ADD COLUMN IF NOT EXISTS "paymentMethod" TEXT, ADD COLUMN IF NOT EXISTS "note" TEXT;
+   ```
+
+3. Seed only empty databases. `npm run seed` deletes everything first, including user accounts, and its logins are public, so never run it on a live database.
+4. **Demo data:** `prisma/demo-data.sql` fills a demo site with about 90 days of invented trading. It replaces the shop's records but keeps user accounts, and refuses to run on a database that looks like a real shop.
