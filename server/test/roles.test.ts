@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { POLICIES, expandRoles, roleAllowed } from "../src/auth/roles";
+import { POLICIES, VIEW_ONLY, expandRoles, roleAllowed } from "../src/auth/roles";
 
 describe("role aliases", () => {
   it("Admin covers Administrator and Super Admin", () => {
@@ -24,6 +24,12 @@ describe("role aliases", () => {
     for (const roles of Object.values(POLICIES)) {
       expect(roleAllowed("Super Admin", roles)).toBe(true);
       expect(roleAllowed(undefined, roles)).toBe(false);
+    }
+  });
+
+  it("View Only passes no policy", () => {
+    for (const roles of Object.values(POLICIES)) {
+      expect(roleAllowed(VIEW_ONLY, roles)).toBe(false);
     }
   });
 
